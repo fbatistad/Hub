@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub — Rotina, Timeline e Hábitos</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'accent': '#C86446',
+            'success': '#215E48',
+            'warning': '#A15C07',
+            'light-primary': '#134235',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#2D5A4C',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#9C4328',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FFDBD1',
+            'light-on-secondary-container': '#5E1601',
+            'light-tertiary': '#5A2F29',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDAD5',
+            'light-on-tertiary-container': '#34100D',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F9FAF7',
+            'light-on-background': '#1A1C1B',
+            'light-surface': '#F9FAF7',
+            'light-surface-dim': '#D9DAD8',
+            'light-surface-bright': '#F9FAF7',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F3F4F1',
+            'light-surface-container': '#EDEEEB',
+            'light-surface-container-high': '#E8E8E6',
+            'light-surface-container-highest': '#E2E3E0',
+            'light-on-surface': '#1A1C1B',
+            'light-surface-variant': '#DCE4DF',
+            'light-on-surface-variant': '#404945',
+            'light-outline': '#717975',
+            'light-outline-variant': '#C0C8C3',
+            'dark-primary': '#A1D1BF',
+            'dark-on-primary': '#04382B',
+            'dark-primary-container': '#2D5A4C',
+            'dark-on-primary-container': '#CAFBE8',
+            'dark-secondary': '#FFB59F',
+            'dark-on-secondary': '#5E1601',
+            'dark-secondary-container': '#7D2C13',
+            'dark-on-secondary-container': '#FFDBD1',
+            'dark-background': '#111413',
+            'dark-on-background': '#E2E3E0',
+            'dark-surface': '#111413',
+            'dark-surface-container-lowest': '#0C0F0E',
+            'dark-surface-container-low': '#1A1C1B',
+            'dark-surface-container': '#1E201F',
+            'dark-surface-container-high': '#282A29',
+            'dark-on-surface': '#E2E3E0',
+            'dark-surface-variant': '#404945',
+            'dark-on-surface-variant': '#C0C8C3',
+            'dark-outline': '#8A938E',
+            'dark-outline-variant': '#404945',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+          },
+          fontFamily: {
+            'display': ['"Space Grotesk"', 'sans-serif'],
+            'headline': ['"Space Grotesk"', 'sans-serif'],
+            'title': ['"Space Grotesk"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .cadencia-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .cadencia-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .cadencia-scroll::-webkit-scrollbar-thumb {
+      background: #C0C8C3;
+      border-radius: 9999px;
+    }
+    .dark .cadencia-scroll::-webkit-scrollbar-thumb {
+      background: #404945;
+    }
+    input[type="checkbox"] {
+      accent-color: #134235;
+    }
+    .dark input[type="checkbox"] {
+      accent-color: #A1D1BF;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar de Navegação (Desktop) -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between lg:sticky lg:top-0 lg:h-screen bg-light-surface-container-low dark:bg-dark-surface-container-low border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg">
+      <div class="flex flex-col gap-6">
+        <!-- Brand -->
+        <div class="flex items-center justify-between px-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+              <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md leading-none text-light-on-surface dark:text-dark-on-surface">Hub</span>
+              <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-wide mt-0.5">CADÊNCIA</span>
+            </div>
+          </div>
+          <button type="button" id="theme-toggle-desktop" aria-label="Alternar tema" title="Alternar tema claro/escuro" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer">
+            <span id="theme-icon-desktop" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4 shrink-0"></i></span>
+          </button>
+        </div>
+
+        <!-- Seletor de Dia (Planilha Carregada) -->
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Planilha ativa</span>
+            <span id="sidebar-sync-badge" class="inline-flex items-center gap-1 font-mono text-[10px] text-light-primary dark:text-dark-primary">
+              <span id="sidebar-sync-dot" class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+              <span id="sidebar-sync-label">Local</span>
+            </span>
+          </div>
+          <select id="sidebar-day-select" aria-label="Selecionar data carregada" class="w-full rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low px-2.5 py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary cursor-pointer"></select>
+        </div>
+
+        <!-- Navegação Principal -->
+        <nav aria-label="Navegação principal" class="flex flex-col gap-1">
+          <button type="button" data-view="hoje" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="calendar-days" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Hoje</span>
+          </button>
+          <button type="button" data-view="timeline" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Timeline</span>
+          </button>
+          <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Mente &amp; Práticas</span>
+          </button>
+          <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
+          </button>
+          <button type="button" data-view="dados" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Planilha &amp; Dados</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Sidebar -->
+      <div class="flex flex-col gap-4 pt-5 border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Foco planejado hoje</span>
+            <span id="sidebar-progress-pct" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">0%</span>
+          </div>
+          <span id="sidebar-focus-planned" class="font-mono text-mono-md font-bold text-light-primary dark:text-dark-primary tabular-nums">6h 30m</span>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-light-primary dark:bg-dark-primary transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="font-headline text-label-sm font-bold">FB</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface truncate">Fernando Batista</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Rotina_Dados</span>
+            </div>
+          </div>
+          <button type="button" data-jump="dados" title="Carregar planilha" class="p-1.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer">
+            <i data-lucide="upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Barra Superior Mobile -->
+    <header class="flex lg:hidden sticky top-0 z-30 items-center justify-between px-4 py-3 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur border-b border-light-outline-variant dark:border-dark-outline-variant gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-7 h-7 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+          <i data-lucide="layers" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        </div>
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Hub</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-progress-pill" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
+        <button type="button" id="theme-toggle-mobile" aria-label="Alternar tema" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
+          <span id="theme-icon-mobile" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4 shrink-0"></i></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal -->
+    <main class="flex-1 min-w-0 px-4 py-6 lg:px-8 lg:py-8 pb-24 lg:pb-10 max-w-6xl mx-auto w-full flex flex-col gap-6">
+
+      <!-- ================================================================
+           VIEW 1: HOJE (Visão Geral Cadência — Blocos + Tarefas + Hábitos)
+           ================================================================ -->
+      <section id="view-hoje" class="app-view flex flex-col gap-6">
+        <!-- Cabeçalho do Dia -->
+        <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="hoje-routine-tag" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm">CADÊNCIA · ROTINA 2</span>
+              <span id="hoje-counter-pill" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0 / 0 concluídas</span>
+            </div>
+            <h1 id="hoje-date-title" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Terça, 8 de dezembro de 2026</h1>
+            <p id="hoje-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button type="button" id="hoje-focus-shortcut" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="timer" class="w-4 h-4 shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true"></i>
+              <span id="hoje-focus-btn-label" class="font-mono text-mono-sm font-bold tabular-nums">50:00</span>
+            </button>
+            <button type="button" data-jump="timeline" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high transition-colors duration-state-change cursor-pointer">
+              <span class="font-body text-label-lg">Ver timeline</span>
+            </button>
+            <button type="button" id="hoje-new-block-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:opacity-90 transition-colors duration-state-change cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="font-body text-label-lg">Novo bloco</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Cartão de Alerta / Protocolo Ativo (Opcional, vindo da planilha) -->
+        <div id="hoje-alert-card" class="hidden rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/40 border border-light-secondary/30 dark:border-dark-secondary/30 p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 id="hoje-alert-title" class="font-headline text-title-md text-light-on-secondary-container dark:text-dark-on-secondary-container"></h2>
+            <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">Protocolo ativo</span>
+          </div>
+          <p id="hoje-alert-text" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></p>
+        </div>
+
+        <!-- Grade Principal de 2 Colunas (7/5) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Coluna Esquerda: Blocos de Tempo do Dia -->
+          <section aria-labelledby="hoje-blocks-heading" class="lg:col-span-7 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 id="hoje-blocks-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Blocos de tempo</h2>
+              <span id="hoje-time-span" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">06:00 – 22:00</span>
+            </div>
+            <div id="hoje-blocks-list" class="flex flex-col gap-3"></div>
+          </section>
+
+          <!-- Coluna Direita: Tarefas Prioritárias + Hábitos Diários + Diário Estoico -->
+          <aside class="lg:col-span-5 flex flex-col gap-5">
+            <!-- Cartão de Tarefas Prioritárias & Rápidas -->
+            <section aria-labelledby="hoje-tasks-heading" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <h2 id="hoje-tasks-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Foco &amp; Prioridades</h2>
+                  <span id="hoje-priority-badge" class="inline-flex items-center justify-center min-w-6 h-6 px-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums">0</span>
+                </div>
+                <span id="hoje-priority-done" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">0 concluídas</span>
+              </header>
+
+              <div id="hoje-priority-list" class="flex flex-col gap-2.5 max-h-72 overflow-y-auto cadencia-scroll pr-1"></div>
+
+              <form id="quick-task-form" class="flex items-center gap-2 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <input id="quick-task-input" type="text" placeholder="Adicionar tarefa rápida..." class="flex-1 min-w-0 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary" />
+                <button type="submit" class="px-3.5 py-2 rounded-DEFAULT bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-variant dark:hover:bg-dark-surface-variant font-body text-label-lg transition-colors cursor-pointer shrink-0">Adicionar</button>
+              </form>
+            </section>
+
+            <!-- Cartão de Hábitos Diários -->
+            <section aria-labelledby="hoje-habits-heading" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-2">
+                <h2 id="hoje-habits-heading" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Hábitos diários</h2>
+                <span id="hoje-habits-progress" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0 / 5 hoje</span>
+              </header>
+              <div id="hoje-habits-list" class="flex flex-col gap-2"></div>
+            </section>
+
+            <!-- Cartão Resumo Mente & Estoicismo -->
+            <section class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-light-secondary dark:text-dark-secondary">
+                  <i data-lucide="book-marked" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  Diário Estoico
+                </span>
+                <button type="button" data-jump="mente" class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline cursor-pointer">Abrir Mente &amp; PNL →</button>
+              </div>
+              <h3 id="hoje-stoic-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface"></h3>
+              <p id="hoje-stoic-excerpt" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"></p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2: TIMELINE POR BLOCOS (Vertical Rolável + Filtros + Busca)
+           ================================================================ -->
+      <section id="view-timeline" class="app-view hidden flex-col gap-5">
+        <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col gap-1">
+            <span id="timeline-date-mono" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Terça, 8 de dezembro de 2026</span>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Timeline por blocos</h1>
+            <p id="timeline-summary-line" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" id="timeline-scroll-now" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low transition-colors cursor-pointer">
+              <i data-lucide="crosshair" class="w-4 h-4 shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true"></i>
+              <span class="font-body text-label-lg">Agora</span>
+            </button>
+            <button type="button" id="toggle-new-block-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container transition-colors cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span class="font-body text-label-lg">Novo bloco</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Barra de Filtros e Busca -->
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por período">
+            <button type="button" data-period="Todos" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Todos</button>
+            <button type="button" data-period="Manhã" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Manhã</button>
+            <button type="button" data-period="Tarde" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Meio-dia e tarde</button>
+            <button type="button" data-period="Noite" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Noite</button>
+          </div>
+          <div class="flex items-center gap-2 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-DEFAULT px-3 py-1.5 md:w-72">
+            <i data-lucide="search" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
+            <input id="timeline-search-input" type="text" placeholder="Buscar bloco, tarefa ou horário..." class="bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none flex-1 min-w-0" />
+          </div>
+        </div>
+
+        <!-- Formulário Rápido de Novo Bloco -->
+        <section id="new-block-panel" class="hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-4">
+          <form id="new-block-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-2 flex flex-col gap-1">
+              <label for="nb-start" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Início</label>
+              <input id="nb-start" type="time" value="19:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-1">
+              <label for="nb-end" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fim</label>
+              <input id="nb-end" type="time" value="20:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
+            </div>
+            <div class="sm:col-span-4 flex flex-col gap-1">
+              <label for="nb-title" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nome do bloco</label>
+              <input id="nb-title" type="text" placeholder="Ex.: Revisão e fechamento" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+            </div>
+            <div class="sm:col-span-2 flex flex-col gap-1">
+              <label for="nb-cat" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Categoria</label>
+              <select id="nb-cat" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                <option value="Em foco">Em foco</option>
+                <option value="Rotina · Saúde">Rotina · Saúde</option>
+                <option value="Saúde">Saúde</option>
+                <option value="Nutrição">Nutrição</option>
+                <option value="Lazer">Lazer</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">Criar bloco</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Lista Vertical de Blocos -->
+        <div id="timeline-blocks-container" class="flex flex-col gap-5"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 3: MENTE & PRÁTICAS (Mindfulness + PNL + Diário Estoico)
+           ================================================================ -->
+      <section id="view-mente" class="app-view hidden flex-col gap-6">
+        <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">Mente, atenção plena e filosofia</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Mente &amp; Práticas</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Leitura recomendada do dia, exercício guiado de PNL e reflexão do Diário Estoico.</p>
+        </header>
+
+        <!-- Mindfulness Card -->
+        <article id="mente-mindfulness-card" class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex flex-col gap-1">
+              <span class="inline-flex items-center gap-1.5 font-body text-label-sm text-light-primary dark:text-dark-primary">
+                <i data-lucide="book-open" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                Leitura recomendada · Mindfulness
+              </span>
+              <h2 id="mind-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h2>
+              <span id="mind-source" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+            </div>
+            <button type="button" id="mind-read-toggle" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm transition-colors cursor-pointer">
+              <i data-lucide="bookmark" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span id="mind-read-label">Marcar como lido</span>
+            </button>
+          </div>
+          <p id="mind-content" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"></p>
+          <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+            <a id="mind-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+              <span>Ler artigo completo</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Grade 2 Colunas: Exercício de PNL + Diário Estoico -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Exercício de PNL com Timer Guiado -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col gap-1 min-w-0">
+                <span class="font-body text-label-sm text-light-secondary dark:text-dark-secondary">Exercício de PNL do dia</span>
+                <h2 id="pnl-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h2>
+                <span id="pnl-source" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
+              </div>
+              <div id="pnl-timer-display" class="shrink-0 px-3 py-1.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-md font-bold tabular-nums">01:00</div>
+            </div>
+
+            <p id="pnl-objective" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"></p>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="pnl-play-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">
+                <span id="pnl-play-icon" class="inline-flex items-center"><i data-lucide="play" class="w-4 h-4 shrink-0"></i></span>
+                <span id="pnl-play-label">Iniciar passo</span>
+              </button>
+              <button type="button" id="pnl-next-btn" class="px-3.5 py-2 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer">Próximo passo</button>
+              <button type="button" id="pnl-reset-btn" class="px-3 py-2 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-sm cursor-pointer">Reiniciar</button>
+            </div>
+
+            <div id="pnl-steps-list" class="flex flex-col gap-2.5 pt-2"></div>
+
+            <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <a id="pnl-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                <span>Abrir referência no Golfinho</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Diário Estoico + Prompts Interativos -->
+          <article class="lg:col-span-6 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-col gap-1">
+              <span id="stoic-theme" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase tracking-wide"></span>
+              <h2 id="stoic-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface"></h2>
+            </div>
+
+            <blockquote id="stoic-content" class="p-4 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border-l-4 border-light-secondary dark:border-dark-secondary font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></blockquote>
+
+            <div class="flex flex-col gap-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Reflexões de hoje</h3>
+                <span id="stoic-save-status" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+              </div>
+              <div id="stoic-prompts-list" class="flex flex-col gap-3"></div>
+              <div class="flex justify-end">
+                <button type="button" id="save-stoic-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">
+                  <i data-lucide="save" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>Salvar reflexões</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 4: HÁBITOS & FOCO (Consistência, Timer, Respiração, Água)
+           ================================================================ -->
+      <section id="view-habitos" class="app-view hidden flex-col gap-6">
+        <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Consistência diária e regulação</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Hábitos &amp; Foco</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acompanhe o progresso do dia, conduza blocos de foco, respiração 4-7-8 e hidratação.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Coluna Esquerda (7 cols): Anel de Consistência + Hidratação + Rituais -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <!-- Anel de Consistência -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
+              <div class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary">Progresso na Timeline</span>
+                <h2 id="habitos-ring-headline" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">0% concluído hoje</h2>
+                <p id="habitos-ring-sub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sincronizado automaticamente com cada tarefa marcada.</p>
+              </div>
+              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
+                  <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
+                  <circle id="habitos-ring-circle" cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="188.4" stroke-dashoffset="188.4" stroke-linecap="round" class="text-light-primary dark:text-dark-primary transition-all duration-300"></circle>
+                </svg>
+                <span id="habitos-ring-pct" class="absolute font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+              </div>
+            </div>
+
+            <!-- Hidratação (12 copos x 250ml = 3L) -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Hidratação diária</h2>
+                  <span id="water-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 de 12 copos (0 ml / 3.000 ml)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="water-reset-btn" class="px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Zerar</button>
+                  <button type="button" id="water-add-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer">+250 ml</button>
+                </div>
+              </div>
+              <div id="water-cups-grid" class="grid grid-cols-6 gap-2"></div>
+            </div>
+
+            <!-- Ritual da Manhã & Ritual da Noite -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ritual de abertura (Manhã)</h2>
+                <span id="ritual-morning-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0/0</span>
+              </div>
+              <div id="ritual-morning-list" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ritual de encerramento (Noite)</h2>
+                <span id="ritual-night-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0/0</span>
+              </div>
+              <div id="ritual-night-list" class="flex flex-col gap-2"></div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita (5 cols): Timer de Foco + Respiração Guiada -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <!-- Timer de Foco Cognitivo -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Timer de foco cognitivo</h2>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Blocos 1–3</span>
+              </div>
+              <div class="py-5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-center">
+                <span id="focus-clock" class="font-mono text-4xl font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">50:00</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-focus-min="25" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">25m</button>
+                <button type="button" data-focus-min="50" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">50m</button>
+                <button type="button" data-focus-min="75" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">75m</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="focus-start-btn" class="flex-1 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Iniciar foco</button>
+                <button type="button" id="focus-reset-btn" class="px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Resetar</button>
+              </div>
+            </div>
+
+            <!-- Respiração Guiada -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4 text-center">
+              <div class="flex items-center justify-between text-left">
+                <div>
+                  <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Respiração guiada</h2>
+                  <p id="breath-desc" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspirar 4s · Reter 7s · Expirar 8s</p>
+                </div>
+                <div class="flex gap-1">
+                  <button type="button" data-breath="478" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-7-8</button>
+                  <button type="button" data-breath="446" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-4-6</button>
+                </div>
+              </div>
+              <div class="py-6 flex items-center justify-center">
+                <div class="w-40 h-40 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+                  <button type="button" id="breath-orb" class="w-24 h-24 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 border-2 border-light-primary dark:border-dark-primary flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out cursor-pointer">
+                    <span id="breath-phase" class="font-headline text-title-md text-light-primary dark:text-dark-primary">Toque</span>
+                    <span id="breath-sec" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Iniciar</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 5: PLANILHA & DADOS (Integração com Rotina_Dados)
+           ================================================================ -->
+      <section id="view-dados" class="app-view hidden flex-col gap-6">
+        <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Pasta Rotina_Dados · Google Sheets</span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Planilha &amp; Dados</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Alimente o Hub importando a planilha diária (<code class="font-mono text-mono-sm">Rotina - AAAA-MM-DD</code>) ou conectando diretamente via link compartilhado do Google Sheets.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Conector Firebase + Google Sheets + Upload XLSX/CSV -->
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <!-- Sincronização Automática via Firebase (Make + Firestore) -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="flame" class="w-[18px] h-[18px] shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true"></i>
+                  <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Sincronização automática (Firebase + Make)</h2>
+                </div>
+                <span id="fb-status-pill" class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">Desconectado</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Conecte seu projeto Firebase (cole o JSON de configuração) e faça login com sua conta para carregar automaticamente as rotinas enviadas pelo Make e sincronizar tarefas, hábitos e reflexões em tempo real entre celular e computador.
+              </p>
+
+              <!-- Estado Desconectado: Config + Login -->
+              <form id="fb-connect-form" class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="fb-config-input" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Firebase Config (JSON com apiKey, authDomain e projectId)</label>
+                  <textarea id="fb-config-input" rows="3" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-2.5 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="flex flex-col gap-1">
+                    <label for="fb-email-input" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">E-mail (Firebase Auth)</label>
+                    <input id="fb-email-input" type="email" placeholder="seu@email.com" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <label for="fb-pass-input" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Senha</label>
+                    <input id="fb-pass-input" type="password" placeholder="••••••••" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center justify-end gap-2">
+                  <button type="submit" id="fb-connect-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">
+                    <i data-lucide="log-in" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                    <span>Conectar e sincronizar</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Estado Conectado: Controles -->
+              <div id="fb-connected-panel" class="hidden flex-col gap-3 pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span id="fb-user-label" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary"></span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="fb-push-today-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer">
+                      <i data-lucide="cloud-upload" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                      <span>Enviar dia atual para o Firebase</span>
+                    </button>
+                    <button type="button" id="fb-disconnect-btn" class="px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-secondary dark:text-dark-secondary cursor-pointer">Sair</button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="fb-feedback" class="hidden rounded-DEFAULT p-3 font-body text-body-md"></div>
+            </div>
+            <!-- Conectar por Link do Google Sheets -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="refresh-cw" class="w-[18px] h-[18px] shrink-0 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Sincronizar direto do Google Sheets</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Cole o link ou ID de uma planilha da pasta <strong>Rotina_Dados</strong> (compartilhada como <em>"Qualquer pessoa com o link pode ver"</em>) para ler automaticamente as 3 abas (<code class="font-mono text-mono-sm">Resumo</code>, <code class="font-mono text-mono-sm">Blocos_Tarefas</code> e <code class="font-mono text-mono-sm">Conteudo_Dia</code>).
+              </p>
+              <form id="gsheet-sync-form" class="flex flex-col sm:flex-row gap-2">
+                <input id="gsheet-url-input" type="text" placeholder="https://docs.google.com/spreadsheets/d/..." class="flex-1 min-w-0 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary" />
+                <button type="submit" id="gsheet-sync-btn" class="px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer shrink-0">Carregar planilha</button>
+              </form>
+              <div id="gsheet-feedback" class="hidden rounded-DEFAULT p-3 font-body text-body-md"></div>
+            </div>
+
+            <!-- Upload de Arquivo .xlsx ou .csv -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3.5">
+              <div class="flex items-center gap-2">
+                <i data-lucide="file-spreadsheet" class="w-[18px] h-[18px] shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true"></i>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Importar arquivo local (.xlsx ou .csv)</h2>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Prefere manter sua planilha privada no Drive? Baixe-a como Excel (<code class="font-mono text-mono-sm">.xlsx</code>) ou <code class="font-mono text-mono-sm">.csv</code> e solte aqui para atualizar o Hub instantaneamente.
+              </p>
+              <label id="drop-zone" class="flex flex-col items-center justify-center gap-2 p-6 rounded-md border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container hover:border-light-primary dark:hover:border-dark-primary transition-colors cursor-pointer text-center">
+                <i data-lucide="upload-cloud" class="w-7 h-7 shrink-0 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface">Selecionar ou arrastar arquivo .xlsx / .csv</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lê automaticamente as abas Resumo, Blocos_Tarefas e Conteudo_Dia</span>
+                <input id="sheet-file-input" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Esquema das 3 Abas -->
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Estrutura esperada na pasta Rotina_Dados</h2>
+              <div class="flex flex-col gap-2.5 font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <div class="p-3 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <span class="font-mono text-mono-sm font-bold text-light-primary dark:text-dark-primary">Aba 1 · Resumo</span>
+                  <p class="mt-1 text-xs">Colunas: <code class="font-mono">Campo, Valor</code> (<code class="font-mono">data_iso</code>, <code class="font-mono">data_extenso</code>, <code class="font-mono">rotina_titulo</code>, <code class="font-mono">resumo_dia</code>, <code class="font-mono">foco_planejado</code>, <code class="font-mono">alerta_titulo</code>, <code class="font-mono">alerta_texto</code>).</p>
+                </div>
+                <div class="p-3 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <span class="font-mono text-mono-sm font-bold text-light-primary dark:text-dark-primary">Aba 2 · Blocos_Tarefas</span>
+                  <p class="mt-1 text-xs">Colunas: <code class="font-mono">bloco_id, periodo, bloco_inicio, bloco_fim, bloco_titulo, categoria, tarefa_horario, tarefa_descricao, prioridade, concluida</code>.</p>
+                </div>
+                <div class="p-3 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <span class="font-mono text-mono-sm font-bold text-light-primary dark:text-dark-primary">Aba 3 · Conteudo_Dia</span>
+                  <p class="mt-1 text-xs">Colunas: <code class="font-mono">tipo, ordem, titulo, subtitulo_fonte, conteudo, url</code> (tipos: <code class="font-mono">Mindfulness</code>, <code class="font-mono">PNL_Meta</code>, <code class="font-mono">PNL_Passo</code>, <code class="font-mono">Estoico</code>, <code class="font-mono">Estoico_Prompt</code>).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dias Carregados & Exportar -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3.5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Dias carregados</h2>
+                <span id="dados-days-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">1 dia</span>
+              </div>
+              <div id="dados-days-list" class="flex flex-col gap-2"></div>
+            </div>
+
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Exportar planilha do dia</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Gere um arquivo <code class="font-mono text-mono-sm">.xlsx</code> completo com o progresso atual (tarefas concluídas, novos blocos e reflexões) no formato exato de <code class="font-mono text-mono-sm">Rotina_Dados</code>.</p>
+              <button type="button" id="export-xlsx-btn" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                <span>Baixar planilha (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Navegação Inferior Mobile -->
+  <nav aria-label="Navegação móvel" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur border-t border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="h-16 grid grid-cols-5 items-center max-w-lg mx-auto">
+      <button type="button" data-view="hoje" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="calendar-days" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Hoje</span>
+      </button>
+      <button type="button" data-view="timeline" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Timeline</span>
+      </button>
+      <button type="button" data-view="mente" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Mente</span>
+      </button>
+      <button type="button" data-view="habitos" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Hábitos</span>
+      </button>
+      <button type="button" data-view="dados" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Planilha</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modal: Adicionar Tarefa em um Bloco -->
+  <div id="inline-task-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md w-full max-w-md p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Nova tarefa no bloco</h3>
+        <button type="button" id="close-task-modal" class="p-1 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <i data-lucide="x" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="inline-task-form" class="flex flex-col gap-3">
+        <input type="hidden" id="modal-block-id" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="flex flex-col gap-1">
+            <label for="modal-task-time" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Horário</label>
+            <input id="modal-task-time" type="time" value="10:00" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
+          </div>
+          <div class="col-span-2 flex flex-col gap-1">
+            <label for="modal-task-priority" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prioridade</label>
+            <select id="modal-task-priority" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              <option value="Normal">Normal</option>
+              <option value="Alta">Prioridade</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="modal-task-desc" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Descrição</label>
+          <input id="modal-task-desc" type="text" placeholder="Ex.: Revisar relatório ou despacho" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cancel-task-modal" class="px-3.5 py-2 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Salvar tarefa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="hub-toast" class="fixed top-5 right-5 z-50 px-4 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-200">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+    <span id="hub-toast-text">Salvo</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DADOS REAIS DO DIA (Inbox: Terça, 8 de dezembro de 2026)
+    // =========================================================================
+    const INITIAL_DAYS = {
+      "2026-12-08": {
+        resumo: {
+          data_iso: "2026-12-08",
+          data_extenso: "Terça, 8 de dezembro de 2026",
+          rotina_titulo: "CADÊNCIA · ROTINA 2 · PROTOCOLO SIBO/IMO",
+          resumo_dia: "11 blocos planejados · 6h30 de foco cognitivo · 3 refeições (jejum 12h) · Tarefas de terça: roupa de cama, fogão e ácido facial",
+          foco_planejado: "6h 30m",
+          alerta_titulo: "💊 Âncoras do Protocolo SIBO/IMO hoje",
+          alerta_texto: "Antibióticos: 06:30 (Amoxicilina + Clavulanato 1/2 + Metronidazol 1/3) · 14:00 ou 13:00 (Metronidazol 2/3) · 18:30 (Amoxicilina + Clavulanato 2/2) · 21:30 (Metronidazol 3/3). Suspensões ativas: Tinturas alcoólicas (Mucuna, Silimarina, Alcachofra, Passiflora hidroalcoólica) e lanches/shakes intermediários (preservar 4–5h de janela vazia para o Complexo Motor Migratório entre as 3 refeições)."
+        },
+        blocks: [
+          {
+            id: "b1", periodo: "Manhã", inicio: "06:00", fim: "07:00",
+            titulo: "Despertar, ativação e pré-treino", categoria: "Rotina · Saúde",
+            tasks: [
+              { id: "t1", horario: "06:00", descricao: "🛏️ Acordar e arrumar imediatamente a cama", prioridade: "Normal" },
+              { id: "t2", horario: "06:00", descricao: "⚖️ Bioimpedância em jejum (bexiga vazia, rigorosamente antes de beber água)", prioridade: "Normal" },
+              { id: "t3", horario: "06:02", descricao: "💊 Tomar Dexilant (Dexlansoprazol) em jejum com 1 copo de água (30 min antes do café)", prioridade: "Alta" },
+              { id: "t4", horario: "06:05", descricao: "🐾 Colocar ração e água fresca para o Hugo", prioridade: "Normal" },
+              { id: "t5", horario: "06:10", descricao: "☀️ Passeio matinal de 10 min com o Hugo + 🎧 Ouvir afirmações matinais", prioridade: "Normal" },
+              { id: "t6", horario: "06:20", descricao: "🍽️ Guardar louça limpa da lava-louça + 💧 Encher garrafa de água", prioridade: "Normal" },
+              { id: "t7", horario: "06:20", descricao: "🌿 Spirulina com água (opcional no SIBO — pausar se causar estufamento/náusea)", prioridade: "Normal" },
+              { id: "t8", horario: "06:30", descricao: "☕ Refeição 1 (Café da manhã pré-treino leve e proteico) + 💊 Amoxicilina + Clavulanato (Dose 1/2) + Metronidazol (Dose 1/3)", prioridade: "Alta" },
+              { id: "t9", horario: "06:30", descricao: "🧠 Bupropiona 150mg + ⚡ Eletrólitos (+ Cordyceps se bem tolerado; tintura de Mucuna pausada)", prioridade: "Alta" },
+              { id: "t10", horario: "06:45", descricao: "🧘‍♂️ Oração + respiração diafragmática (5 min) + trocar roupa para o treino", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b2", periodo: "Manhã", inicio: "07:00", fim: "08:30",
+            titulo: "Treino principal e descompressão", categoria: "Saúde",
+            tasks: [
+              { id: "t11", horario: "07:00", descricao: "💪 Treino principal (75 min — modular volume/intensidade se houver fadiga pelos antibióticos)", prioridade: "Alta" },
+              { id: "t12", horario: "08:15", descricao: "🧘‍♂️ Alongamento pós-treino (15 min) e desaceleração cardíaca", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b3", periodo: "Manhã", inicio: "08:30", fim: "09:30",
+            titulo: "Pós-treino, hormonal, laser e planejamento", categoria: "Saúde · Rotina",
+            tasks: [
+              { id: "t13", horario: "08:30", descricao: "🚿 Banho pós-treino", prioridade: "Normal" },
+              { id: "t14", horario: "08:40", descricao: "💪 Aplicar Testosterona em gel na pele limpa e seca", prioridade: "Alta" },
+              { id: "t15", horario: "08:45", descricao: "💧 Creatina (3–5g) com água pura (ou transferir para o almoço às 12:30; sem shake proteico) + Juba de Leão (se tolerada)", prioridade: "Normal" },
+              { id: "t16", horario: "08:55", descricao: "🔦 Sessão de Laserterapia pós-treino + 🎧 Áudio de afirmações", prioridade: "Normal" },
+              { id: "t17", horario: "09:10", descricao: "🧘‍♂️ Meditação matinal de foco e presença (10 min — aplicar o protocolo Focus / Notice / Redirect da leitura de hoje)", prioridade: "Normal" },
+              { id: "t18", horario: "09:20", descricao: "📝 Planejamento do dia + 🌸 Inalador \"Foco\" (Alecrim, Hortelã e Limão)", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b4", periodo: "Manhã", inicio: "09:30", fim: "12:00",
+            titulo: "1º Bloco de foco cognitivo (2h30)", categoria: "Em foco",
+            tasks: [
+              { id: "t19", horario: "09:30", descricao: "🎯 Trabalho/Estudo profundo (2h30): tarefas jurídicas e intelectuais de maior complexidade + 🌸 Inalador \"Foco\" na mesa", prioridade: "Alta" },
+              { id: "t20", horario: "10:45", descricao: "💧 Hidratação contínua com água pura ou chá sem calorias (preservar intervalo do CMM)", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b5", periodo: "Tarde", inicio: "12:00", fim: "13:00",
+            titulo: "Cozinha (preparo do dia) e almoço principal", categoria: "Nutrição",
+            tasks: [
+              { id: "t21", horario: "12:00", descricao: "🍳 Cozinhar e organizar as refeições do restante do dia (almoço e jantar)", prioridade: "Normal" },
+              { id: "t22", horario: "12:20", descricao: "🍊 Extrato de Laranja Moro em pó diluído em água (tinturas de Silimarina e Alcachofra pausadas)", prioridade: "Normal" },
+              { id: "t23", horario: "12:30", descricao: "🍛 Refeição 2 (Almoço principal rico em proteínas e vegetais) + 💊 Multivitamínico (+ Creatina, se não tomada de manhã)", prioridade: "Alta" },
+              { id: "t24", horario: "12:50", descricao: "🛑 Breve desconexão visual longe das telas", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b6", periodo: "Tarde", inicio: "13:00", fim: "15:30",
+            titulo: "2º Bloco de foco cognitivo (2h30)", categoria: "Em foco",
+            tasks: [
+              { id: "t25", horario: "13:00", descricao: "🎯 Trabalho/Estudo profundo (2h30): continuidade de projetos prioritários + 🌸 Inalador \"Foco\" ou \"Mente Leve\"", prioridade: "Alta" },
+              { id: "t26", horario: "13:30", descricao: "🍵 Tomar Matcha + 💊 NAC (600mg) com água (suporte hepático e disruptor de biofilme)", prioridade: "Normal" },
+              { id: "t27", horario: "14:00", descricao: "💊 Metronidazol (Dose 2/3) com água (ou adiantar para 13:00 ao final do almoço caso prefira com alimento)", prioridade: "Alta" },
+              { id: "t28", horario: "14:30", descricao: "🏃‍♂️ Movimento cognitivo: 20 a 30 min de elíptico leve durante revisões ou leituras passivas", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b7", periodo: "Tarde", inicio: "15:30", fim: "17:00",
+            titulo: "3º Bloco de foco cognitivo (1h30)", categoria: "Em foco",
+            tasks: [
+              { id: "t29", horario: "15:30", descricao: "🎯 Bloco final de foco: revisões, despachos e fechamento das metas rigorosamente até as 17:00 + 🌸 Inalador \"Mente Leve\"", prioridade: "Alta" }
+            ]
+          },
+          {
+            id: "b8", periodo: "Tarde", inicio: "17:00", fim: "18:00",
+            titulo: "Transição, pet e mobilidade", categoria: "Saúde · Rotina",
+            tasks: [
+              { id: "t30", horario: "17:00", descricao: "🌸 Desaceleração autonômica: Inalador \"Ansiedade\" se houver tensão acumulada (sem lanche da tarde)", prioridade: "Normal" },
+              { id: "t31", horario: "17:20", descricao: "🐾 2º Passeio do dia com o Hugo (10 min)", prioridade: "Normal" },
+              { id: "t32", horario: "17:35", descricao: "🧘‍♂️ Alongamento corporal completo e mobilidade da coluna (25 min)", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b9", periodo: "Noite", inicio: "18:00", fim: "19:30",
+            titulo: "Jantar, cozinha, tarefas de terça e autocuidado", categoria: "Nutrição · Casa",
+            tasks: [
+              { id: "t33", horario: "18:00", descricao: "🥗 Refeição 3 (Jantar leve e nutritivo) — encerrar pontualmente até as 18:30 (início do jejum de 12h)", prioridade: "Alta" },
+              { id: "t34", horario: "18:30", descricao: "💊 Amoxicilina + Clavulanato (Dose 2/2) rigorosamente junto ao final do jantar", prioridade: "Alta" },
+              { id: "t35", horario: "18:35", descricao: "🍽️ Acondicionar louças do dia e ligar a lava-louça", prioridade: "Normal" },
+              { id: "t36", horario: "18:45", descricao: "🛏️ Tarefa doméstica de terça-feira: Lavar roupa de cama", prioridade: "Normal" },
+              { id: "t37", horario: "18:55", descricao: "🧽 Tarefa doméstica de terça-feira: Lavar o fogão", prioridade: "Normal" },
+              { id: "t38", horario: "19:10", descricao: "🚿 Ducha rápida relaxante + 🧴 Óleo/Balm para barba + Leave-in capilar + Minoxidil", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b10", periodo: "Noite", inicio: "19:30", fim: "20:30",
+            titulo: "Descompressão livre", categoria: "Lazer",
+            tasks: [
+              { id: "t39", horario: "19:30", descricao: "🛋️ Tempo livre, descanso mental ou leitura leve (sem telas pesadas e sem beliscar — jejum de 12h ativo)", prioridade: "Normal" }
+            ]
+          },
+          {
+            id: "b11", periodo: "Noite", inicio: "20:30", fim: "22:00",
+            titulo: "Skin care (ácido facial) e ritual do sono", categoria: "Saúde · Sono",
+            tasks: [
+              { id: "t40", horario: "20:45", descricao: "🌬️ Nebulização com soro fisiológico (higiene respiratória)", prioridade: "Normal" },
+              { id: "t41", horario: "21:00", descricao: "🧴 Skin care de terça-feira: Hidratação facial + Tremella + Ácido facial (monitorar sensibilidade cutânea)", prioridade: "Normal" },
+              { id: "t42", horario: "21:30", descricao: "💊 Metronidazol (Dose 3/3) com água + 🍵 Chá calmante sem álcool (+ Passiflora apenas se cápsula seca sem álcool + Reishi se tolerado)", prioridade: "Alta" },
+              { id: "t43", horario: "21:45", descricao: "🧘‍♂️ Relaxamento na cama: Inalador \"Sono\" (Lavanda, Camomila Romana, Mandarina e Manjerona) + Respiração 4-7-8", prioridade: "Normal" },
+              { id: "t44", horario: "22:00", descricao: "💤 Dormir em quarto escuro e fresco (8h de sono reparador até 06:00)", prioridade: "Alta" }
+            ]
+          }
+        ],
+        mindfulness: {
+          titulo: "Find Your Focus: Own Your Attention in 12 Minutes a Day",
+          subtitulo: "Amishi Jha (neurocientista, autora de Peak Mind) · Portal Mindful.org",
+          conteudo: "A autora demonstra, fundamentada em pesquisas com profissionais sob cenários de alta pressão, como a mente vagueia no tempo (ruminação passada ou ansiedade futura), sequestrando recursos executivos. Uma prática diária de 12 minutos pautada na trinca Focus, Notice, Redirect estabelece uma armadura de proteção ao foco sustentado. Aplicação prática: conduzir o ciclo Focar → Notar a dispersão → Redirecionar à respiração na sessão de meditação das 09:10, preparando a mente para a entrada no 1º Bloco de Foco Cognitivo.",
+          url: "https://www.mindful.org/find-your-focus-own-your-attention-in-12-minutes-a-day/"
+        },
+        pnl: {
+          titulo: "Exercício #27 — FOGGING: Interrompendo o Ritual (Esfumaçamento)",
+          subtitulo: "Por M. H. Lorentz (Golfinho) · Janela ideal: 09:20",
+          objetivo: "Interromper padrões automáticos de ataque e defesa diante de tensões ou contestações, preservando o equilíbrio neuroemocional e redirecionando a interação para soluções assertivas.",
+          url: "https://golfinho.com.br/artigo/fogging-interrompendo-o-ritual.htm",
+          passos: [
+            { titulo: "Reconheça o ritual", duracao: 60, texto: "Ao perceber provocação ou cobrança áspera, freie o ímpeto reativo automático e silencie por 3 segundos." },
+            { titulo: "Crie a parede de nevoeiro", duracao: 60, texto: "Responda de forma sucinta e serena, sem postura defensiva e sem abrir mão de limites legítimos, concordando estritamente com a verdade factual ou percepção do interlocutor (ex.: \"Compreendo que esse prazo tenha gerado frustração\")." },
+            { titulo: "Desarme a fricção", duracao: 60, texto: "Se a pessoa insistir na agressividade, sustente o nevoeiro sem replicar agressão. Sem anteparo rígido para colidir, o ciclo de confronto se desfaz." },
+            { titulo: "Conduza à solução", duracao: 60, texto: "Com o campo emocional equalizado, introduza uma pergunta construtiva orientada a resolver o problema real de maneira compartilhada." }
+          ]
+        },
+        estoico: {
+          tema: "DEZEMBRO · MEDITAÇÃO SOBRE A MORTALIDADE (Parte III: A Disciplina da Vontade)",
+          titulo: "8 de dezembro — Não se Esconda dos Seus Sentimentos",
+          conteudo: "\"É muito melhor vencer a dor do que tentar enganá-la.\" — Sêneca, Consolação à minha mãe Hélvia, 17.1b. Disfarçar aflições sob distrações momentâneas perpetua a vulnerabilidade interna. A serenidade estoica resulta de olhar as sensações desconfortáveis de frente, acolhendo-as sem drama e desfazendo sua força pela razão consciente.",
+          prompts: [
+            { id: "p1", label: "Acolhimento", pergunta: "O que sinto hoje que requer acolhimento consciente em vez de esquiva?" },
+            { id: "p2", label: "Clareza", pergunta: "Qual distração fugaz tende a surgir sob estresse e como agirei com clareza?" },
+            { id: "p3", label: "Intenção", pergunta: "Intenção essencial para a cadência deste dia:" }
+          ]
+        }
+      }
+    };
+
+    const DEFAULT_HABITS = [
+      { id: "h1", label: "Hidratação 3L (água pura)" },
+      { id: "h2", label: "Treino + mobilidade" },
+      { id: "h3", label: "Meditação 10 min (Focus / Notice / Redirect)" },
+      { id: "h4", label: "3 refeições + jejum de 12h" },
+      { id: "h5", label: "Dormir às 22:00 (respiração 4-7-8)" }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO & PERSISTÊNCIA (LOCALSTORAGE SEGURO)
+    // =========================================================================
+    const STORAGE_KEY = "hub_cadencia_v1_state";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return null;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          days: state.days,
+          activeDayIso: state.activeDayIso,
+          progress: state.progress,
+          theme: state.theme,
+          lastSheetUrl: state.lastSheetUrl,
+          fbConfigRaw: state.fbConfigRaw
+        }));
+      } catch (e) {}
+      if (fbState.db && fbState.user && !fbState.suppressPush) {
+        pushProgressToFirestore(state.activeDayIso);
+      }
+    }
+
+    const persisted = loadState();
+    const state = {
+      days: Object.assign({}, INITIAL_DAYS, persisted && persisted.days ? persisted.days : {}),
+      activeDayIso: (persisted && persisted.activeDayIso && ((persisted.days && persisted.days[persisted.activeDayIso]) || INITIAL_DAYS[persisted.activeDayIso]))
+        ? persisted.activeDayIso
+        : "2026-12-08",
+      progress: (persisted && persisted.progress) ? persisted.progress : {},
+      theme: (persisted && persisted.theme) ? persisted.theme : "light",
+      lastSheetUrl: (persisted && persisted.lastSheetUrl) ? persisted.lastSheetUrl : "",
+      fbConfigRaw: (persisted && persisted.fbConfigRaw) ? persisted.fbConfigRaw : "",
+      activeView: "hoje",
+      periodFilter: "Todos",
+      searchQuery: ""
+    };
+
+    function getDay() {
+      return state.days[state.activeDayIso];
+    }
+
+    function getProgress() {
+      const k = state.activeDayIso;
+      if (!state.progress[k]) {
+        state.progress[k] = {
+          doneTasks: {},
+          quickTasks: [],
+          doneHabits: {},
+          waterCups: 0,
+          mindRead: false,
+          stoicAnswers: {}
+        };
+      }
+      return state.progress[k];
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function timeToMin(t) {
+      if (!t || !String(t).includes(":")) return 0;
+      const parts = String(t).split(":");
+      return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+    }
+
+    function nowMinutes() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+
+    function formatNowHHMM() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("hub-toast");
+      const txt = document.getElementById("hub-toast-text");
+      if (!el || !txt) return;
+      txt.textContent = msg;
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. TEMA CLARO / ESCURO & NAVEGAÇÃO
+    // =========================================================================
+    function applyTheme() {
+      const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      const iconName = isDark ? "sun" : "moon";
+      const dIcon = document.getElementById("theme-icon-desktop");
+      const mIcon = document.getElementById("theme-icon-mobile");
+      if (dIcon) dIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>`;
+      if (mIcon) mIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    }
+
+    function switchView(viewId) {
+      state.activeView = viewId;
+      document.querySelectorAll(".app-view").forEach(sec => {
+        const match = sec.id === "view-" + viewId;
+        sec.classList.toggle("hidden", !match);
+        sec.classList.toggle("flex", match);
+      });
+
+      document.querySelectorAll(".nav-item").forEach(btn => {
+        const active = btn.dataset.view === viewId;
+        btn.className = active
+          ? "nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+          : "nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
+      });
+
+      document.querySelectorAll(".mob-nav-item").forEach(btn => {
+        const active = btn.dataset.view === viewId;
+        btn.className = active
+          ? "mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer text-light-primary dark:text-dark-primary border-t-2 border-light-primary dark:border-dark-primary"
+          : "mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant";
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getDayStats() {
+      const day = getDay();
+      const prog = getProgress();
+      let total = 0;
+      let done = 0;
+      (day.blocks || []).forEach(b => {
+        (b.tasks || []).forEach(t => {
+          total++;
+          if (prog.doneTasks[t.id]) done++;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      return { total, done, pct };
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADORES DAS 5 VIEWS
+    // =========================================================================
+    function renderAll() {
+      renderSidebarAndSelectors();
+      renderHoje();
+      renderTimeline();
+      renderMente();
+      renderHabitos();
+      renderDados();
+      saveState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderSidebarAndSelectors() {
+      const day = getDay();
+      const stats = getDayStats();
+      const keys = Object.keys(state.days).sort().reverse();
+      const sel = document.getElementById("sidebar-day-select");
+      if (sel) {
+        sel.innerHTML = keys.map(k => {
+          const label = (state.days[k].resumo && state.days[k].resumo.data_extenso) || k;
+          return `<option value="${escapeHtml(k)}" ${k === state.activeDayIso ? "selected" : ""}>${escapeHtml(label)}</option>`;
+        }).join("");
+      }
+
+      document.getElementById("sidebar-focus-planned").textContent = (day.resumo && day.resumo.foco_planejado) || "—";
+      document.getElementById("sidebar-progress-pct").textContent = stats.pct + "%";
+      document.getElementById("sidebar-progress-bar").style.width = stats.pct + "%";
+      document.getElementById("mobile-progress-pill").textContent = stats.pct + "%";
+    }
+
+    function badgeClassForCategory(cat) {
+      const c = String(cat || "").toLowerCase();
+      if (c.includes("foco")) {
+        return "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary";
+      }
+      if (c.includes("saúde") || c.includes("saude") || c.includes("sono")) {
+        return "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container";
+      }
+      return "bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant";
+    }
+
+    function renderHoje() {
+      const day = getDay();
+      const prog = getProgress();
+      const stats = getDayStats();
+      const res = day.resumo || {};
+
+      document.getElementById("hoje-routine-tag").textContent = res.rotina_titulo || "CADÊNCIA · ROTINA";
+      document.getElementById("hoje-counter-pill").textContent = `${stats.done} / ${stats.total} concluídas (${stats.pct}%)`;
+      document.getElementById("hoje-date-title").textContent = res.data_extenso || state.activeDayIso;
+      document.getElementById("hoje-subtitle").textContent = res.resumo_dia || "";
+
+      // Protocolo / Alerta ativo
+      const alertCard = document.getElementById("hoje-alert-card");
+      if (res.alerta_titulo || res.alerta_texto) {
+        alertCard.classList.remove("hidden");
+        alertCard.classList.add("flex");
+        document.getElementById("hoje-alert-title").textContent = res.alerta_titulo || "Protocolo ativo";
+        document.getElementById("hoje-alert-text").textContent = res.alerta_texto || "";
+      } else {
+        alertCard.classList.add("hidden");
+        alertCard.classList.remove("flex");
+      }
+
+      // Blocos de tempo resumidos (Coluna Esquerda)
+      const blocks = day.blocks || [];
+      if (blocks.length > 0) {
+        document.getElementById("hoje-time-span").textContent = `${blocks[0].inicio} – ${blocks[blocks.length - 1].fim}`;
+      }
+      const nowMin = nowMinutes();
+      let nowLineInserted = false;
+
+      const blocksHtml = blocks.map(b => {
+        const bTasks = b.tasks || [];
+        const bDone = bTasks.filter(t => prog.doneTasks[t.id]).length;
+        const isAllDone = bTasks.length > 0 && bDone === bTasks.length;
+        const sMin = timeToMin(b.inicio);
+        const eMin = timeToMin(b.fim);
+        const isCurrent = nowMin >= sMin && nowMin < eMin;
+
+        let markerHtml = "";
+        if (!nowLineInserted && nowMin < eMin && nowMin >= timeToMin(blocks[0].inicio)) {
+          nowLineInserted = true;
+          markerHtml = `
+            <div class="grid grid-cols-12 gap-3 items-center" aria-label="Horário atual ${formatNowHHMM()}">
+              <div class="col-span-3 sm:col-span-2 flex justify-end pr-2">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums">${formatNowHHMM()}</span>
+              </div>
+              <div class="col-span-9 sm:col-span-10 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-secondary dark:bg-dark-secondary shrink-0"></span>
+                <div class="h-px bg-light-secondary dark:bg-dark-secondary w-full"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        const firstTaskPreview = bTasks.length > 0 ? bTasks[0].descricao : "";
+        const cardBorder = isCurrent
+          ? "border-light-primary dark:border-dark-primary"
+          : "border-light-outline-variant dark:border-dark-outline-variant";
+
+        return markerHtml + `
+          <div class="grid grid-cols-12 gap-3 items-stretch">
+            <div class="col-span-3 sm:col-span-2 pt-3.5 flex flex-col items-end pr-2">
+              <span class="font-mono text-mono-sm ${isCurrent ? "text-light-on-surface dark:text-dark-on-surface font-bold" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${escapeHtml(b.inicio)}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${escapeHtml(b.fim)}</span>
+            </div>
+            <article class="col-span-9 sm:col-span-10 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border ${cardBorder} rounded-md p-4 flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-0.5 min-w-0">
+                  <div class="flex items-center gap-2">
+                    ${isAllDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"></i>' : ''}
+                    <h3 class="font-headline text-title-md ${isAllDone ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(b.titulo)}</h3>
+                  </div>
+                  <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">${escapeHtml(firstTaskPreview)}</p>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-label-sm ${badgeClassForCategory(b.categoria)}">${escapeHtml(b.categoria || "Rotina")}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <span class="font-mono text-mono-sm ${isAllDone ? "text-light-primary dark:text-dark-primary" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${bDone} / ${bTasks.length} concluídas</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-open-block="${escapeHtml(b.id)}" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary cursor-pointer">Detalhes</button>
+                  <button type="button" data-complete-block="${escapeHtml(b.id)}" class="px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-body text-label-sm transition-colors cursor-pointer">${isAllDone ? "Reabrir" : "Concluir"}</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("hoje-blocks-list").innerHTML = blocksHtml;
+
+      // Tarefas Prioritárias (Alta) + Tarefas Rápidas
+      const highTasks = [];
+      blocks.forEach(b => {
+        (b.tasks || []).forEach(t => {
+          if (String(t.prioridade || "").toLowerCase() === "alta") {
+            highTasks.push({ id: t.id, horario: t.horario, descricao: t.descricao, isQuick: false });
+          }
+        });
+      });
+      (prog.quickTasks || []).forEach(qt => {
+        highTasks.push({ id: qt.id, horario: "Hoje", descricao: qt.descricao, isQuick: true });
+      });
+
+      const highDoneCount = highTasks.filter(t => prog.doneTasks[t.id]).length;
+      document.getElementById("hoje-priority-badge").textContent = String(highTasks.length);
+      document.getElementById("hoje-priority-done").textContent = `${highDoneCount} concluída${highDoneCount === 1 ? "" : "s"}`;
+
+      document.getElementById("hoje-priority-list").innerHTML = highTasks.length === 0
+        ? `<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nenhuma tarefa prioritária marcada.</p>`
+        : highTasks.map(t => {
+            const checked = !!prog.doneTasks[t.id];
+            return `
+              <div class="flex items-start justify-between gap-2.5 py-1">
+                <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                  <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+                  <span class="font-body text-body-md ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(t.descricao)}</span>
+                </label>
+                <span class="shrink-0 font-mono text-mono-sm px-2 py-0.5 rounded-full ${t.isQuick ? "bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant" : "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container"} tabular-nums">${escapeHtml(t.horario)}</span>
+              </div>
+            `;
+          }).join("");
+
+      // Hábitos Diários
+      const habitsDone = DEFAULT_HABITS.filter(h => prog.doneHabits[h.id]).length;
+      document.getElementById("hoje-habits-progress").textContent = `${habitsDone} / ${DEFAULT_HABITS.length} hoje`;
+      document.getElementById("hoje-habits-list").innerHTML = DEFAULT_HABITS.map(h => {
+        const checked = !!prog.doneHabits[h.id];
+        return `
+          <label class="flex items-center justify-between gap-3 p-3 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant ${checked ? "bg-light-surface-container-low dark:bg-dark-surface-container" : "bg-light-surface-container-lowest dark:bg-dark-surface-container-low"} hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors cursor-pointer">
+            <span class="inline-flex items-center gap-3 min-w-0">
+              <input type="checkbox" data-habit-id="${escapeHtml(h.id)}" ${checked ? "checked" : ""} class="w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+              <span class="font-body text-body-md ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(h.label)}</span>
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      // Resumo Diário Estoico
+      const est = day.estoico || {};
+      document.getElementById("hoje-stoic-title").textContent = est.titulo || "Reflexão diária";
+      document.getElementById("hoje-stoic-excerpt").textContent = est.conteudo || "";
+    }
+
+    function renderTimeline() {
+      const day = getDay();
+      const prog = getProgress();
+      const stats = getDayStats();
+      const res = day.resumo || {};
+      const blocks = day.blocks || [];
+
+      document.getElementById("timeline-date-mono").textContent = res.data_extenso || state.activeDayIso;
+      document.getElementById("timeline-summary-line").textContent = `${blocks.length} blocos planejados · ${stats.done} de ${stats.total} tarefas concluídas`;
+
+      // Pills de período
+      document.querySelectorAll(".period-pill").forEach(btn => {
+        const active = btn.dataset.period === state.periodFilter;
+        btn.className = active
+          ? "period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+          : "period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
+      });
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = blocks.filter(b => {
+        if (state.periodFilter !== "Todos" && b.periodo !== state.periodFilter) return false;
+        if (!q) return true;
+        return b.titulo.toLowerCase().includes(q) ||
+          (b.categoria || "").toLowerCase().includes(q) ||
+          (b.tasks || []).some(t => t.descricao.toLowerCase().includes(q) || String(t.horario).includes(q));
+      });
+
+      const container = document.getElementById("timeline-blocks-container");
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nenhum bloco encontrado para o filtro atual.</div>`;
+        return;
+      }
+
+      const nowMin = nowMinutes();
+      let lastPeriodo = "";
+
+      container.innerHTML = filtered.map(b => {
+        const periodHeading = b.periodo !== lastPeriodo
+          ? `<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface pt-2">${b.periodo === "Tarde" ? "Meio-dia e tarde" : escapeHtml(b.periodo)}</h2>`
+          : "";
+        lastPeriodo = b.periodo;
+
+        const visibleTasks = (b.tasks || []).filter(t => !q || t.descricao.toLowerCase().includes(q) || String(t.horario).includes(q) || b.titulo.toLowerCase().includes(q));
+        const doneCount = visibleTasks.filter(t => prog.doneTasks[t.id]).length;
+        const allDone = visibleTasks.length > 0 && doneCount === visibleTasks.length;
+        const isCurrent = nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim);
+
+        const tasksHtml = visibleTasks.map(t => {
+          const checked = !!prog.doneTasks[t.id];
+          const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
+          return `
+            <div class="flex items-start justify-between gap-3">
+              <label class="inline-flex items-start gap-3 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
+                <span class="font-body text-body-md ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(t.descricao)}</span>
+              </label>
+              ${isHigh && !checked ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Prioridade</span>' : ''}
+            </div>
+          `;
+        }).join("");
+
+        return periodHeading + `
+          <div id="timeline-block-${escapeHtml(b.id)}" class="grid grid-cols-12 gap-3 sm:gap-4 items-stretch ${isCurrent ? "timeline-current-anchor" : ""}">
+            <div class="col-span-3 sm:col-span-2 pt-4 flex flex-col items-end pr-2 border-r ${isCurrent ? "border-light-primary dark:border-dark-primary" : "border-light-outline-variant dark:border-dark-outline-variant"}">
+              <span class="font-mono text-mono-sm ${isCurrent ? "text-light-on-surface dark:text-dark-on-surface font-bold" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${escapeHtml(b.inicio)}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${escapeHtml(b.fim)}</span>
+            </div>
+            <article class="col-span-9 sm:col-span-10 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border ${isCurrent ? "border-light-primary dark:border-dark-primary" : "border-light-outline-variant dark:border-dark-outline-variant"} rounded-md p-5 flex flex-col gap-4">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex items-center gap-2">
+                    ${allDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"></i>' : ''}
+                    <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(b.titulo)}</h3>
+                  </div>
+                  <span class="font-mono text-mono-sm ${allDone ? "text-light-primary dark:text-dark-primary" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${doneCount} / ${visibleTasks.length} concluídas</span>
+                </div>
+                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-label-sm ${badgeClassForCategory(b.categoria)}">${escapeHtml(b.categoria || "Rotina")}</span>
+              </header>
+
+              <div class="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                ${tasksHtml}
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary cursor-pointer">${allDone ? "Desmarcar bloco" : "Concluir todas"}</button>
+                <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-body text-label-sm transition-colors cursor-pointer">
+                  <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  <span>Nova tarefa</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // PNL Timer State
+    let pnlTimer = { stepIdx: 0, remaining: 60, running: false, interval: null };
+    function resetPnlTimer() {
+      clearInterval(pnlTimer.interval);
+      const passos = (getDay().pnl && getDay().pnl.passos) || [];
+      pnlTimer = { stepIdx: 0, remaining: passos[0] ? (passos[0].duracao || 60) : 60, running: false, interval: null };
+    }
+
+    function renderMente() {
+      const day = getDay();
+      const prog = getProgress();
+      const mind = day.mindfulness || {};
+      const pnl = day.pnl || {};
+      const est = day.estoico || {};
+
+      // Mindfulness
+      document.getElementById("mind-title").textContent = mind.titulo || "Leitura do dia";
+      document.getElementById("mind-source").textContent = mind.subtitulo || "";
+      document.getElementById("mind-content").textContent = mind.conteudo || "";
+      const mLink = document.getElementById("mind-link");
+      if (mind.url) {
+        mLink.href = mind.url;
+        mLink.classList.remove("hidden");
+      } else {
+        mLink.classList.add("hidden");
+      }
+      const mBtn = document.getElementById("mind-read-toggle");
+      const mLbl = document.getElementById("mind-read-label");
+      mLbl.textContent = prog.mindRead ? "Lido" : "Marcar como lido";
+      mBtn.className = prog.mindRead
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm transition-colors cursor-pointer"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-sm transition-colors cursor-pointer";
+
+      // PNL
+      document.getElementById("pnl-title").textContent = pnl.titulo || "Exercício de PNL";
+      document.getElementById("pnl-source").textContent = pnl.subtitulo || "";
+      document.getElementById("pnl-objective").textContent = pnl.objetivo || "";
+      document.getElementById("pnl-timer-display").textContent = formatClock(pnlTimer.remaining);
+      document.getElementById("pnl-play-icon").innerHTML = `<i data-lucide="${pnlTimer.running ? "pause" : "play"}" class="w-4 h-4 shrink-0"></i>`;
+      if (window.lucide) window.lucide.createIcons();
+      document.getElementById("pnl-play-label").textContent = pnlTimer.running ? "Pausar" : "Iniciar passo";
+
+      const pLink = document.getElementById("pnl-link");
+      if (pnl.url) {
+        pLink.href = pnl.url;
+        pLink.classList.remove("hidden");
+      } else {
+        pLink.classList.add("hidden");
+      }
+
+      const passos = pnl.passos || [];
+      document.getElementById("pnl-steps-list").innerHTML = passos.map((p, idx) => {
+        const active = idx === pnlTimer.stepIdx;
+        const done = idx < pnlTimer.stepIdx;
+        return `
+          <div data-pnl-step="${idx}" class="p-3.5 rounded-DEFAULT border cursor-pointer transition-colors ${
+            active
+              ? "border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container"
+              : done
+                ? "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/50 dark:bg-dark-surface-container/50 opacity-75"
+                : "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low"
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${idx + 1}. ${escapeHtml(p.titulo)}</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">${p.duracao || 60}s</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 leading-relaxed">${escapeHtml(p.texto)}</p>
+          </div>
+        `;
+      }).join("");
+
+      // Diário Estoico
+      document.getElementById("stoic-theme").textContent = est.tema || "Diário Estoico";
+      document.getElementById("stoic-title").textContent = est.titulo || "";
+      document.getElementById("stoic-content").textContent = est.conteudo || "";
+
+      const prompts = est.prompts || [];
+      const promptsEl = document.getElementById("stoic-prompts-list");
+      // Só recria se o número de prompts mudou ou não estiver focado
+      if (!promptsEl.contains(document.activeElement)) {
+        promptsEl.innerHTML = prompts.map((pr, idx) => {
+          const val = (prog.stoicAnswers && prog.stoicAnswers[pr.id]) || "";
+          return `
+            <div class="flex flex-col gap-1">
+              <label for="stoic-ans-${idx}" class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">${escapeHtml(pr.pergunta)}</label>
+              <textarea id="stoic-ans-${idx}" data-stoic-prompt="${escapeHtml(pr.id)}" rows="2" placeholder="Escreva sua reflexão..." class="w-full rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container p-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary">${escapeHtml(val)}</textarea>
+            </div>
+          `;
+        }).join("");
+      }
+      const hasAnyAnswer = Object.values(prog.stoicAnswers || {}).some(v => String(v).trim().length > 0);
+      document.getElementById("stoic-save-status").textContent = hasAnyAnswer ? "Salvo neste navegador" : "";
+    }
+
+    function renderHabitos() {
+      const day = getDay();
+      const prog = getProgress();
+      const stats = getDayStats();
+
+      document.getElementById("habitos-ring-headline").textContent = `${stats.pct}% concluído hoje`;
+      document.getElementById("habitos-ring-sub").textContent = `${stats.done} de ${stats.total} tarefas concluídas na Timeline.`;
+      document.getElementById("habitos-ring-pct").textContent = stats.pct + "%";
+      const offset = 188.4 - (188.4 * stats.pct) / 100;
+      document.getElementById("habitos-ring-circle").setAttribute("stroke-dashoffset", offset.toFixed(1));
+
+      // Hidratação
+      const cups = prog.waterCups || 0;
+      document.getElementById("water-label").textContent = `${cups} de 12 copos (${(cups * 250).toLocaleString("pt-BR")} ml / 3.000 ml)`;
+      let cupsHtml = "";
+      for (let i = 1; i <= 12; i++) {
+        const filled = i <= cups;
+        cupsHtml += `
+          <button type="button" data-cup="${i}" class="h-12 rounded-DEFAULT border flex flex-col items-center justify-center transition-colors cursor-pointer ${
+            filled
+              ? "bg-light-primary/15 dark:bg-dark-primary/20 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary"
+              : "bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"
+          }">
+            <i data-lucide="droplet" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+            <span class="font-mono text-[10px] tabular-nums">${i * 250}</span>
+          </button>
+        `;
+      }
+      document.getElementById("water-cups-grid").innerHTML = cupsHtml;
+
+      // Rituais Manhã (primeiro bloco) e Noite (último bloco)
+      const blocks = day.blocks || [];
+      const firstBlock = blocks[0];
+      const lastBlock = blocks[blocks.length - 1];
+
+      if (firstBlock) {
+        const d1 = firstBlock.tasks.filter(t => prog.doneTasks[t.id]).length;
+        document.getElementById("ritual-morning-count").textContent = `${d1}/${firstBlock.tasks.length}`;
+        document.getElementById("ritual-morning-list").innerHTML = firstBlock.tasks.map(t => {
+          const checked = !!prog.doneTasks[t.id];
+          return `
+            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
+              <span class="font-body text-body-md ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(t.descricao)}</span>
+            </label>
+          `;
+        }).join("");
+      }
+
+      if (lastBlock && lastBlock !== firstBlock) {
+        const d2 = lastBlock.tasks.filter(t => prog.doneTasks[t.id]).length;
+        document.getElementById("ritual-night-count").textContent = `${d2}/${lastBlock.tasks.length}`;
+        document.getElementById("ritual-night-list").innerHTML = lastBlock.tasks.map(t => {
+          const checked = !!prog.doneTasks[t.id];
+          return `
+            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
+              <span class="font-body text-body-md ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(t.descricao)}</span>
+            </label>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderDados() {
+      const keys = Object.keys(state.days).sort().reverse();
+      document.getElementById("dados-days-count").textContent = `${keys.length} ${keys.length === 1 ? "dia" : "dias"}`;
+      const urlInput = document.getElementById("gsheet-url-input");
+      if (urlInput && !urlInput.value && state.lastSheetUrl) {
+        urlInput.value = state.lastSheetUrl;
+      }
+
+      document.getElementById("dados-days-list").innerHTML = keys.map(k => {
+        const d = state.days[k];
+        const active = k === state.activeDayIso;
+        const tCount = (d.blocks || []).reduce((acc, b) => acc + (b.tasks || []).length, 0);
+        return `
+          <div class="p-3 rounded-DEFAULT border ${active ? "border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container" : "border-light-outline-variant dark:border-dark-outline-variant"} flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate">${escapeHtml((d.resumo && d.resumo.data_extenso) || k)}</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${(d.blocks || []).length} blocos · ${tCount} tarefas</p>
+            </div>
+            <button type="button" data-select-iso="${escapeHtml(k)}" class="px-3 py-1.5 rounded-DEFAULT font-body text-label-sm cursor-pointer shrink-0 ${
+              active
+                ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+                : "border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface"
+            }">${active ? "Ativo" : "Abrir"}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. PARSER DE PLANILHAS (GOOGLE SHEETS CSV / XLSX) -> MODELO HUB
+    // =========================================================================
+    function parseCsvText(csvText) {
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\n" || (ch === "\r" && next === "\n")) {
+            if (ch === "\r") i++;
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else if (ch !== "\r") {
+            cell += ch;
+          }
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      if (rows.length === 0) return [];
+      const headers = rows[0].map(h => String(h || "").trim().toLowerCase());
+      return rows.slice(1).filter(r => r.some(c => String(c || "").trim() !== "")).map(r => {
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = String(r[idx] || "").trim(); });
+        return obj;
+      });
+    }
+
+    function buildDayFromTables(resumoRows, blocosRows, conteudoRows) {
+      const resumo = {
+        data_iso: new Date().toISOString().slice(0, 10),
+        data_extenso: "Rotina Importada",
+        rotina_titulo: "CADÊNCIA · ROTINA",
+        resumo_dia: "",
+        foco_planejado: "—",
+        alerta_titulo: "",
+        alerta_texto: ""
+      };
+      (resumoRows || []).forEach(r => {
+        const k = String(r.campo || r.key || "").trim().toLowerCase();
+        const v = String(r.valor || r.value || "").trim();
+        if (k && k in resumo) resumo[k] = v;
+      });
+
+      const blockMap = new Map();
+      const blocks = [];
+      const doneTasks = {};
+      let tIdx = 1;
+
+      (blocosRows || []).forEach(r => {
+        const bid = String(r.bloco_id || "b1").trim();
+        if (!blockMap.has(bid)) {
+          const blk = {
+            id: bid,
+            periodo: String(r.periodo || "Manhã").trim(),
+            inicio: String(r.bloco_inicio || "08:00").trim(),
+            fim: String(r.bloco_fim || "09:00").trim(),
+            titulo: String(r.bloco_titulo || "Bloco").trim(),
+            categoria: String(r.categoria || "Rotina").trim(),
+            tasks: []
+          };
+          blockMap.set(bid, blk);
+          blocks.push(blk);
+        }
+        const desc = String(r.tarefa_descricao || "").trim();
+        if (desc) {
+          const tid = "t" + (tIdx++);
+          blockMap.get(bid).tasks.push({
+            id: tid,
+            horario: String(r.tarefa_horario || blockMap.get(bid).inicio).trim(),
+            descricao: desc,
+            prioridade: String(r.prioridade || "Normal").trim()
+          });
+          if (String(r.concluida || "").toLowerCase() === "true") {
+            doneTasks[tid] = true;
+          }
+        }
+      });
+
+      const mindfulness = { titulo: "", subtitulo: "", conteudo: "", url: "" };
+      const pnl = { titulo: "", subtitulo: "", objetivo: "", url: "", passos: [] };
+      const estoico = { tema: "", titulo: "", conteudo: "", prompts: [] };
+
+      (conteudoRows || []).forEach((r, idx) => {
+        const tipo = String(r.tipo || "").trim();
+        if (tipo === "Mindfulness") {
+          mindfulness.titulo = r.titulo || "";
+          mindfulness.subtitulo = r.subtitulo_fonte || "";
+          mindfulness.conteudo = r.conteudo || "";
+          mindfulness.url = r.url || "";
+        } else if (tipo === "PNL_Meta") {
+          pnl.titulo = r.titulo || "";
+          pnl.subtitulo = r.subtitulo_fonte || "";
+          pnl.objetivo = r.conteudo || "";
+          pnl.url = r.url || "";
+        } else if (tipo === "PNL_Passo") {
+          pnl.passos.push({
+            titulo: r.titulo || ("Passo " + (pnl.passos.length + 1)),
+            duracao: parseInt(r.subtitulo_fonte, 10) || 60,
+            texto: r.conteudo || ""
+          });
+        } else if (tipo === "Estoico") {
+          estoico.titulo = r.titulo || "";
+          estoico.tema = r.subtitulo_fonte || "";
+          estoico.conteudo = r.conteudo || "";
+        } else if (tipo === "Estoico_Prompt") {
+          estoico.prompts.push({
+            id: "p" + (estoico.prompts.length + 1),
+            label: r.subtitulo_fonte || ("Reflexão " + (idx + 1)),
+            pergunta: r.titulo || ""
+          });
+        }
+      });
+
+      if (blocks.length === 0) {
+        throw new Error("A aba Blocos_Tarefas não contém blocos ou tarefas válidas.");
+      }
+
+      return {
+        dayObj: { resumo, blocks, mindfulness, pnl, estoico },
+        initialDoneTasks: doneTasks
+      };
+    }
+
+    function extractSheetId(input) {
+      const s = String(input || "").trim();
+      const match = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (match) return match[1];
+      if (/^[a-zA-Z0-9-_]{20,}$/.test(s)) return s;
+      return null;
+    }
+
+    async function syncGoogleSheet(urlOrId) {
+      const fb = document.getElementById("gsheet-feedback");
+      const btn = document.getElementById("gsheet-sync-btn");
+      const sheetId = extractSheetId(urlOrId);
+      if (!sheetId) {
+        fb.textContent = "Link ou ID de planilha inválido. Cole a URL completa do Google Sheets.";
+        fb.className = "rounded-DEFAULT p-3 font-body text-body-md bg-light-error-container text-light-on-error-container";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Carregando...";
+      fb.classList.add("hidden");
+
+      try {
+        const fetchTab = async (tabName) => {
+          const endpoint = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tabName)}`;
+          const resp = await fetch(endpoint);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const txt = await resp.text();
+          if (txt.trim().startsWith("<!DOCTYPE") || txt.trim().startsWith("<html")) {
+            throw new Error("A planilha está privada. Compartilhe como 'Qualquer pessoa com o link pode ver' ou importe o arquivo .xlsx abaixo.");
+          }
+          return parseCsvText(txt);
+        };
+
+        const [resumoRows, blocosRows, conteudoRows] = await Promise.all([
+          fetchTab("Resumo"),
+          fetchTab("Blocos_Tarefas"),
+          fetchTab("Conteudo_Dia")
+        ]);
+
+        const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows);
+        const iso = dayObj.resumo.data_iso;
+        state.days[iso] = dayObj;
+        state.activeDayIso = iso;
+        state.lastSheetUrl = urlOrId;
+        const prog = getProgress();
+        Object.assign(prog.doneTasks, initialDoneTasks);
+        resetPnlTimer();
+        renderAll();
+
+        fb.textContent = `Planilha sincronizada com sucesso: ${dayObj.resumo.data_extenso} (${dayObj.blocks.length} blocos).`;
+        fb.className = "rounded-DEFAULT p-3 font-body text-body-md bg-light-surface-variant text-light-primary";
+        showToast("Planilha carregada no Hub!");
+      } catch (err) {
+        fb.textContent = `Não foi possível ler diretamente do Google Sheets: ${err.message}`;
+        fb.className = "rounded-DEFAULT p-3 font-body text-body-md bg-light-secondary-container text-light-on-secondary-container";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Carregar planilha";
+      }
+    }
+
+    function importLocalSpreadsheet(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          if (file.name.toLowerCase().endsWith(".csv")) {
+            const rows = parseCsvText(new TextDecoder("utf-8").decode(e.target.result));
+            const { dayObj, initialDoneTasks } = buildDayFromTables([], rows, []);
+            const iso = dayObj.resumo.data_iso;
+            state.days[iso] = dayObj;
+            state.activeDayIso = iso;
+            Object.assign(getProgress().doneTasks, initialDoneTasks);
+            resetPnlTimer();
+            renderAll();
+            showToast("CSV importado com sucesso!");
+            switchView("hoje");
+            return;
+          }
+          if (typeof XLSX === "undefined") {
+            throw new Error("Biblioteca XLSX não disponível no momento.");
+          }
+          const wb = XLSX.read(new Uint8Array(e.target.result), { type: "array" });
+          const toNormalizedRows = (sheetName) => {
+            const ws = wb.Sheets[sheetName];
+            if (!ws) return [];
+            const raw = XLSX.utils.sheet_to_json(ws, { defval: "" });
+            return raw.map(obj => {
+              const norm = {};
+              Object.keys(obj).forEach(k => { norm[String(k).trim().toLowerCase()] = String(obj[k]).trim(); });
+              return norm;
+            });
+          };
+
+          const resumoRows = toNormalizedRows("Resumo");
+          const blocosRows = toNormalizedRows("Blocos_Tarefas");
+          const conteudoRows = toNormalizedRows("Conteudo_Dia");
+          const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows);
+          const iso = dayObj.resumo.data_iso;
+          state.days[iso] = dayObj;
+          state.activeDayIso = iso;
+          Object.assign(getProgress().doneTasks, initialDoneTasks);
+          resetPnlTimer();
+          renderAll();
+          showToast(`Planilha "${dayObj.resumo.data_extenso}" importada!`);
+          switchView("hoje");
+        } catch (err) {
+          showToast("Erro ao ler planilha: " + err.message);
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function exportCurrentDayXlsx() {
+      if (typeof XLSX === "undefined") {
+        showToast("Biblioteca de exportação indisponível.");
+        return;
+      }
+      const day = getDay();
+      const prog = getProgress();
+      const res = day.resumo || {};
+
+      const resumoSheetData = [
+        ["Campo", "Valor"],
+        ["data_iso", res.data_iso || state.activeDayIso],
+        ["data_extenso", res.data_extenso || ""],
+        ["rotina_titulo", res.rotina_titulo || ""],
+        ["resumo_dia", res.resumo_dia || ""],
+        ["foco_planejado", res.foco_planejado || ""],
+        ["alerta_titulo", res.alerta_titulo || ""],
+        ["alerta_texto", res.alerta_texto || ""]
+      ];
+
+      const blocosSheetData = [
+        ["bloco_id", "periodo", "bloco_inicio", "bloco_fim", "bloco_titulo", "categoria", "tarefa_horario", "tarefa_descricao", "prioridade", "concluida"]
+      ];
+      (day.blocks || []).forEach(b => {
+        (b.tasks || []).forEach(t => {
+          blocosSheetData.push([
+            b.id, b.periodo, b.inicio, b.fim, b.titulo, b.categoria,
+            t.horario, t.descricao, t.prioridade || "Normal", prog.doneTasks[t.id] ? "TRUE" : "FALSE"
+          ]);
+        });
+      });
+
+      const conteudoSheetData = [
+        ["tipo", "ordem", "titulo", "subtitulo_fonte", "conteudo", "url"]
+      ];
+      if (day.mindfulness && day.mindfulness.titulo) {
+        conteudoSheetData.push(["Mindfulness", 1, day.mindfulness.titulo, day.mindfulness.subtitulo, day.mindfulness.conteudo, day.mindfulness.url]);
+      }
+      if (day.pnl && day.pnl.titulo) {
+        conteudoSheetData.push(["PNL_Meta", 1, day.pnl.titulo, day.pnl.subtitulo, day.pnl.objetivo, day.pnl.url]);
+        (day.pnl.passos || []).forEach((p, i) => {
+          conteudoSheetData.push(["PNL_Passo", i + 1, p.titulo, String(p.duracao || 60), p.texto, ""]);
+        });
+      }
+      if (day.estoico && day.estoico.titulo) {
+        conteudoSheetData.push(["Estoico", 1, day.estoico.titulo, day.estoico.tema, day.estoico.conteudo, ""]);
+        (day.estoico.prompts || []).forEach((pr, i) => {
+          conteudoSheetData.push(["Estoico_Prompt", i + 1, pr.pergunta, pr.label || "", (prog.stoicAnswers && prog.stoicAnswers[pr.id]) || "", ""]);
+        });
+      }
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumoSheetData), "Resumo");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(blocosSheetData), "Blocos_Tarefas");
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(conteudoSheetData), "Conteudo_Dia");
+      XLSX.writeFile(wb, `Rotina - ${res.data_iso || state.activeDayIso}.xlsx`);
+      showToast("Planilha .xlsx exportada!");
+    }
+
+    // =========================================================================
+    // 6. TIMERS (FOCO COGNITIVO & RESPIRAÇÃO 4-7-8 / 4-4-6)
+    // =========================================================================
+    let focusMinutes = 50;
+    let focusRemaining = 50 * 60;
+    let focusRunning = false;
+    let focusInterval = null;
+
+    function updateFocusUI() {
+      const formatted = formatClock(focusRemaining);
+      document.getElementById("focus-clock").textContent = formatted;
+      document.getElementById("hoje-focus-btn-label").textContent = formatted;
+      document.getElementById("focus-start-btn").textContent = focusRunning ? "Pausar foco" : "Iniciar foco";
+
+      document.querySelectorAll(".focus-preset-btn").forEach(btn => {
+        const act = Number(btn.dataset.focusMin) === focusMinutes;
+        btn.className = act
+          ? "focus-preset-btn py-1.5 rounded-DEFAULT border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm cursor-pointer"
+          : "focus-preset-btn py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm cursor-pointer";
+      });
+    }
+
+    function toggleFocus() {
+      if (focusRunning) {
+        clearInterval(focusInterval);
+        focusRunning = false;
+      } else {
+        focusRunning = true;
+        focusInterval = setInterval(() => {
+          focusRemaining--;
+          if (focusRemaining <= 0) {
+            clearInterval(focusInterval);
+            focusRunning = false;
+            focusRemaining = focusMinutes * 60;
+            showToast("Bloco de foco concluído! Faça uma breve pausa.");
+          }
+          updateFocusUI();
+        }, 1000);
+      }
+      updateFocusUI();
+    }
+
+    let breathMode = "478";
+    let breathRunning = false;
+    let breathTimer = null;
+    function breathPattern() {
+      return breathMode === "478"
+        ? [{ label: "Inspirar", sec: 4, scale: 1.25 }, { label: "Reter", sec: 7, scale: 1.25 }, { label: "Expirar", sec: 8, scale: 0.9 }]
+        : [{ label: "Inspirar", sec: 4, scale: 1.25 }, { label: "Reter", sec: 4, scale: 1.25 }, { label: "Expirar", sec: 6, scale: 0.9 }];
+    }
+    function stopBreath() {
+      breathRunning = false;
+      clearInterval(breathTimer);
+      document.getElementById("breath-orb").style.transform = "scale(1)";
+      document.getElementById("breath-phase").textContent = "Toque";
+      document.getElementById("breath-sec").textContent = "Iniciar";
+      const p = breathPattern();
+      document.getElementById("breath-desc").textContent = `Inspirar ${p[0].sec}s · Reter ${p[1].sec}s · Expirar ${p[2].sec}s`;
+      document.querySelectorAll(".breath-mode-btn").forEach(b => {
+        const act = b.dataset.breath === breathMode;
+        b.className = act
+          ? "breath-mode-btn px-2.5 py-1 rounded-DEFAULT border border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm cursor-pointer"
+          : "breath-mode-btn px-2.5 py-1 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm cursor-pointer";
+      });
+    }
+
+    // =========================================================================
+    // 7. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      const nav = e.target.closest("[data-view]");
+      if (nav) { switchView(nav.dataset.view); return; }
+
+      const jump = e.target.closest("[data-jump]");
+      if (jump) { switchView(jump.dataset.jump); return; }
+
+      const period = e.target.closest(".period-pill");
+      if (period) {
+        state.periodFilter = period.dataset.period;
+        renderTimeline();
+        return;
+      }
+
+      const openBlock = e.target.closest("[data-open-block]");
+      if (openBlock) {
+        const bid = openBlock.dataset.openBlock;
+        state.periodFilter = "Todos";
+        switchView("timeline");
+        renderTimeline();
+        setTimeout(() => {
+          const el = document.getElementById("timeline-block-" + bid);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 60);
+        return;
+      }
+
+      const completeBlock = e.target.closest("[data-complete-block]");
+      if (completeBlock) {
+        const bid = completeBlock.dataset.completeBlock;
+        const blk = (getDay().blocks || []).find(b => b.id === bid);
+        if (blk) {
+          const prog = getProgress();
+          const allDone = blk.tasks.length > 0 && blk.tasks.every(t => prog.doneTasks[t.id]);
+          blk.tasks.forEach(t => { prog.doneTasks[t.id] = !allDone; });
+          renderAll();
+          showToast(allDone ? "Bloco reaberto" : "Bloco concluído!");
+        }
+        return;
+      }
+
+      const addTaskBlk = e.target.closest("[data-add-task-block]");
+      if (addTaskBlk) {
+        const bid = addTaskBlk.dataset.addTaskBlock;
+        const blk = (getDay().blocks || []).find(b => b.id === bid);
+        document.getElementById("modal-block-id").value = bid;
+        document.getElementById("modal-task-time").value = blk ? blk.inicio : "10:00";
+        document.getElementById("inline-task-modal").classList.remove("hidden");
+        document.getElementById("modal-task-desc").focus();
+        return;
+      }
+
+      const cupBtn = e.target.closest("[data-cup]");
+      if (cupBtn) {
+        const idx = Number(cupBtn.dataset.cup);
+        const prog = getProgress();
+        prog.waterCups = prog.waterCups === idx ? idx - 1 : idx;
+        renderAll();
+        return;
+      }
+
+      const pnlStep = e.target.closest("[data-pnl-step]");
+      if (pnlStep) {
+        const idx = Number(pnlStep.dataset.pnlStep);
+        const passos = (getDay().pnl && getDay().pnl.passos) || [];
+        if (passos[idx]) {
+          clearInterval(pnlTimer.interval);
+          pnlTimer.running = false;
+          pnlTimer.stepIdx = idx;
+          pnlTimer.remaining = passos[idx].duracao || 60;
+          renderMente();
+        }
+        return;
+      }
+
+      const selIso = e.target.closest("[data-select-iso]");
+      if (selIso) {
+        state.activeDayIso = selIso.dataset.selectIso;
+        resetPnlTimer();
+        renderAll();
+        showToast("Dia selecionado!");
+        return;
+      }
+
+      const focusPre = e.target.closest(".focus-preset-btn");
+      if (focusPre) {
+        focusMinutes = Number(focusPre.dataset.focusMin);
+        clearInterval(focusInterval);
+        focusRunning = false;
+        focusRemaining = focusMinutes * 60;
+        updateFocusUI();
+        return;
+      }
+
+      const breathBtn = e.target.closest(".breath-mode-btn");
+      if (breathBtn) {
+        breathMode = breathBtn.dataset.breath;
+        stopBreath();
+        return;
+      }
+    });
+
+    document.addEventListener("change", (e) => {
+      if (e.target.matches("input[data-task-id]")) {
+        getProgress().doneTasks[e.target.dataset.taskId] = e.target.checked;
+        renderAll();
+      } else if (e.target.matches("input[data-habit-id]")) {
+        getProgress().doneHabits[e.target.dataset.habitId] = e.target.checked;
+        renderHoje();
+        saveState();
+      }
+    });
+
+    document.getElementById("sidebar-day-select").addEventListener("change", (e) => {
+      state.activeDayIso = e.target.value;
+      resetPnlTimer();
+      renderAll();
+      showToast("Planilha alterada");
+    });
+
+    document.getElementById("theme-toggle-desktop").addEventListener("click", toggleTheme);
+    document.getElementById("theme-toggle-mobile").addEventListener("click", toggleTheme);
+    document.getElementById("hoje-focus-shortcut").addEventListener("click", toggleFocus);
+    document.getElementById("focus-start-btn").addEventListener("click", toggleFocus);
+    document.getElementById("focus-reset-btn").addEventListener("click", () => {
+      clearInterval(focusInterval);
+      focusRunning = false;
+      focusRemaining = focusMinutes * 60;
+      updateFocusUI();
+    });
+
+    document.getElementById("hoje-new-block-btn").addEventListener("click", () => {
+      switchView("timeline");
+      document.getElementById("new-block-panel").classList.remove("hidden");
+      document.getElementById("nb-title").focus();
+    });
+
+    document.getElementById("toggle-new-block-btn").addEventListener("click", () => {
+      document.getElementById("new-block-panel").classList.toggle("hidden");
+    });
+
+    document.getElementById("new-block-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inicio = document.getElementById("nb-start").value;
+      const fim = document.getElementById("nb-end").value;
+      const titulo = document.getElementById("nb-title").value.trim();
+      const categoria = document.getElementById("nb-cat").value;
+      if (!titulo) return;
+      const startH = parseInt(inicio.split(":")[0], 10) || 0;
+      const periodo = startH < 12 ? "Manhã" : startH < 18 ? "Tarde" : "Noite";
+      const day = getDay();
+      day.blocks.push({
+        id: "b_custom_" + Date.now(),
+        periodo,
+        inicio,
+        fim,
+        titulo,
+        categoria,
+        tasks: []
+      });
+      day.blocks.sort((a, b) => timeToMin(a.inicio) - timeToMin(b.inicio));
+      e.target.reset();
+      document.getElementById("new-block-panel").classList.add("hidden");
+      renderAll();
+      showToast("Novo bloco criado!");
+    });
+
+    document.getElementById("quick-task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("quick-task-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      const prog = getProgress();
+      prog.quickTasks.push({ id: "qt_" + Date.now(), descricao: val });
+      inp.value = "";
+      renderAll();
+      showToast("Tarefa adicionada!");
+    });
+
+    document.getElementById("timeline-search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderTimeline();
+      if (window.lucide) window.lucide.createIcons();
+    });
+
+    document.getElementById("timeline-scroll-now").addEventListener("click", () => {
+      state.periodFilter = "Todos";
+      renderTimeline();
+      const el = document.querySelector(".timeline-current-anchor");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        showToast("Horário atual fora dos blocos planejados");
+      }
+    });
+
+    document.getElementById("close-task-modal").addEventListener("click", () => {
+      document.getElementById("inline-task-modal").classList.add("hidden");
+    });
+    document.getElementById("cancel-task-modal").addEventListener("click", () => {
+      document.getElementById("inline-task-modal").classList.add("hidden");
+    });
+
+    document.getElementById("inline-task-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bid = document.getElementById("modal-block-id").value;
+      const horario = document.getElementById("modal-task-time").value;
+      const prioridade = document.getElementById("modal-task-priority").value;
+      const descricao = document.getElementById("modal-task-desc").value.trim();
+      if (!descricao) return;
+      const blk = (getDay().blocks || []).find(b => b.id === bid);
+      if (blk) {
+        blk.tasks.push({ id: "t_custom_" + Date.now(), horario, descricao, prioridade });
+        blk.tasks.sort((a, b) => timeToMin(a.horario) - timeToMin(b.horario));
+      }
+      document.getElementById("modal-task-desc").value = "";
+      document.getElementById("inline-task-modal").classList.add("hidden");
+      renderAll();
+      showToast("Tarefa adicionada ao bloco!");
+    });
+
+    // Mindfulness & PNL & Stoic listeners
+    document.getElementById("mind-read-toggle").addEventListener("click", () => {
+      const prog = getProgress();
+      prog.mindRead = !prog.mindRead;
+      renderMente();
+      saveState();
+    });
+
+    document.getElementById("pnl-play-btn").addEventListener("click", () => {
+      const passos = (getDay().pnl && getDay().pnl.passos) || [];
+      if (passos.length === 0) return;
+      if (pnlTimer.running) {
+        clearInterval(pnlTimer.interval);
+        pnlTimer.running = false;
+        renderMente();
+      } else {
+        pnlTimer.running = true;
+        pnlTimer.interval = setInterval(() => {
+          pnlTimer.remaining--;
+          if (pnlTimer.remaining <= 0) {
+            if (pnlTimer.stepIdx < passos.length - 1) {
+              pnlTimer.stepIdx++;
+              pnlTimer.remaining = passos[pnlTimer.stepIdx].duracao || 60;
+              showToast(`Passo ${pnlTimer.stepIdx + 1}: ${passos[pnlTimer.stepIdx].titulo}`);
+            } else {
+              clearInterval(pnlTimer.interval);
+              pnlTimer.running = false;
+              pnlTimer.remaining = 0;
+              showToast("Exercício de PNL concluído!");
+            }
+          }
+          renderMente();
+        }, 1000);
+        renderMente();
+      }
+    });
+
+    document.getElementById("pnl-next-btn").addEventListener("click", () => {
+      const passos = (getDay().pnl && getDay().pnl.passos) || [];
+      if (passos.length === 0) return;
+      clearInterval(pnlTimer.interval);
+      pnlTimer.running = false;
+      pnlTimer.stepIdx = (pnlTimer.stepIdx + 1) % passos.length;
+      pnlTimer.remaining = passos[pnlTimer.stepIdx].duracao || 60;
+      renderMente();
+    });
+
+    document.getElementById("pnl-reset-btn").addEventListener("click", () => {
+      resetPnlTimer();
+      renderMente();
+    });
+
+    document.getElementById("save-stoic-btn").addEventListener("click", () => {
+      const prog = getProgress();
+      document.querySelectorAll("textarea[data-stoic-prompt]").forEach(ta => {
+        prog.stoicAnswers[ta.dataset.stoicPrompt] = ta.value.trim();
+      });
+      saveState();
+      document.getElementById("stoic-save-status").textContent = "Salvo neste navegador";
+      showToast("Reflexões estoicas salvas!");
+    });
+
+    // Hydration & Breathing
+    document.getElementById("water-add-btn").addEventListener("click", () => {
+      const prog = getProgress();
+      if ((prog.waterCups || 0) < 12) {
+        prog.waterCups = (prog.waterCups || 0) + 1;
+        renderAll();
+        showToast(`+250 ml registrado (${prog.waterCups * 250} ml)`);
+      } else {
+        showToast("Meta de 3.000 ml atingida!");
+      }
+    });
+    document.getElementById("water-reset-btn").addEventListener("click", () => {
+      getProgress().waterCups = 0;
+      renderAll();
+    });
+
+    document.getElementById("breath-orb").addEventListener("click", () => {
+      if (breathRunning) { stopBreath(); return; }
+      breathRunning = true;
+      const pat = breathPattern();
+      let idx = 0;
+      let left = pat[0].sec;
+      const orb = document.getElementById("breath-orb");
+      function tick() {
+        const cur = pat[idx];
+        document.getElementById("breath-phase").textContent = cur.label;
+        document.getElementById("breath-sec").textContent = cur.sec > 0 ? left + "s" : "";
+        orb.style.transform = `scale(${cur.scale})`;
+        left--;
+        if (left < 0) {
+          idx = (idx + 1) % pat.length;
+          left = pat[idx].sec;
+        }
+      }
+      tick();
+      breathTimer = setInterval(tick, 1000);
+    });
+
+    // Planilha & Dados listeners
+    document.getElementById("gsheet-sync-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      syncGoogleSheet(document.getElementById("gsheet-url-input").value);
+    });
+
+    document.getElementById("sheet-file-input").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) importLocalSpreadsheet(f);
+      e.target.value = "";
+    });
+
+    const dropZone = document.getElementById("drop-zone");
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); });
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) importLocalSpreadsheet(f);
+    });
+
+    document.getElementById("export-xlsx-btn").addEventListener("click", exportCurrentDayXlsx);
+
+    // =========================================================================
+    // 7B. FIREBASE AUTH + FIRESTORE REAL-TIME SYNC (MAKE + HUB)
+    // =========================================================================
+    const fbState = {
+      app: null,
+      auth: null,
+      db: null,
+      user: null,
+      unsubRoutines: null,
+      unsubProgress: null,
+      suppressPush: false
+    };
+
+    function parseFirebaseConfigInput(raw) {
+      let txt = String(raw || "").trim();
+      const start = txt.indexOf("{");
+      const end = txt.lastIndexOf("}");
+      if (start !== -1 && end !== -1) {
+        txt = txt.slice(start, end + 1);
+      }
+      // Allow JS object literal syntax pasted directly from Firebase Console
+      const normalized = txt
+        .replace(/([\{\,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+        .replace(/'/g, '"')
+        .replace(/,\s*}/g, "}");
+      const cfg = JSON.parse(normalized);
+      if (!cfg.apiKey || !cfg.projectId) {
+        throw new Error("Informe pelo menos apiKey e projectId no JSON do Firebase.");
+      }
+      return cfg;
+    }
+
+    function updateFirebaseUI() {
+      const pill = document.getElementById("fb-status-pill");
+      const form = document.getElementById("fb-connect-form");
+      const panel = document.getElementById("fb-connected-panel");
+      const userLbl = document.getElementById("fb-user-label");
+      const sideLbl = document.getElementById("sidebar-sync-label");
+      const cfgArea = document.getElementById("fb-config-input");
+      if (cfgArea && !cfgArea.value && state.fbConfigRaw) {
+        cfgArea.value = state.fbConfigRaw;
+      }
+      if (fbState.user) {
+        pill.textContent = "Conectado · Tempo real";
+        pill.className = "font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary";
+        form.classList.add("hidden");
+        panel.classList.remove("hidden");
+        panel.classList.add("flex");
+        userLbl.textContent = `Conectado como ${fbState.user.email}`;
+        if (sideLbl) sideLbl.textContent = "Firebase";
+      } else {
+        pill.textContent = "Desconectado";
+        pill.className = "font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant";
+        form.classList.remove("hidden");
+        panel.classList.add("hidden");
+        panel.classList.remove("flex");
+        if (sideLbl) sideLbl.textContent = "Local";
+      }
+    }
+
+    function normalizeFirestoreRoutine(docId, data) {
+      if (data && data.resumo && Array.isArray(data.blocks)) {
+        return data;
+      }
+      // Also support flat Make payloads { resumoRows, blocosRows, conteudoRows }
+      if (data && Array.isArray(data.blocosRows)) {
+        return buildDayFromTables(data.resumoRows || [], data.blocosRows || [], data.conteudoRows || []).dayObj;
+      }
+      return null;
+    }
+
+    function subscribeFirestore() {
+      if (!fbState.db || !fbState.user) return;
+      if (fbState.unsubRoutines) fbState.unsubRoutines();
+      if (fbState.unsubProgress) fbState.unsubProgress();
+
+      fbState.unsubRoutines = fbState.db.collection("rotinas").onSnapshot((snap) => {
+        let latestIso = state.activeDayIso;
+        const remoteIsos = [];
+        snap.forEach((doc) => {
+          const parsed = normalizeFirestoreRoutine(doc.id, doc.data());
+          if (parsed) {
+            const iso = (parsed.resumo && parsed.resumo.data_iso) || doc.id;
+            state.days[iso] = parsed;
+            remoteIsos.push(iso);
+          }
+        });
+        if (remoteIsos.length > 0) {
+          remoteIsos.sort().reverse();
+          if (!state.days[latestIso] || remoteIsos[0] > latestIso) {
+            state.activeDayIso = remoteIsos[0];
+          }
+          fbState.suppressPush = true;
+          resetPnlTimer();
+          renderAll();
+          fbState.suppressPush = false;
+        }
+      }, (err) => {
+        showFirebaseFeedback("Erro ao ouvir coleção rotinas: " + err.message, true);
+      });
+
+      fbState.unsubProgress = fbState.db.collection("progresso").onSnapshot((snap) => {
+        let changed = false;
+        snap.forEach((doc) => {
+          const remoteProg = doc.data();
+          if (remoteProg) {
+            state.progress[doc.id] = Object.assign({
+              doneTasks: {}, quickTasks: [], doneHabits: {}, waterCups: 0, mindRead: false, stoicAnswers: {}
+            }, remoteProg);
+            changed = true;
+          }
+        });
+        if (changed) {
+          fbState.suppressPush = true;
+          renderAll();
+          fbState.suppressPush = false;
+        }
+      }, (err) => {
+        showFirebaseFeedback("Erro ao ouvir coleção progresso: " + err.message, true);
+      });
+    }
+
+    function pushProgressToFirestore(iso) {
+      if (!fbState.db || !fbState.user) return;
+      const prog = state.progress[iso];
+      if (!prog) return;
+      fbState.db.collection("progresso").doc(iso).set(prog, { merge: true }).catch(() => {});
+    }
+
+    async function pushCurrentRoutineToFirestore() {
+      if (!fbState.db || !fbState.user) return;
+      const iso = state.activeDayIso;
+      const day = getDay();
+      try {
+        await fbState.db.collection("rotinas").doc(iso).set(day, { merge: true });
+        await fbState.db.collection("progresso").doc(iso).set(getProgress(), { merge: true });
+        showFirebaseFeedback(`Dia ${iso} enviado para o Firebase (coleções rotinas e progresso).`, false);
+        showToast("Sincronizado com o Firebase!");
+      } catch (err) {
+        showFirebaseFeedback("Erro ao gravar no Firebase: " + err.message, true);
+      }
+    }
+
+    function showFirebaseFeedback(msg, isErr) {
+      const fb = document.getElementById("fb-feedback");
+      if (!fb) return;
+      fb.textContent = msg;
+      fb.className = isErr
+        ? "rounded-DEFAULT p-3 font-body text-body-md bg-light-secondary-container text-light-on-secondary-container"
+        : "rounded-DEFAULT p-3 font-body text-body-md bg-light-surface-variant text-light-primary";
+    }
+
+    function initFirebaseApp(cfg) {
+      if (typeof firebase === "undefined") {
+        throw new Error("SDK do Firebase não carregou. Verifique sua conexão.");
+      }
+      if (!fbState.app) {
+        fbState.app = firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(cfg);
+        fbState.auth = firebase.auth();
+        fbState.db = firebase.firestore();
+        fbState.auth.onAuthStateChanged((user) => {
+          fbState.user = user || null;
+          updateFirebaseUI();
+          if (user) {
+            subscribeFirestore();
+          }
+        });
+      }
+    }
+
+    document.getElementById("fb-connect-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawCfg = document.getElementById("fb-config-input").value.trim();
+      const email = document.getElementById("fb-email-input").value.trim();
+      const pass = document.getElementById("fb-pass-input").value;
+      const btn = document.getElementById("fb-connect-btn");
+      btn.disabled = true;
+      try {
+        const cfg = parseFirebaseConfigInput(rawCfg);
+        state.fbConfigRaw = JSON.stringify(cfg, null, 2);
+        saveState();
+        initFirebaseApp(cfg);
+        await fbState.auth.signInWithEmailAndPassword(email, pass);
+        showFirebaseFeedback("Conectado com sucesso! Sincronização em tempo real ativa.", false);
+        showToast("Firebase conectado!");
+      } catch (err) {
+        showFirebaseFeedback("Falha ao conectar: " + err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("fb-push-today-btn").addEventListener("click", pushCurrentRoutineToFirestore);
+
+    document.getElementById("fb-disconnect-btn").addEventListener("click", async () => {
+      if (fbState.unsubRoutines) fbState.unsubRoutines();
+      if (fbState.unsubProgress) fbState.unsubProgress();
+      if (fbState.auth) {
+        try { await fbState.auth.signOut(); } catch (e) {}
+      }
+      fbState.user = null;
+      updateFirebaseUI();
+      showToast("Desconectado do Firebase");
+    });
+
+    // Auto-reconectar se já houver firebaseConfig salvo
+    if (state.fbConfigRaw) {
+      try {
+        initFirebaseApp(parseFirebaseConfigInput(state.fbConfigRaw));
+      } catch (e) {}
+    }
+    updateFirebaseUI();
+
+    // =========================================================================
+    // 8. INICIALIZAÇÃO
+    // =========================================================================
+    applyTheme();
+    resetPnlTimer();
+    updateFocusUI();
+    stopBreath();
+    renderAll();
+    switchView("hoje");
+  </script>
+</body>
+</html>
