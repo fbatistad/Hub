@@ -424,7 +424,13 @@
           <div class="flex flex-col gap-1">
             <span id="timeline-date-mono" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Terça, 8 de dezembro de 2026</span>
             <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Timeline por blocos</h1>
-            <p id="timeline-summary-line" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <p id="timeline-summary-line" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+              <button type="button" id="timeline-restore-discarded" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3 h-3 shrink-0" aria-hidden="true"></i>
+                <span id="timeline-restore-label">Restaurar descartadas</span>
+              </button>
+            </div>
           </div>
           <div class="flex items-center gap-2.5 shrink-0">
             <button type="button" id="timeline-scroll-now" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low transition-colors cursor-pointer">
@@ -919,8 +925,8 @@
         <input type="hidden" id="modal-block-id" />
         <div class="grid grid-cols-3 gap-2.5">
           <div class="flex flex-col gap-1">
-            <label for="modal-task-time" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Horário</label>
-            <input id="modal-task-time" type="time" value="10:00" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
+            <label for="modal-task-time" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Horário fixo (opcional)</label>
+            <input id="modal-task-time" type="time" value="" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
           </div>
           <div class="col-span-2 flex flex-col gap-1">
             <label for="modal-task-priority" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Prioridade</label>
@@ -1006,6 +1012,15 @@
       }
     }
 
+    const DEFAULT_FIREBASE_CONFIG = JSON.stringify({
+      apiKey: "AIzaSyDV7GmyI46YnhdGNy09G60gQvLRMucPkkc",
+      authDomain: "rotina-fb.firebaseapp.com",
+      projectId: "rotina-fb",
+      storageBucket: "rotina-fb.firebasestorage.app",
+      messagingSenderId: "295039355072",
+      appId: "1:295039355072:web:fc9bb757e240da2aed4525"
+    }, null, 2);
+
     const persisted = loadState();
     const initialPersistedDays = (persisted && persisted.days) ? persisted.days : {};
     const initialIsos = Object.keys(initialPersistedDays).sort().reverse();
@@ -1017,7 +1032,7 @@
       progress: (persisted && persisted.progress) ? persisted.progress : {},
       theme: (persisted && persisted.theme) ? persisted.theme : "light",
       lastSheetUrl: (persisted && persisted.lastSheetUrl) ? persisted.lastSheetUrl : "",
-      fbConfigRaw: (persisted && persisted.fbConfigRaw) ? persisted.fbConfigRaw : "",
+      fbConfigRaw: (persisted && persisted.fbConfigRaw) ? persisted.fbConfigRaw : DEFAULT_FIREBASE_CONFIG,
       activeView: "hoje",
       periodFilter: "Todos",
       searchQuery: ""
@@ -1032,6 +1047,7 @@
       if (!state.progress[k]) {
         state.progress[k] = {
           doneTasks: {},
+          discardedTasks: {},
           quickTasks: [],
           doneHabits: {},
           waterCups: 0,
@@ -1039,6 +1055,7 @@
           stoicAnswers: {}
         };
       }
+      if (!state.progress[k].discardedTasks) state.progress[k].discardedTasks = {};
       return state.progress[k];
     }
 
@@ -1144,19 +1161,40 @@
       }
     }
 
+    function isTaskDiscarded(prog, taskId) {
+      return Boolean(prog && prog.discardedTasks && prog.discardedTasks[taskId]);
+    }
+
+    function cleanTaskTime(raw) {
+      const s = String(raw || "").trim();
+      if (!s || s === "-" || s === "—" || /^n\/?a$/i.test(s)) return "";
+      return s;
+    }
+
+    function formatTimeBadgeHtml(rawHorario) {
+      const h = cleanTaskTime(rawHorario);
+      if (!h) return "";
+      return `<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-mono text-mono-sm font-bold tabular-nums">${escapeHtml(h)}</span>`;
+    }
+
     function getDayStats() {
       const day = getDay();
       const prog = getProgress();
       let total = 0;
       let done = 0;
+      let discarded = 0;
       (day.blocks || []).forEach(b => {
         (b.tasks || []).forEach(t => {
+          if (isTaskDiscarded(prog, t.id)) {
+            discarded++;
+            return;
+          }
           total++;
           if (prog.doneTasks[t.id]) done++;
         });
       });
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
-      return { total, done, pct };
+      return { total, done, pct, discarded };
     }
 
     // =========================================================================
@@ -1296,7 +1334,7 @@
       let nowLineInserted = false;
 
       const blocksHtml = blocks.map(b => {
-        const bTasks = b.tasks || [];
+        const bTasks = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
         const bDone = bTasks.filter(t => prog.doneTasks[t.id]).length;
         const isAllDone = bTasks.length > 0 && bDone === bTasks.length;
         const sMin = timeToMin(b.inicio);
@@ -1355,8 +1393,9 @@
       const highTasks = [];
       blocks.forEach(b => {
         (b.tasks || []).forEach(t => {
+          if (isTaskDiscarded(prog, t.id)) return;
           if (String(t.prioridade || "").toLowerCase() === "alta") {
-            highTasks.push({ id: t.id, horario: t.horario, descricao: t.descricao, isQuick: false });
+            highTasks.push({ id: t.id, horario: cleanTaskTime(t.horario), descricao: t.descricao, isQuick: false });
           }
         });
       });
@@ -1378,7 +1417,9 @@
                   <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
                   <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
                 </label>
-                <span class="shrink-0 font-mono text-mono-sm px-2 py-0.5 rounded-full ${t.isQuick ? "bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant" : "bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container"} tabular-nums">${escapeHtml(t.horario)}</span>
+                ${t.isQuick
+                  ? '<span class="shrink-0 font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">Hoje</span>'
+                  : formatTimeBadgeHtml(t.horario)}
               </div>
             `;
           }).join("");
@@ -1413,6 +1454,16 @@
 
       document.getElementById("timeline-date-mono").textContent = res.data_extenso || state.activeDayIso;
       document.getElementById("timeline-summary-line").textContent = `${blocks.length} blocos planejados · ${stats.done} de ${stats.total} tarefas concluídas`;
+      const restoreBtn = document.getElementById("timeline-restore-discarded");
+      const restoreLbl = document.getElementById("timeline-restore-label");
+      if (restoreBtn && restoreLbl) {
+        if (stats.discarded > 0) {
+          restoreLbl.textContent = `Restaurar ${stats.discarded} descartada${stats.discarded === 1 ? "" : "s"}`;
+          restoreBtn.classList.remove("hidden");
+        } else {
+          restoreBtn.classList.add("hidden");
+        }
+      }
 
       // Pills de período
       document.querySelectorAll(".period-pill").forEach(btn => {
@@ -1446,25 +1497,37 @@
           : "";
         lastPeriodo = b.periodo;
 
-        const visibleTasks = (b.tasks || []).filter(t => !q || t.descricao.toLowerCase().includes(q) || String(t.horario).includes(q) || b.titulo.toLowerCase().includes(q));
+        const visibleTasks = (b.tasks || []).filter(t => {
+          if (isTaskDiscarded(prog, t.id)) return false;
+          if (!q) return true;
+          return t.descricao.toLowerCase().includes(q) || cleanTaskTime(t.horario).includes(q) || b.titulo.toLowerCase().includes(q);
+        });
         const doneCount = visibleTasks.filter(t => prog.doneTasks[t.id]).length;
         const allDone = visibleTasks.length > 0 && doneCount === visibleTasks.length;
         const isCurrent = nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim);
 
-        const tasksHtml = visibleTasks.map(t => {
-          const checked = !!prog.doneTasks[t.id];
-          const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
-          return `
-            <div class="flex items-start justify-between gap-3">
-              <label class="inline-flex items-start gap-3 cursor-pointer flex-1 min-w-0">
-                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
-                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-              </label>
-              ${isHigh && !checked ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Prioridade</span>' : ''}
-            </div>
-          `;
-        }).join("");
+        const tasksHtml = visibleTasks.length === 0
+          ? `<p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Nenhuma tarefa ativa neste bloco hoje.</p>`
+          : visibleTasks.map(t => {
+              const checked = !!prog.doneTasks[t.id];
+              const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
+              const timeBadge = formatTimeBadgeHtml(t.horario);
+              return `
+                <div class="group flex items-start justify-between gap-2.5">
+                  <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                    <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+                    <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
+                  </label>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${timeBadge}
+                    ${isHigh && !checked ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Prioridade</span>' : ''}
+                    <button type="button" data-discard-task="${escapeHtml(t.id)}" title="Descartar tarefa hoje" aria-label="Descartar tarefa hoje" class="p-1 rounded-DEFAULT text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-light-secondary dark:hover:text-dark-secondary hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer">
+                      <i data-lucide="x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("");
 
         const nowBanner = isCurrent ? `
           <div class="flex items-center gap-2.5 px-1" aria-label="Horário atual ${formatNowHHMM()}">
@@ -1663,30 +1726,36 @@
       const lastBlock = blocks[blocks.length - 1];
 
       if (firstBlock) {
-        const d1 = firstBlock.tasks.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-morning-count").textContent = `${d1}/${firstBlock.tasks.length}`;
-        document.getElementById("ritual-morning-list").innerHTML = firstBlock.tasks.map(t => {
+        const activeFirst = (firstBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+        const d1 = activeFirst.filter(t => prog.doneTasks[t.id]).length;
+        document.getElementById("ritual-morning-count").textContent = `${d1}/${activeFirst.length}`;
+        document.getElementById("ritual-morning-list").innerHTML = activeFirst.map(t => {
           const checked = !!prog.doneTasks[t.id];
           return `
-            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
-              <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
+            <label class="flex items-start justify-between gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+              <span class="inline-flex items-start gap-2.5 min-w-0 flex-1">
+                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
+              </span>
+              ${formatTimeBadgeHtml(t.horario)}
             </label>
           `;
         }).join("");
       }
 
       if (lastBlock && lastBlock !== firstBlock) {
-        const d2 = lastBlock.tasks.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-night-count").textContent = `${d2}/${lastBlock.tasks.length}`;
-        document.getElementById("ritual-night-list").innerHTML = lastBlock.tasks.map(t => {
+        const activeLast = (lastBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+        const d2 = activeLast.filter(t => prog.doneTasks[t.id]).length;
+        document.getElementById("ritual-night-count").textContent = `${d2}/${activeLast.length}`;
+        document.getElementById("ritual-night-list").innerHTML = activeLast.map(t => {
           const checked = !!prog.doneTasks[t.id];
           return `
-            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums mt-0.5 shrink-0">${escapeHtml(t.horario)}</span>
-              <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
+            <label class="flex items-start justify-between gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
+              <span class="inline-flex items-start gap-2.5 min-w-0 flex-1">
+                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
+                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
+              </span>
+              ${formatTimeBadgeHtml(t.horario)}
             </label>
           `;
         }).join("");
@@ -2149,14 +2218,26 @@
         return;
       }
 
+      const discardTaskBtn = e.target.closest("[data-discard-task]");
+      if (discardTaskBtn) {
+        const tid = discardTaskBtn.dataset.discardTask;
+        const prog = getProgress();
+        prog.discardedTasks[tid] = true;
+        delete prog.doneTasks[tid];
+        renderAll();
+        showToast("Tarefa descartada hoje");
+        return;
+      }
+
       const completeBlock = e.target.closest("[data-complete-block]");
       if (completeBlock) {
         const bid = completeBlock.dataset.completeBlock;
         const blk = (getDay().blocks || []).find(b => b.id === bid);
         if (blk) {
           const prog = getProgress();
-          const allDone = blk.tasks.length > 0 && blk.tasks.every(t => prog.doneTasks[t.id]);
-          blk.tasks.forEach(t => { prog.doneTasks[t.id] = !allDone; });
+          const activeTasks = (blk.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+          const allDone = activeTasks.length > 0 && activeTasks.every(t => prog.doneTasks[t.id]);
+          activeTasks.forEach(t => { prog.doneTasks[t.id] = !allDone; });
           renderAll();
           showToast(allDone ? "Bloco reaberto" : "Bloco concluído!");
         }
@@ -2166,9 +2247,8 @@
       const addTaskBlk = e.target.closest("[data-add-task-block]");
       if (addTaskBlk) {
         const bid = addTaskBlk.dataset.addTaskBlock;
-        const blk = (getDay().blocks || []).find(b => b.id === bid);
         document.getElementById("modal-block-id").value = bid;
-        document.getElementById("modal-task-time").value = blk ? blk.inicio : "10:00";
+        document.getElementById("modal-task-time").value = "";
         document.getElementById("inline-task-modal").classList.remove("hidden");
         document.getElementById("modal-task-desc").focus();
         return;
@@ -2306,6 +2386,16 @@
       renderTimeline();
       if (window.lucide) window.lucide.createIcons();
     });
+
+    const restoreDiscardedBtn = document.getElementById("timeline-restore-discarded");
+    if (restoreDiscardedBtn) {
+      restoreDiscardedBtn.addEventListener("click", () => {
+        const prog = getProgress();
+        prog.discardedTasks = {};
+        renderAll();
+        showToast("Tarefas descartadas restauradas");
+      });
+    }
 
     document.getElementById("timeline-scroll-now").addEventListener("click", () => {
       state.periodFilter = "Todos";
@@ -2669,7 +2759,7 @@
           const remoteProg = doc.data();
           if (remoteProg) {
             state.progress[doc.id] = Object.assign({
-              doneTasks: {}, quickTasks: [], doneHabits: {}, waterCups: 0, mindRead: false, stoicAnswers: {}
+              doneTasks: {}, discardedTasks: {}, quickTasks: [], doneHabits: {}, waterCups: 0, mindRead: false, stoicAnswers: {}
             }, remoteProg);
             changed = true;
           }
