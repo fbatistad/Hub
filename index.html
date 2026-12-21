@@ -193,14 +193,6 @@
           <input id="gate-pass-input" type="password" autocomplete="current-password" required placeholder="••••••••" class="w-full rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary" />
         </div>
 
-        <details id="gate-config-details" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 p-3">
-          <summary class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer select-none">Configuração do Firebase (JSON do projeto)</summary>
-          <div class="mt-2.5 flex flex-col gap-1.5">
-            <textarea id="gate-config-input" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}' class="w-full rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low p-2.5 font-mono text-[12px] text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary"></textarea>
-            <span class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Salvo apenas neste navegador após o primeiro acesso.</span>
-          </div>
-        </details>
-
         <div id="gate-error" class="hidden rounded-DEFAULT p-3 bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-body-md"></div>
 
         <button type="submit" id="gate-submit-btn" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer transition-opacity">
@@ -2671,10 +2663,7 @@
       const panel = document.getElementById("fb-connected-panel");
       const userLbl = document.getElementById("fb-user-label");
       const sideLbl = document.getElementById("sidebar-sync-label");
-      const cfgArea = document.getElementById("fb-config-input");
-      if (cfgArea && !cfgArea.value && state.fbConfigRaw) {
-        cfgArea.value = state.fbConfigRaw;
-      }
+      // Mantém #fb-config-input vazio por padrão para não exibir a apiKey na tela
       if (fbState.user) {
         pill.textContent = "Conectado · Tempo real";
         pill.className = "font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary";
@@ -2832,7 +2821,7 @@
 
     document.getElementById("fb-connect-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const rawCfg = document.getElementById("fb-config-input").value.trim();
+      const rawCfg = (document.getElementById("fb-config-input").value || state.fbConfigRaw || DEFAULT_FIREBASE_CONFIG).trim();
       const email = document.getElementById("fb-email-input").value.trim();
       const pass = document.getElementById("fb-pass-input").value;
       const btn = document.getElementById("fb-connect-btn");
@@ -2886,30 +2875,18 @@
     if (lockMobileBtn) lockMobileBtn.addEventListener("click", signOutAndLockHub);
 
     // Formulário da Tela de Bloqueio (#auth-gate-form)
-    const gateConfigInput = document.getElementById("gate-config-input");
-    const gateConfigDetails = document.getElementById("gate-config-details");
-    if (gateConfigInput && state.fbConfigRaw) {
-      gateConfigInput.value = state.fbConfigRaw;
-    } else if (gateConfigDetails) {
-      gateConfigDetails.open = true;
-    }
-
     const gateFormEl = document.getElementById("auth-gate-form");
     if (gateFormEl) {
       gateFormEl.addEventListener("submit", async (e) => {
         e.preventDefault();
         const email = document.getElementById("gate-email-input").value.trim();
         const pass = document.getElementById("gate-pass-input").value;
-        const rawCfg = (document.getElementById("gate-config-input").value || state.fbConfigRaw || "").trim();
+        const rawCfg = (state.fbConfigRaw || DEFAULT_FIREBASE_CONFIG).trim();
         const errEl = document.getElementById("gate-error");
         const btn = document.getElementById("gate-submit-btn");
         if (errEl) errEl.classList.add("hidden");
         if (btn) btn.disabled = true;
         try {
-          if (!rawCfg) {
-            if (gateConfigDetails) gateConfigDetails.open = true;
-            throw new Error("Cole a configuração JSON do seu projeto Firebase.");
-          }
           const cfg = parseFirebaseConfigInput(rawCfg);
           state.fbConfigRaw = JSON.stringify(cfg, null, 2);
           saveState();
