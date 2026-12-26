@@ -523,9 +523,9 @@
               <span class="font-mono text-[10px] text-light-on-surface-variant dark:text-dark-on-surface-variant tracking-wide mt-0.5">CADÊNCIA</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5"><button type="button" id="design-toggle-desktop" aria-label="Alternar design para Phantom" title="Alternar design: Zen / Phantom" class="h-8 px-2.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i><span>Zen</span></button><button type="button" id="theme-toggle-desktop" aria-label="Alternar tema" title="Alternar tema claro/escuro" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer">
-            <span id="theme-icon-desktop" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4 shrink-0"></i></span>
-          </button></div>
+          <button type="button" id="settings-menu-btn-desktop" aria-label="Configurações" title="Configurações" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+          </button>
         </div>
 
         <!-- Seletor de Dia (Planilha Carregada) -->
@@ -550,6 +550,10 @@
             <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Timeline</span>
           </button>
+          <button type="button" data-view="cardapio" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg">Cardápio</span>
+          </button>
           <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Mente &amp; Práticas</span>
@@ -557,10 +561,6 @@
           <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
-          </button>
-          <button type="button" data-view="dados" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
-            <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-            <span class="font-body text-label-lg flex-1">Planilha &amp; Dados</span>
           </button>
         </nav>
       </div>
@@ -588,9 +588,6 @@
               <span class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Firestore seguro</span>
             </div>
           </div>
-          <button type="button" id="lock-hub-btn" title="Sair e bloquear Hub" class="p-1.5 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer">
-            <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-          </button>
         </div>
       </div>
     </aside>
@@ -605,12 +602,8 @@
       </div>
       <div class="flex items-center gap-2">
         <span id="mobile-progress-pill" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0%</span>
-        <button type="button" id="design-toggle-mobile" aria-label="Alternar design para Phantom" title="Alternar design: Zen / Phantom" class="h-8 px-2 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center gap-1 font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer"><i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i><span>Zen</span></button>
-        <button type="button" id="theme-toggle-mobile" aria-label="Alternar tema" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
-          <span id="theme-icon-mobile" class="inline-flex items-center"><i data-lucide="moon" class="w-4 h-4 shrink-0"></i></span>
-        </button>
-        <button type="button" id="lock-hub-mobile-btn" aria-label="Sair e bloquear Hub" title="Sair e bloquear Hub" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">
-          <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <button type="button" id="settings-menu-btn-mobile" aria-label="Configurações" title="Configurações" class="w-8 h-8 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
         </button>
       </div>
     </header>
@@ -643,18 +636,18 @@
             </button>
             <button type="button" id="hoje-new-block-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:opacity-90 transition-colors duration-state-change cursor-pointer">
               <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-              <span class="font-body text-label-lg">Novo bloco</span>
+              <span class="font-body text-label-lg">Nova tarefa</span>
             </button>
           </div>
         </header>
 
         <!-- Cartão de Alerta / Protocolo Ativo (Opcional, vindo da planilha) -->
-        <div id="hoje-alert-card" class="hidden rounded-md bg-light-secondary-container/60 dark:bg-dark-secondary-container/40 border border-light-secondary/30 dark:border-dark-secondary/30 p-4 flex flex-col gap-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <h2 id="hoje-alert-title" class="font-headline text-title-md text-light-on-secondary-container dark:text-dark-on-secondary-container"></h2>
-            <span class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container shrink-0">Protocolo ativo</span>
+        <div id="hoje-alert-card" class="hidden rounded-md bg-light-secondary-container/50 dark:bg-dark-secondary-container/35 border border-light-secondary/30 dark:border-dark-secondary/35 p-4 sm:p-5 flex flex-col gap-3">
+          <div class="flex flex-col items-start gap-1.5">
+            <span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container">Protocolo ativo</span>
+            <h2 id="hoje-alert-title" class="font-headline text-headline-md text-light-on-secondary-container dark:text-dark-on-secondary-container leading-snug"></h2>
           </div>
-          <p id="hoje-alert-text" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></p>
+          <div id="hoje-alert-text" class="flex flex-col gap-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></div>
         </div>
 
         <!-- Grade Principal de 2 Colunas (7/5) -->
@@ -719,7 +712,7 @@
       <section id="view-timeline" class="app-view hidden flex-col gap-5">
         <header class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex flex-col gap-1">
-            <span id="timeline-date-mono" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Terça, 8 de dezembro de 2026</span>
+            <span id="timeline-date-mono" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"></span>
             <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Timeline por blocos</h1>
             <div class="flex flex-wrap items-center gap-2.5">
               <p id="timeline-summary-line" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
@@ -734,20 +727,17 @@
               <i data-lucide="crosshair" class="w-4 h-4 shrink-0 text-light-secondary dark:text-dark-secondary" aria-hidden="true"></i>
               <span class="font-body text-label-lg">Agora</span>
             </button>
-            <button type="button" id="toggle-new-block-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container transition-colors cursor-pointer">
-              <i data-lucide="plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-              <span class="font-body text-label-lg">Novo bloco</span>
+            <button type="button" id="open-add-task-btn" aria-label="Adicionar tarefa" title="Adicionar tarefa em um bloco" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container transition-colors cursor-pointer">
+              <i data-lucide="plus" class="w-5 h-5 shrink-0" aria-hidden="true"></i>
             </button>
           </div>
         </header>
 
-        <!-- Barra de Filtros e Busca -->
+        <!-- Barra de Filtros (Tudo / Pendentes) e Busca -->
         <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por período">
-            <button type="button" data-period="Todos" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Todos</button>
-            <button type="button" data-period="Manhã" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Manhã</button>
-            <button type="button" data-period="Tarde" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Meio-dia e tarde</button>
-            <button type="button" data-period="Noite" class="period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Noite</button>
+          <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar tarefas">
+            <button type="button" data-period="Todos" class="period-pill px-4 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Tudo</button>
+            <button type="button" data-period="Pendentes" class="period-pill px-4 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer">Pendentes</button>
           </div>
           <div class="flex items-center gap-2 bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-DEFAULT px-3 py-1.5 md:w-72">
             <i data-lucide="search" class="w-4 h-4 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true"></i>
@@ -755,39 +745,20 @@
           </div>
         </div>
 
-        <!-- Formulário Rápido de Novo Bloco -->
-        <section id="new-block-panel" class="hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-4">
-          <form id="new-block-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-start" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Início</label>
-              <input id="nb-start" type="time" value="19:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-end" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fim</label>
-              <input id="nb-end" type="time" value="20:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-4 flex flex-col gap-1">
-              <label for="nb-title" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nome do bloco</label>
-              <input id="nb-title" type="text" placeholder="Ex.: Revisão e fechamento" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-cat" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Categoria</label>
-              <select id="nb-cat" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                <option value="Em foco">Em foco</option>
-                <option value="Rotina · Saúde">Rotina · Saúde</option>
-                <option value="Saúde">Saúde</option>
-                <option value="Nutrição">Nutrição</option>
-                <option value="Lazer">Lazer</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <button type="submit" class="w-full px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">Criar bloco</button>
-            </div>
-          </form>
-        </section>
-
         <!-- Lista Vertical de Blocos -->
-        <div id="timeline-blocks-container" class="flex flex-col gap-5"></div>
+        <div id="timeline-blocks-container" class="flex flex-col gap-4"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2B: CARDÁPIO DO DIA (Zen)
+           ================================================================ -->
+      <section id="view-cardapio" class="app-view hidden flex-col gap-6">
+        <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span id="cardapio-date-mono" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums"></span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Cardápio do dia</h1>
+          <p id="cardapio-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Refeições, janelas de horário, preparos e lembretes alimentares sincronizados da rotina.</p>
+        </header>
+        <div id="cardapio-container" class="flex flex-col gap-5"></div>
       </section>
 
       <!-- ================================================================
@@ -937,102 +908,64 @@
         <header class="flex flex-col gap-1 pb-5 border-b border-light-outline-variant dark:border-dark-outline-variant">
           <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Consistência diária e regulação</span>
           <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface">Hábitos &amp; Foco</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acompanhe o progresso do dia, conduza blocos de foco, respiração 4-7-8 e hidratação.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acompanhe o progresso do dia, conduza blocos de foco e respiração guiada 4-7-8.</p>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Coluna Esquerda (7 cols): Anel de Consistência + Hidratação + Rituais -->
-          <div class="lg:col-span-7 flex flex-col gap-5">
-            <!-- Anel de Consistência -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
-              <div class="flex flex-col gap-1">
-                <span class="font-body text-label-sm text-light-primary dark:text-dark-primary">Progresso na Timeline</span>
-                <h2 id="habitos-ring-headline" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">0% concluído hoje</h2>
-                <p id="habitos-ring-sub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sincronizado automaticamente com cada tarefa marcada.</p>
-              </div>
-              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-                <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
-                  <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
-                  <circle id="habitos-ring-circle" cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="188.4" stroke-dashoffset="188.4" stroke-linecap="round" class="text-light-primary dark:text-dark-primary transition-all duration-300"></circle>
-                </svg>
-                <span id="habitos-ring-pct" class="absolute font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
-              </div>
-            </div>
+        <!-- Anel de Consistência -->
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-label-sm text-light-primary dark:text-dark-primary">Progresso na Timeline</span>
+            <h2 id="habitos-ring-headline" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">0% concluído hoje</h2>
+            <p id="habitos-ring-sub" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sincronizado automaticamente com cada tarefa marcada.</p>
+          </div>
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" class="text-light-surface-container dark:text-dark-surface-container-high"></circle>
+              <circle id="habitos-ring-circle" cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="188.4" stroke-dashoffset="188.4" stroke-linecap="round" class="text-light-primary dark:text-dark-primary transition-all duration-300"></circle>
+            </svg>
+            <span id="habitos-ring-pct" class="absolute font-mono text-mono-md font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">0%</span>
+          </div>
+        </div>
 
-            <!-- Hidratação (12 copos x 250ml = 3L) -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Hidratação diária</h2>
-                  <span id="water-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 de 12 copos (0 ml / 3.000 ml)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="water-reset-btn" class="px-3 py-1.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Zerar</button>
-                  <button type="button" id="water-add-btn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-sm cursor-pointer">+250 ml</button>
-                </div>
-              </div>
-              <div id="water-cups-grid" class="grid grid-cols-6 gap-2"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Timer de Foco Cognitivo -->
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Timer de foco cognitivo</h2>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Blocos 1–3</span>
             </div>
-
-            <!-- Ritual da Manhã & Ritual da Noite -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ritual de abertura (Manhã)</h2>
-                <span id="ritual-morning-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0/0</span>
-              </div>
-              <div id="ritual-morning-list" class="flex flex-col gap-2"></div>
+            <div class="py-5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-center">
+              <span id="focus-clock" class="font-mono text-4xl font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">50:00</span>
             </div>
-
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Ritual de encerramento (Noite)</h2>
-                <span id="ritual-night-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">0/0</span>
-              </div>
-              <div id="ritual-night-list" class="flex flex-col gap-2"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-focus-min="25" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">25m</button>
+              <button type="button" data-focus-min="50" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">50m</button>
+              <button type="button" data-focus-min="75" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">75m</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="focus-start-btn" class="flex-1 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Iniciar foco</button>
+              <button type="button" id="focus-reset-btn" class="px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Resetar</button>
             </div>
           </div>
 
-          <!-- Coluna Direita (5 cols): Timer de Foco + Respiração Guiada -->
-          <div class="lg:col-span-5 flex flex-col gap-5">
-            <!-- Timer de Foco Cognitivo -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-5 flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Timer de foco cognitivo</h2>
-                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Blocos 1–3</span>
+          <!-- Respiração Guiada -->
+          <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4 text-center">
+            <div class="flex items-center justify-between text-left">
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Respiração guiada</h2>
+                <p id="breath-desc" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspirar 4s · Reter 7s · Expirar 8s</p>
               </div>
-              <div class="py-5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-center">
-                <span id="focus-clock" class="font-mono text-4xl font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">50:00</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-focus-min="25" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">25m</button>
-                <button type="button" data-focus-min="50" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">50m</button>
-                <button type="button" data-focus-min="75" class="focus-preset-btn py-1.5 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">75m</button>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" id="focus-start-btn" class="flex-1 py-2.5 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">Iniciar foco</button>
-                <button type="button" id="focus-reset-btn" class="px-4 py-2.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">Resetar</button>
+              <div class="flex gap-1">
+                <button type="button" data-breath="478" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-7-8</button>
+                <button type="button" data-breath="446" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-4-6</button>
               </div>
             </div>
-
-            <!-- Respiração Guiada -->
-            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-5 flex flex-col gap-4 text-center">
-              <div class="flex items-center justify-between text-left">
-                <div>
-                  <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Respiração guiada</h2>
-                  <p id="breath-desc" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspirar 4s · Reter 7s · Expirar 8s</p>
-                </div>
-                <div class="flex gap-1">
-                  <button type="button" data-breath="478" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-7-8</button>
-                  <button type="button" data-breath="446" class="breath-mode-btn px-2.5 py-1 rounded-DEFAULT border font-mono text-mono-sm cursor-pointer">4-4-6</button>
-                </div>
-              </div>
-              <div class="py-6 flex items-center justify-center">
-                <div class="w-40 h-40 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
-                  <button type="button" id="breath-orb" class="w-24 h-24 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 border-2 border-light-primary dark:border-dark-primary flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out cursor-pointer">
-                    <span id="breath-phase" class="font-headline text-title-md text-light-primary dark:text-dark-primary">Toque</span>
-                    <span id="breath-sec" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Iniciar</span>
-                  </button>
-                </div>
+            <div class="py-6 flex items-center justify-center">
+              <div class="w-40 h-40 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center">
+                <button type="button" id="breath-orb" class="w-24 h-24 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 border-2 border-light-primary dark:border-dark-primary flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out cursor-pointer">
+                  <span id="breath-phase" class="font-headline text-title-md text-light-primary dark:text-dark-primary">Toque</span>
+                  <span id="breath-sec" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Iniciar</span>
+                </button>
               </div>
             </div>
           </div>
@@ -1194,6 +1127,10 @@
         <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Timeline</span>
       </button>
+      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Cardápio</span>
+      </button>
       <button type="button" data-view="mente" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Mente</span>
@@ -1202,12 +1139,46 @@
         <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Hábitos</span>
       </button>
-      <button type="button" data-view="dados" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-        <span class="font-body text-[11px] font-medium">Planilha</span>
-      </button>
     </div>
   </nav>
+
+  <!-- Menu de Configurações (Zen) -->
+  <div id="settings-menu-overlay" class="hidden fixed inset-0 z-50 bg-black/30 backdrop-blur-xs flex items-start justify-end p-4 pt-16 lg:pt-6">
+    <div id="settings-menu-panel" class="w-full max-w-xs rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-lg p-3 flex flex-col gap-1.5">
+      <div class="flex items-center justify-between px-2 py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Configurações</span>
+        <button type="button" id="close-settings-menu" aria-label="Fechar configurações" class="p-1 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button type="button" id="settings-design-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <i data-lucide="palette" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-md font-medium">Visual do app</span>
+        </span>
+        <span id="settings-design-label" class="font-mono text-mono-sm px-2 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">Zen → Phantom</span>
+      </button>
+      <button type="button" id="settings-theme-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <span id="theme-icon-desktop" class="inline-flex items-center text-light-primary dark:text-dark-primary"><i data-lucide="moon" class="w-4 h-4 shrink-0"></i></span>
+          <span class="font-body text-body-md font-medium">Tema</span>
+        </span>
+        <span id="settings-theme-label" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Escuro</span>
+      </button>
+      <button type="button" id="settings-dados-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+          <i data-lucide="table" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true"></i>
+          <span class="font-body text-body-md font-medium">Planilha e Dados</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true"></i>
+      </button>
+      <div class="my-1 border-t border-light-outline-variant dark:border-dark-outline-variant"></div>
+      <button type="button" id="settings-logout-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-DEFAULT hover:bg-light-error-container/60 dark:hover:bg-dark-error-container/40 text-light-error dark:text-dark-error transition-colors text-left cursor-pointer">
+        <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-body-md font-medium">Sair e bloquear Hub</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Modal: Adicionar Tarefa em um Bloco -->
   <div id="inline-task-modal" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1219,7 +1190,10 @@
         </button>
       </div>
       <form id="inline-task-form" class="flex flex-col gap-3">
-        <input type="hidden" id="modal-block-id" />
+        <div class="flex flex-col gap-1">
+          <label for="modal-block-select" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Bloco da Timeline</label>
+          <select id="modal-block-select" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface"></select>
+        </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div class="flex flex-col gap-1">
             <label for="modal-task-time" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Horário fixo (opcional)</label>
@@ -1321,9 +1295,9 @@
               <span class="font-mono text-[10px] text-phantom-yellow tracking-wide mt-0.5 uppercase">ROTINA &amp; FOCO</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5"><button type="button" id="design-toggle-desktop" aria-label="Alternar design para Zen" title="Alternar design: Phantom / Zen" class="h-9 px-2.5 rounded-sm border-2 border-white bg-phantom-ink text-phantom-cyan -skew-x-6 hover:bg-phantom-cyan hover:text-phantom-ink flex items-center gap-1 font-mono text-[11px] font-bold uppercase transition-colors cursor-pointer"><span class="skew-x-6 inline-flex items-center gap-1"><i data-lucide="leaf" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i><span>Zen</span></span></button><button type="button" id="theme-toggle-desktop" aria-label="Alternar tema" title="Alternar tema claro/escuro" class="w-9 h-9 rounded-sm border-2 border-white bg-phantom-ink text-phantom-yellow -skew-x-6 hover:bg-phantom-yellow hover:text-phantom-ink flex items-center justify-center transition-colors cursor-pointer">
-            <span id="theme-icon-desktop" class="inline-flex items-center skew-x-6"><i data-lucide="sun" class="w-4 h-4 shrink-0"></i></span>
-          </button></div>
+          <button type="button" id="settings-menu-btn-desktop" aria-label="Configurações" title="Configurações" class="w-9 h-9 rounded-sm border-2 border-white bg-phantom-ink text-phantom-yellow -skew-x-6 hover:bg-phantom-yellow hover:text-phantom-ink flex items-center justify-center transition-colors cursor-pointer">
+            <i data-lucide="settings" class="w-4 h-4 skew-x-6 shrink-0" aria-hidden="true"></i>
+          </button>
         </div>
 
         <!-- Seletor de Dia (Planilha Carregada) -->
@@ -1348,6 +1322,10 @@
             <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Timeline</span>
           </button>
+          <button type="button" data-view="cardapio" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-sm text-left transition-colors duration-snap cursor-pointer">
+            <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-label text-label-lg uppercase">Cardápio</span>
+          </button>
           <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Mente &amp; Práticas</span>
@@ -1355,10 +1333,6 @@
           <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
-          </button>
-          <button type="button" data-view="dados" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
-            <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-            <span class="font-body text-label-lg flex-1">Planilha &amp; Dados</span>
           </button>
         </nav>
       </div>
@@ -1386,9 +1360,6 @@
               <span class="font-mono text-[10px] text-phantom-yellow uppercase truncate">Firestore seguro</span>
             </div>
           </div>
-          <button type="button" id="lock-hub-btn" title="Sair e bloquear Hub" class="w-8 h-8 rounded-sm border-2 border-white/60 text-white hover:bg-phantom-yellow hover:text-phantom-ink hover:border-phantom-yellow flex items-center justify-center transition-colors cursor-pointer shrink-0">
-            <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
-          </button>
         </div>
       </div>
     </aside>
@@ -1402,12 +1373,8 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <span id="mobile-progress-pill" class="font-mono text-mono-sm px-2 py-0.5 bg-phantom-ink text-phantom-yellow border border-phantom-yellow -skew-x-6 tabular-nums">0%</span>
-        <button type="button" id="design-toggle-mobile" aria-label="Alternar design para Zen" title="Alternar design: Phantom / Zen" class="h-8 px-2 bg-phantom-ink text-phantom-cyan border-2 border-white -skew-x-6 p5-shadow-ink flex items-center justify-center font-mono text-[10px] font-bold uppercase cursor-pointer"><span class="skew-x-6">Zen</span></button>
-        <button type="button" id="theme-toggle-mobile" aria-label="Alternar tema" class="w-8 h-8 bg-phantom-ink text-phantom-yellow border-2 border-white -skew-x-6 p5-shadow-ink flex items-center justify-center cursor-pointer">
-          <span id="theme-icon-mobile" class="inline-flex items-center skew-x-6"><i data-lucide="sun" class="w-4 h-4 shrink-0"></i></span>
-        </button>
-        <button type="button" id="lock-hub-mobile-btn" aria-label="Sair e bloquear Hub" title="Sair e bloquear Hub" class="w-8 h-8 bg-phantom-ink text-white border-2 border-white -skew-x-6 p5-shadow-ink flex items-center justify-center cursor-pointer">
-          <i data-lucide="log-out" class="w-4 h-4 skew-x-6 shrink-0" aria-hidden="true"></i>
+        <button type="button" id="settings-menu-btn-mobile" aria-label="Configurações" title="Configurações" class="w-8 h-8 bg-phantom-ink text-phantom-yellow border-2 border-white -skew-x-6 p5-shadow-ink hover:bg-phantom-yellow hover:text-phantom-ink flex items-center justify-center transition-colors cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4 skew-x-6 shrink-0" aria-hidden="true"></i>
         </button>
       </div>
     </header>
@@ -1440,18 +1407,18 @@
             </button>
             <button type="button" id="hoje-new-block-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-phantom-yellow text-phantom-ink border-2 border-phantom-ink -skew-x-6 p5-shadow-accent hover:bg-phantom-blue dark:hover:bg-phantom-red hover:text-white transition-colors duration-snap cursor-pointer">
               <i data-lucide="plus" class="w-4 h-4 skew-x-6 shrink-0" aria-hidden="true"></i>
-              <span class="skew-x-6 font-label text-label-lg uppercase">Novo Bloco</span>
+              <span class="skew-x-6 font-label text-label-lg uppercase">Nova Tarefa</span>
             </button>
           </div>
         </header>
 
         <!-- Cartão de Alerta / Protocolo Ativo (Phantom Elevated Banner) -->
-        <div id="hoje-alert-card" class="hidden rounded-sm bg-phantom-ink text-white border-2 border-phantom-yellow p-4 p5-shadow-accent p5-diagonal-stripes flex-col gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <h2 id="hoje-alert-title" class="font-headline text-headline-md uppercase text-phantom-yellow"></h2>
-            <span class="font-mono text-label-sm uppercase px-2.5 py-0.5 bg-phantom-yellow text-phantom-ink border border-phantom-ink -skew-x-6 shrink-0">Protocolo Ativo</span>
+        <div id="hoje-alert-card" class="hidden rounded-sm bg-phantom-ink text-white border-2 border-phantom-yellow p-4 sm:p-5 p5-shadow-accent p5-diagonal-stripes flex-col gap-3">
+          <div class="flex flex-col items-start gap-2">
+            <span class="font-mono text-label-sm uppercase px-2.5 py-0.5 bg-phantom-yellow text-phantom-ink border border-phantom-ink -skew-x-6 shrink-0"><span class="inline-block skew-x-6 font-bold">Protocolo Ativo</span></span>
+            <h2 id="hoje-alert-title" class="font-headline text-headline-md uppercase text-phantom-yellow leading-tight"></h2>
           </div>
-          <p id="hoje-alert-text" class="font-body text-body-md text-white/90 leading-relaxed"></p>
+          <div id="hoje-alert-text" class="flex flex-col gap-2.5 font-body text-body-md text-white/90 leading-relaxed"></div>
         </div>
 
         <!-- Grade Principal de 2 Colunas (7/5) -->
@@ -1559,26 +1526,19 @@
                 <i data-lucide="crosshair" class="w-3.5 h-3.5 skew-x-6 shrink-0" aria-hidden="true"></i>
                 <span class="skew-x-6 font-label text-label-sm uppercase">Agora</span>
               </button>
-              <button type="button" id="toggle-new-block-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-6 p5-shadow-ink transition-colors cursor-pointer">
-                <i data-lucide="plus" class="w-3.5 h-3.5 skew-x-6 shrink-0" aria-hidden="true"></i>
-                <span class="skew-x-6 font-label text-label-sm uppercase">Novo bloco</span>
+              <button type="button" id="open-add-task-btn" aria-label="Adicionar tarefa" title="Adicionar tarefa em um bloco" class="inline-flex items-center justify-center w-10 h-9 bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-6 p5-shadow-ink hover:bg-phantom-yellow hover:text-phantom-ink transition-colors cursor-pointer">
+                <i data-lucide="plus" class="w-5 h-5 skew-x-6 shrink-0" aria-hidden="true"></i>
               </button>
             </div>
           </div>
 
-          <!-- Period Filter Tabs (4-Col Skewed Phantom Tabs) -->
-          <div role="tablist" aria-label="Períodos do dia" class="grid grid-cols-4 gap-1.5">
+          <!-- Filter Tabs (2-Col Skewed Phantom Tabs: Tudo / Pendentes) -->
+          <div role="tablist" aria-label="Filtrar tarefas" class="grid grid-cols-2 gap-2">
             <button role="tab" type="button" data-period="Todos" class="period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer">
               <span class="inline-block skew-x-6 font-label text-label-lg uppercase">Tudo</span>
             </button>
-            <button role="tab" type="button" data-period="Manhã" class="period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer">
-              <span class="inline-block skew-x-6 font-label text-label-lg uppercase">Manhã</span>
-            </button>
-            <button role="tab" type="button" data-period="Tarde" class="period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer">
-              <span class="inline-block skew-x-6 font-label text-label-lg uppercase">Tarde</span>
-            </button>
-            <button role="tab" type="button" data-period="Noite" class="period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer">
-              <span class="inline-block skew-x-6 font-label text-label-lg uppercase">Noite</span>
+            <button role="tab" type="button" data-period="Pendentes" class="period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer">
+              <span class="inline-block skew-x-6 font-label text-label-lg uppercase">Pendentes</span>
             </button>
           </div>
 
@@ -1589,39 +1549,23 @@
           </div>
         </header>
 
-        <!-- Formulário Rápido de Novo Bloco -->
-        <section id="new-block-panel" class="hidden bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-4">
-          <form id="new-block-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-start" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Início</label>
-              <input id="nb-start" type="time" value="19:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-end" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Fim</label>
-              <input id="nb-end" type="time" value="20:30" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-4 flex flex-col gap-1">
-              <label for="nb-title" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Nome do bloco</label>
-              <input id="nb-title" type="text" placeholder="Ex.: Revisão e fechamento" required class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-3 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface" />
-            </div>
-            <div class="sm:col-span-2 flex flex-col gap-1">
-              <label for="nb-cat" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Categoria</label>
-              <select id="nb-cat" class="rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                <option value="Em foco">Em foco</option>
-                <option value="Rotina · Saúde">Rotina · Saúde</option>
-                <option value="Saúde">Saúde</option>
-                <option value="Nutrição">Nutrição</option>
-                <option value="Lazer">Lazer</option>
-              </select>
-            </div>
-            <div class="sm:col-span-2">
-              <button type="submit" class="w-full px-4 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg hover:bg-light-primary-container transition-colors cursor-pointer">Criar bloco</button>
-            </div>
-          </form>
-        </section>
-
         <!-- Lista Vertical de Blocos -->
         <div id="timeline-blocks-container" class="relative flex flex-col gap-4 pl-5 border-l-4 border-phantom-blue dark:border-phantom-red ml-2"></div>
+      </section>
+
+      <!-- ================================================================
+           VIEW 2B: CARDÁPIO DO DIA (Phantom Hub)
+           ================================================================ -->
+      <section id="view-cardapio" class="app-view hidden flex-col gap-section">
+        <header class="flex flex-col gap-1.5 pb-5 border-b-2 border-light-on-surface dark:border-dark-outline-variant">
+          <span id="cardapio-date-mono" class="font-mono text-label-sm uppercase text-light-primary dark:text-phantom-yellow tabular-nums"></span>
+          <h1 class="font-headline text-display-lg-mobile lg:text-display-lg uppercase tracking-wide flex items-center gap-2.5 text-light-on-surface dark:text-dark-on-surface">
+            <span class="inline-block w-3 h-7 bg-phantom-yellow -skew-x-12 shrink-0" aria-hidden="true"></span>
+            CARDÁPIO DO DIA
+          </h1>
+          <p id="cardapio-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Refeições, janelas de horário, preparos e lembretes sincronizados da planilha.</p>
+        </header>
+        <div id="cardapio-container" class="flex flex-col gap-5"></div>
       </section>
 
       <!-- ================================================================
@@ -1779,113 +1723,64 @@
             <span class="inline-block w-3 h-7 bg-phantom-cyan -skew-x-12 shrink-0" aria-hidden="true"></span>
             HÁBITOS &amp; FOCO
           </h1>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acompanhe o progresso do dia, conduza blocos de foco, respiração 4-7-8 e hidratação.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Acompanhe o progresso do dia, conduza blocos de foco e respiração guiada 4-7-8.</p>
         </header>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Coluna Esquerda (7 cols): Anel de Consistência + Hidratação + Rituais -->
-          <div class="lg:col-span-7 flex flex-col gap-5">
-            <!-- Anel de Consistência (Phantom Elevated Dark Card) -->
-            <div class="bg-phantom-ink text-white border-2 border-phantom-cyan rounded-sm p-5 p5-shadow-accent p5-diagonal-stripes flex items-center justify-between gap-4">
-              <div class="flex flex-col gap-1.5">
-                <span class="font-mono text-label-sm uppercase text-phantom-cyan">Progresso na Timeline</span>
-                <h2 id="habitos-ring-headline" class="font-headline text-headline-lg uppercase text-phantom-yellow">0% concluído hoje</h2>
-                <p id="habitos-ring-sub" class="font-body text-body-md text-white/85">Sincronizado automaticamente com cada tarefa marcada.</p>
-              </div>
-              <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
-                <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
-                  <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6" class="text-white/15"></circle>
-                  <circle id="habitos-ring-circle" cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="188.4" stroke-dashoffset="188.4" stroke-linecap="butt" class="text-phantom-cyan transition-all duration-300"></circle>
-                </svg>
-                <span id="habitos-ring-pct" class="absolute font-mono text-mono-md font-bold text-phantom-yellow tabular-nums">0%</span>
-              </div>
-            </div>
+        <!-- Anel de Consistência (Phantom Elevated Dark Card) -->
+        <div class="bg-phantom-ink text-white border-2 border-phantom-cyan rounded-sm p-5 p5-shadow-accent p5-diagonal-stripes flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-label-sm uppercase text-phantom-cyan">Progresso na Timeline</span>
+            <h2 id="habitos-ring-headline" class="font-headline text-headline-lg uppercase text-phantom-yellow">0% concluído hoje</h2>
+            <p id="habitos-ring-sub" class="font-body text-body-md text-white/85">Sincronizado automaticamente com cada tarefa marcada.</p>
+          </div>
+          <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+            <svg class="w-full h-full -rotate-90" viewBox="0 0 72 72">
+              <circle cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6" class="text-white/15"></circle>
+              <circle id="habitos-ring-circle" cx="36" cy="36" r="30" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="188.4" stroke-dashoffset="188.4" stroke-linecap="butt" class="text-phantom-cyan transition-all duration-300"></circle>
+            </svg>
+            <span id="habitos-ring-pct" class="absolute font-mono text-mono-md font-bold text-phantom-yellow tabular-nums">0%</span>
+          </div>
+        </div>
 
-            <!-- Hidratação (12 copos x 250ml = 3L) -->
-            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface rounded-sm p-5 p5-shadow-ink flex flex-col gap-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="font-headline text-headline-md uppercase flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface">
-                    <span class="inline-block w-2 h-4 bg-phantom-cyan -skew-x-12" aria-hidden="true"></span>
-                    HIDRATAÇÃO DIÁRIA
-                  </h2>
-                  <span id="water-label" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">0 de 12 copos (0 ml / 3.000 ml)</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="water-reset-btn" class="px-3 py-1.5 rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-phantom-yellow cursor-pointer">Zerar</button>
-                  <button type="button" id="water-add-btn" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-sm bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-6 p5-shadow-ink font-label text-label-lg uppercase cursor-pointer">
-                    <span class="skew-x-6">+250 ML</span>
-                  </button>
-                </div>
-              </div>
-              <div id="water-cups-grid" class="grid grid-cols-6 gap-2"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Timer de Foco Cognitivo (Phantom Action Card) -->
+          <div class="bg-light-surface-container dark:bg-dark-surface-container border-2 border-phantom-blue dark:border-phantom-red rounded-sm p-5 p5-shadow-ink flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">TIMER DE FOCO</h2>
+              <span class="font-mono text-label-sm bg-phantom-blue dark:bg-phantom-red text-white px-2 py-0.5 -skew-x-6 uppercase">BLOCOS 1–3</span>
             </div>
-
-            <!-- Ritual da Manhã & Ritual da Noite -->
-            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface rounded-sm p-5 p5-shadow-ink flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-headline-md uppercase flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface">
-                  <span class="inline-block w-2 h-4 bg-phantom-yellow -skew-x-12" aria-hidden="true"></span>
-                  RITUAL DE ABERTURA (MANHÃ)
-                </h2>
-                <span id="ritual-morning-count" class="font-mono text-label-sm bg-phantom-ink text-phantom-yellow px-2 py-0.5 -skew-x-6 tabular-nums">0/0</span>
-              </div>
-              <div id="ritual-morning-list" class="flex flex-col gap-2"></div>
+            <div class="py-5 rounded-sm bg-phantom-ink border-2 border-white p5-shadow-yellow text-center">
+              <span id="focus-clock" class="font-mono text-4xl font-bold text-phantom-yellow tabular-nums">50:00</span>
             </div>
-
-            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface rounded-sm p-5 p5-shadow-ink flex flex-col gap-3">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-headline-md uppercase flex items-center gap-2 text-light-on-surface dark:text-dark-on-surface">
-                  <span class="inline-block w-2 h-4 bg-phantom-blue dark:bg-phantom-red -skew-x-12" aria-hidden="true"></span>
-                  RITUAL DE ENCERRAMENTO (NOITE)
-                </h2>
-                <span id="ritual-night-count" class="font-mono text-label-sm bg-phantom-ink text-phantom-cyan px-2 py-0.5 -skew-x-6 tabular-nums">0/0</span>
-              </div>
-              <div id="ritual-night-list" class="flex flex-col gap-2"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-focus-min="25" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">25m</button>
+              <button type="button" data-focus-min="50" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">50m</button>
+              <button type="button" data-focus-min="75" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">75m</button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" id="focus-start-btn" class="flex-1 py-2.5 rounded-sm bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-3 p5-shadow-ink font-label text-label-lg uppercase cursor-pointer">Iniciar Foco</button>
+              <button type="button" id="focus-reset-btn" class="px-4 py-2.5 rounded-sm border-2 border-light-on-surface dark:border-dark-on-surface font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface hover:border-phantom-yellow cursor-pointer">Resetar</button>
             </div>
           </div>
 
-          <!-- Coluna Direita (5 cols): Timer de Foco + Respiração Guiada -->
-          <div class="lg:col-span-5 flex flex-col gap-5">
-            <!-- Timer de Foco Cognitivo (Phantom Action Card) -->
-            <div class="bg-light-surface-container dark:bg-dark-surface-container border-2 border-phantom-blue dark:border-phantom-red rounded-sm p-5 p5-shadow-ink flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <h2 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">TIMER DE FOCO</h2>
-                <span class="font-mono text-label-sm bg-phantom-blue dark:bg-phantom-red text-white px-2 py-0.5 -skew-x-6 uppercase">BLOCOS 1–3</span>
+          <!-- Respiração Guiada -->
+          <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface rounded-sm p-5 p5-shadow-ink flex flex-col gap-4 text-center">
+            <div class="flex items-center justify-between text-left gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">RESPIRAÇÃO GUIADA</h2>
+                <p id="breath-desc" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspirar 4s · Reter 7s · Expirar 8s</p>
               </div>
-              <div class="py-5 rounded-sm bg-phantom-ink border-2 border-white p5-shadow-yellow text-center">
-                <span id="focus-clock" class="font-mono text-4xl font-bold text-phantom-yellow tabular-nums">50:00</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-focus-min="25" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">25m</button>
-                <button type="button" data-focus-min="50" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">50m</button>
-                <button type="button" data-focus-min="75" class="focus-preset-btn py-1.5 rounded-sm border-2 font-mono text-label-sm uppercase cursor-pointer">75m</button>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <button type="button" id="focus-start-btn" class="flex-1 py-2.5 rounded-sm bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-3 p5-shadow-ink font-label text-label-lg uppercase cursor-pointer">Iniciar Foco</button>
-                <button type="button" id="focus-reset-btn" class="px-4 py-2.5 rounded-sm border-2 border-light-on-surface dark:border-dark-on-surface font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface hover:border-phantom-yellow cursor-pointer">Resetar</button>
+              <div class="flex gap-1.5 shrink-0">
+                <button type="button" data-breath="478" class="breath-mode-btn px-2.5 py-1 rounded-sm border-2 font-mono text-label-sm cursor-pointer">4-7-8</button>
+                <button type="button" data-breath="446" class="breath-mode-btn px-2.5 py-1 rounded-sm border-2 font-mono text-label-sm cursor-pointer">4-4-6</button>
               </div>
             </div>
-
-            <!-- Respiração Guiada -->
-            <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface rounded-sm p-5 p5-shadow-ink flex flex-col gap-4 text-center">
-              <div class="flex items-center justify-between text-left gap-2">
-                <div>
-                  <h2 class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">RESPIRAÇÃO GUIADA</h2>
-                  <p id="breath-desc" class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Inspirar 4s · Reter 7s · Expirar 8s</p>
-                </div>
-                <div class="flex gap-1.5 shrink-0">
-                  <button type="button" data-breath="478" class="breath-mode-btn px-2.5 py-1 rounded-sm border-2 font-mono text-label-sm cursor-pointer">4-7-8</button>
-                  <button type="button" data-breath="446" class="breath-mode-btn px-2.5 py-1 rounded-sm border-2 font-mono text-label-sm cursor-pointer">4-4-6</button>
-                </div>
-              </div>
-              <div class="py-6 flex items-center justify-center">
-                <div class="w-40 h-40 rounded-full bg-phantom-ink border-2 border-dark-outline-variant p5-shadow-accent flex items-center justify-center">
-                  <button type="button" id="breath-orb" class="w-24 h-24 rounded-full bg-phantom-blue/25 dark:bg-phantom-red/25 border-2 border-phantom-cyan flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out cursor-pointer">
-                    <span id="breath-phase" class="font-headline text-headline-md uppercase text-phantom-yellow">Toque</span>
-                    <span id="breath-sec" class="font-mono text-label-sm uppercase text-phantom-cyan tabular-nums">Iniciar</span>
-                  </button>
-                </div>
+            <div class="py-6 flex items-center justify-center">
+              <div class="w-40 h-40 rounded-full bg-phantom-ink border-2 border-dark-outline-variant p5-shadow-accent flex items-center justify-center">
+                <button type="button" id="breath-orb" class="w-24 h-24 rounded-full bg-phantom-blue/25 dark:bg-phantom-red/25 border-2 border-phantom-cyan flex flex-col items-center justify-center transition-transform duration-1000 ease-in-out cursor-pointer">
+                  <span id="breath-phase" class="font-headline text-headline-md uppercase text-phantom-yellow">Toque</span>
+                  <span id="breath-sec" class="font-mono text-label-sm uppercase text-phantom-cyan tabular-nums">Iniciar</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2056,6 +1951,10 @@
         <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Timeline</span>
       </button>
+      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Cardápio</span>
+      </button>
       <button type="button" data-view="mente" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Mente</span>
@@ -2064,12 +1963,46 @@
         <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Hábitos</span>
       </button>
-      <button type="button" data-view="dados" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <i data-lucide="table" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-        <span class="font-body text-[11px] font-medium">Planilha</span>
-      </button>
     </div>
   </nav>
+
+  <!-- Menu de Configurações (Phantom) -->
+  <div id="settings-menu-overlay" class="hidden fixed inset-0 z-50 bg-light-scrim/75 dark:bg-dark-scrim/75 flex items-start justify-end p-4 pt-16 lg:pt-6">
+    <div id="settings-menu-panel" class="w-full max-w-xs rounded-sm bg-phantom-ink text-white border-2 border-phantom-yellow p5-shadow-accent p-3.5 flex flex-col gap-2">
+      <div class="flex items-center justify-between pb-2 border-b-2 border-white/15">
+        <span class="font-headline text-headline-md uppercase text-phantom-yellow tracking-wide">CONFIGURAÇÕES</span>
+        <button type="button" id="close-settings-menu" aria-label="Fechar configurações" class="w-7 h-7 flex items-center justify-center bg-white/10 text-white border border-white/40 hover:bg-phantom-yellow hover:text-phantom-ink transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        </button>
+      </div>
+      <button type="button" id="settings-design-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm bg-white/5 hover:bg-phantom-blue dark:hover:bg-phantom-red border border-white/15 transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-white">
+          <i data-lucide="palette" class="w-4 h-4 text-phantom-cyan shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-lg uppercase">Visual</span>
+        </span>
+        <span id="settings-design-label" class="font-mono text-[11px] font-bold uppercase px-2 py-0.5 bg-phantom-cyan text-phantom-ink -skew-x-6">Phantom → Zen</span>
+      </button>
+      <button type="button" id="settings-theme-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm bg-white/5 hover:bg-phantom-blue dark:hover:bg-phantom-red border border-white/15 transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-white">
+          <span id="theme-icon-desktop" class="inline-flex items-center text-phantom-yellow"><i data-lucide="sun" class="w-4 h-4 shrink-0"></i></span>
+          <span class="font-label text-label-lg uppercase">Tema</span>
+        </span>
+        <span id="settings-theme-label" class="font-mono text-[11px] font-bold uppercase text-phantom-yellow">Escuro</span>
+      </button>
+      <button type="button" id="settings-dados-btn" class="w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-sm bg-white/5 hover:bg-phantom-blue dark:hover:bg-phantom-red border border-white/15 transition-colors text-left cursor-pointer">
+        <span class="inline-flex items-center gap-2.5 text-white">
+          <i data-lucide="table" class="w-4 h-4 text-phantom-yellow shrink-0" aria-hidden="true"></i>
+          <span class="font-label text-label-lg uppercase">Planilha &amp; Dados</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-white/70 shrink-0" aria-hidden="true"></i>
+      </button>
+      <div class="my-0.5 border-t border-white/15"></div>
+      <button type="button" id="settings-logout-btn" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-sm bg-phantom-red/20 hover:bg-phantom-red text-white border border-phantom-red/60 transition-colors text-left cursor-pointer">
+        <i data-lucide="log-out" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+        <span class="font-label text-label-lg uppercase">Sair e bloquear</span>
+      </button>
+    </div>
+  </div>
 
   <!-- Modal: Adicionar Tarefa em um Bloco (Phantom Style) -->
   <div id="inline-task-modal" class="hidden fixed inset-0 z-50 bg-light-scrim/80 dark:bg-dark-scrim/80 flex items-center justify-center p-4">
@@ -2081,7 +2014,10 @@
         </button>
       </div>
       <form id="inline-task-form" class="flex flex-col gap-3.5">
-        <input type="hidden" id="modal-block-id" />
+        <div class="flex flex-col gap-1">
+          <label for="modal-block-select" class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Bloco da Timeline</label>
+          <select id="modal-block-select" required class="rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-phantom-ink px-2.5 py-2 font-body text-body-md text-light-on-surface dark:text-white focus:border-phantom-yellow focus:outline-none"></select>
+        </div>
         <div class="grid grid-cols-3 gap-2.5">
           <div class="flex flex-col gap-1">
             <label for="modal-task-time" class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Horário fixo</label>
@@ -2275,6 +2211,8 @@
     // =========================================================================
     let activeViewId = "hoje";
     let lastAdviceSlip = null;
+    const collapsedTimelineBlocks = {};
+
     function isZen() {
       return state.design === "zen";
     }
@@ -2286,8 +2224,247 @@
       showToast(next === "zen" ? "Design Zen ativado" : "Design Phantom ativado");
     }
 
+    function formatAlertTextHtml(rawText, zenMode) {
+      const txt = String(rawText || "").trim();
+      if (!txt) return "";
+
+      // Detecta padrão "(1) ...; (2) ...; (3) ..."
+      const hasNumbered = /\(\d+\)\s*/.test(txt);
+      if (!hasNumbered) {
+        const parts = txt.split(/\s*[;•]\s*/).map(s => s.trim()).filter(Boolean);
+        if (parts.length <= 1) {
+          return `<p class="leading-relaxed">${escapeHtml(txt)}</p>`;
+        }
+        return `<ul class="flex flex-col gap-1.5">${parts.map(p => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${zenMode ? "bg-light-secondary dark:bg-dark-secondary" : "bg-phantom-yellow"}"></span>
+            <span>${escapeHtml(p)}</span>
+          </li>
+        `).join("")}</ul>`;
+      }
+
+      const firstNumIdx = txt.search(/\(1\)\s*/);
+      let intro = firstNumIdx > 0 ? txt.slice(0, firstNumIdx).trim() : "";
+      let rest = firstNumIdx >= 0 ? txt.slice(firstNumIdx).trim() : txt;
+
+      // Extrai subtítulo em caixa alta no fim da introdução (ex: "NOVOS HÁBITOS ATIVOS HOJE:")
+      let listTitle = "";
+      const titleMatch = intro.match(/([A-ZÁÀÂÃÉÊÍÓÔÕÚÇ0-9\s/-]{4,}):\s*$/);
+      if (titleMatch) {
+        listTitle = titleMatch[1].trim();
+        intro = intro.slice(0, titleMatch.index).trim();
+      }
+
+      // Divide itens numerados (1), (2), (3)...
+      const tokens = rest.split(/(?=\(\d+\)\s*)/).map(s => s.trim()).filter(Boolean);
+      const items = [];
+      let trailingNotes = [];
+
+      tokens.forEach((tok, idx) => {
+        const m = tok.match(/^\((\d+)\)\s*([\s\S]+)$/);
+        if (!m) {
+          trailingNotes.push(tok);
+          return;
+        }
+        const num = m[1];
+        let body = m[2].replace(/;\s*$/, "").trim();
+        // No último item numerado, separa frases finais operacionais (ex.: "Descongelar...", "Recesso...")
+        if (idx === tokens.length - 1) {
+          const splitMatch = body.match(/^([\s\S]*?\.)\s+((?:Descongelar|Recesso|Atenção|Importante|Obs\.|Lembrete|Sem\s)[\s\S]+)$/);
+          if (splitMatch) {
+            body = splitMatch[1].trim();
+            trailingNotes = splitMatch[2].split(/\.(?:\s+|$)/).map(s => s.trim()).filter(Boolean);
+          }
+        }
+        items.push({ num, body });
+      });
+
+      let html = "";
+      if (intro) {
+        html += `<div class="${zenMode ? "p-3 rounded-DEFAULT bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/70 border border-light-secondary/20 dark:border-dark-secondary/25" : "p-3 rounded-sm bg-white/10 border-l-4 border-phantom-yellow"} text-body-md leading-relaxed">${escapeHtml(intro)}</div>`;
+      }
+      if (listTitle) {
+        html += `<span class="${zenMode ? "font-mono text-mono-sm font-bold uppercase tracking-wide text-light-on-secondary-container dark:text-dark-on-secondary-container pt-1" : "font-mono text-label-sm font-bold uppercase tracking-wider text-phantom-cyan pt-1"}">${escapeHtml(listTitle)}</span>`;
+      }
+      if (items.length > 0) {
+        html += `<ol class="flex flex-col gap-2">${items.map(it => `
+          <li class="flex items-start gap-2.5 ${zenMode ? "p-2.5 rounded-DEFAULT bg-light-surface-container-lowest/70 dark:bg-dark-surface-container/50 border border-light-outline-variant/40 dark:border-dark-outline-variant/40" : "p-2.5 rounded-sm bg-white/5 border border-white/10"}">
+            <span class="${zenMode ? "w-5 h-5 rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5" : "w-5 h-5 bg-phantom-yellow text-phantom-ink font-mono text-[11px] font-bold -skew-x-6 flex items-center justify-center shrink-0 mt-0.5"}"><span class="${zenMode ? "" : "skew-x-6"}">${escapeHtml(it.num)}</span></span>
+            <span class="leading-snug">${escapeHtml(it.body)}</span>
+          </li>
+        `).join("")}</ol>`;
+      }
+      if (trailingNotes.length > 0) {
+        const flatNotes = [];
+        trailingNotes.forEach(n => {
+          n.split(/\s*;\s*/).forEach(part => { if (part.trim()) flatNotes.push(part.trim()); });
+        });
+        html += `<div class="flex flex-wrap gap-1.5 pt-1 border-t ${zenMode ? "border-light-secondary/20 dark:border-dark-secondary/25" : "border-white/15"}">${flatNotes.map(n => `
+          <span class="${zenMode ? "inline-flex items-center px-2.5 py-1 rounded-DEFAULT bg-light-surface-container-lowest/90 dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant text-label-sm text-light-on-surface dark:text-dark-on-surface" : "inline-flex items-center px-2.5 py-1 rounded-sm bg-white/10 border border-phantom-cyan/40 text-label-sm text-white/95"}">${escapeHtml(n)}</span>
+        `).join("")}</div>`;
+      }
+      return html;
+    }
+
+    function cardapioMetaForSecao(secao) {
+      const s = String(secao || "").toLowerCase();
+      if (s.includes("resumo")) return { icon: "clipboard-list", label: "Resumo do dia", kind: "resumo" };
+      if (s.includes("cafe")) return { icon: "coffee", label: "Café da manhã", kind: "meal" };
+      if (s.includes("almoco") || s.includes("almoço")) return { icon: "utensils", label: "Almoço", kind: "meal" };
+      if (s.includes("jantar")) return { icon: "moon", label: "Jantar", kind: "meal" };
+      if (s.includes("preparo")) return { icon: "chef-hat", label: "Preparo", kind: "prep" };
+      if (s.includes("bebida")) return { icon: "cup-soda", label: "Bebidas (CMM)", kind: "drinks" };
+      if (s.includes("descongelar")) return { icon: "snowflake", label: "Descongelar p/ amanhã", kind: "defrost" };
+      return { icon: "utensils", label: secao || "Cardápio", kind: "other" };
+    }
+
+    function formatCardapioDescHtml(desc, zenMode) {
+      const text = String(desc || "").trim();
+      if (!text) return "";
+      const plusParts = text.split(/\s+\+\s+/).map(s => s.trim()).filter(Boolean);
+      if (plusParts.length >= 2) {
+        return `<ul class="flex flex-col gap-1.5">${plusParts.map(p => `
+          <li class="flex items-start gap-2">
+            <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0 ${zenMode ? "bg-light-primary dark:bg-dark-primary" : "bg-phantom-blue dark:bg-phantom-yellow"}"></span>
+            <span class="leading-relaxed">${escapeHtml(p)}</span>
+          </li>
+        `).join("")}</ul>`;
+      }
+      return `<p class="leading-relaxed">${escapeHtml(text)}</p>`;
+    }
+
+    function renderCardapio() {
+      const day = getDay();
+      const dateEl = document.getElementById("cardapio-date-mono");
+      const container = document.getElementById("cardapio-container");
+      if (!container) return;
+      if (dateEl) dateEl.textContent = isZen() ? (day.resumo.data_extenso || "") : (day.resumo.data_extenso || "").toUpperCase();
+
+      const items = (day.cardapio || []).slice().sort((a, b) => (Number(a.ordem) || 0) - (Number(b.ordem) || 0));
+      if (items.length === 0) {
+        container.innerHTML = isZen()
+          ? `<div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 text-center flex flex-col items-center gap-2">
+               <i data-lucide="utensils" class="w-8 h-8 text-light-on-surface-variant dark:text-dark-on-surface-variant"></i>
+               <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">Cardápio ainda não sincronizado para este dia</p>
+               <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">Atualize o Apps Script da planilha Rotina_Atual para incluir a aba <strong>Cardapio_Dia</strong> ou importe o arquivo .xlsx em Configurações → Planilha e Dados.</p>
+             </div>`
+          : `<div class="rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-6 p5-shadow-ink text-center flex flex-col items-center gap-2">
+               <i data-lucide="utensils" class="w-8 h-8 text-phantom-yellow"></i>
+               <p class="font-headline text-headline-md uppercase text-light-on-surface dark:text-dark-on-surface">CARDÁPIO NÃO SINCRONIZADO</p>
+               <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">Atualize o Apps Script para enviar a aba <strong>Cardapio_Dia</strong> ou importe o .xlsx em Configurações → Planilha &amp; Dados.</p>
+             </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      if (isZen()) {
+        container.innerHTML = items.map(item => {
+          const meta = cardapioMetaForSecao(item.secao);
+          const isResumo = meta.kind === "resumo";
+          const isDefrost = meta.kind === "defrost";
+          const cardShell = isResumo
+            ? "bg-light-primary/10 dark:bg-dark-primary/15 border border-light-primary/35 dark:border-dark-primary/35"
+            : isDefrost
+              ? "bg-light-secondary-container/45 dark:bg-dark-secondary-container/30 border border-light-secondary/35 dark:border-dark-secondary/35"
+              : "bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant";
+          return `
+            <article class="rounded-md p-5 flex flex-col gap-3 ${cardShell}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm font-bold ${isDefrost ? "text-light-secondary dark:text-dark-secondary" : "text-light-primary dark:text-dark-primary"}">
+                  <i data-lucide="${meta.icon}" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span>${escapeHtml(meta.label)}</span>
+                </span>
+                ${item.horario_janela ? `<span class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(item.horario_janela)}</span>` : ""}
+              </div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(item.titulo)}</h2>
+              <div class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                ${formatCardapioDescHtml(item.descricao, true)}
+              </div>
+              ${item.preparo_dica ? `
+                <div class="rounded-DEFAULT p-3 bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 flex items-start gap-2.5">
+                  <i data-lucide="info" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0 mt-0.5" aria-hidden="true"></i>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed">${escapeHtml(item.preparo_dica)}</p>
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+      } else {
+        container.innerHTML = items.map(item => {
+          const meta = cardapioMetaForSecao(item.secao);
+          const isResumo = meta.kind === "resumo";
+          const isDefrost = meta.kind === "defrost";
+          const cardShell = isResumo
+            ? "bg-phantom-ink text-white border-2 border-phantom-yellow p5-shadow-accent p5-diagonal-stripes"
+            : isDefrost
+              ? "bg-phantom-ink text-white border-2 border-phantom-cyan p5-shadow-ink"
+              : "bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface p5-shadow-ink";
+          const darkCard = isResumo || isDefrost;
+          return `
+            <article class="rounded-sm p-4 sm:p-5 flex flex-col gap-3 ${cardShell}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-mono text-label-sm uppercase px-2 py-0.5 -skew-x-6 ${
+                  isResumo ? "bg-phantom-yellow text-phantom-ink font-bold"
+                  : isDefrost ? "bg-phantom-cyan text-phantom-ink font-bold"
+                  : "bg-phantom-blue dark:bg-phantom-red text-white"
+                }">
+                  <i data-lucide="${meta.icon}" class="w-3.5 h-3.5 skew-x-6 shrink-0" aria-hidden="true"></i>
+                  <span class="skew-x-6">${escapeHtml(meta.label)}</span>
+                </span>
+                ${item.horario_janela ? `<span class="font-mono text-mono-sm px-2 py-0.5 -skew-x-6 ${darkCard ? "bg-white/15 text-phantom-yellow border border-phantom-yellow/50" : "bg-phantom-ink text-phantom-yellow border border-phantom-yellow"}"><span class="inline-block skew-x-6">${escapeHtml(item.horario_janela)}</span></span>` : ""}
+              </div>
+              <h2 class="font-headline text-headline-md uppercase ${isResumo ? "text-phantom-yellow" : isDefrost ? "text-phantom-cyan" : "text-light-on-surface dark:text-dark-on-surface"}">${escapeHtml(item.titulo)}</h2>
+              <div class="font-body text-body-md ${darkCard ? "text-white/90" : "text-light-on-surface dark:text-dark-on-surface"}">
+                ${formatCardapioDescHtml(item.descricao, false)}
+              </div>
+              ${item.preparo_dica ? `
+                <div class="rounded-sm p-3 ${darkCard ? "bg-white/10 border-l-4 border-phantom-cyan text-white/85" : "bg-light-surface-container dark:bg-dark-surface-container border-l-4 border-phantom-blue dark:border-phantom-yellow text-light-on-surface-variant dark:text-dark-on-surface-variant"} flex items-start gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 shrink-0 mt-0.5 ${darkCard ? "text-phantom-cyan" : "text-phantom-blue dark:text-phantom-yellow"}" aria-hidden="true"></i>
+                  <p class="font-body text-label-sm leading-relaxed">${escapeHtml(item.preparo_dica)}</p>
+                </div>
+              ` : ""}
+            </article>
+          `;
+        }).join("");
+      }
+      lucide.createIcons();
+    }
+
+    function openAddTaskModal(preferredBlockId) {
+      const day = getDay();
+      const blocks = day.blocks || [];
+      const selectEl = document.getElementById("modal-block-select");
+      if (selectEl) {
+        const nowMin = getNowMinutes();
+        const activeBlock = blocks.find(b => nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim));
+        const defaultId = preferredBlockId || (activeBlock && activeBlock.id) || (blocks[0] && blocks[0].id) || "";
+        selectEl.innerHTML = blocks.map(b =>
+          `<option value="${escapeHtml(b.id)}" ${b.id === defaultId ? "selected" : ""}>${escapeHtml(b.inicio)}–${escapeHtml(b.fim)} · ${escapeHtml(b.titulo)}</option>`
+        ).join("");
+      }
+      const timeEl = document.getElementById("modal-task-time");
+      const descEl = document.getElementById("modal-task-desc");
+      if (timeEl) timeEl.value = "";
+      if (descEl) descEl.value = "";
+      const modal = document.getElementById("inline-task-modal");
+      if (modal) modal.classList.remove("hidden");
+      if (descEl) descEl.focus();
+    }
+
+    function toggleSettingsMenu(forceState) {
+      const overlay = document.getElementById("settings-menu-overlay");
+      if (!overlay) return;
+      const shouldOpen = typeof forceState === "boolean" ? forceState : overlay.classList.contains("hidden");
+      overlay.classList.toggle("hidden", !shouldOpen);
+      const dLabel = document.getElementById("settings-design-label");
+      const tLabel = document.getElementById("settings-theme-label");
+      if (dLabel) dLabel.textContent = isZen() ? "Zen → Phantom" : "Phantom → Zen";
+      if (tLabel) tLabel.textContent = state.theme === "dark" ? "Escuro" : "Claro";
+    }
+
     function applyTheme() {
       const isDark = state.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
       const metaTheme = document.getElementById("meta-theme-color");
       if (metaTheme) {
         if (isZen()) {
@@ -2296,14 +2473,12 @@
           metaTheme.setAttribute("content", isDark ? "#D90416" : "#0046D5");
         }
       }
-
-      document.documentElement.classList.toggle("dark", isDark);
       const iconName = isDark ? "sun" : "moon";
       const dIcon = document.getElementById("theme-icon-desktop");
-      const mIcon = document.getElementById("theme-icon-mobile");
       if (dIcon) dIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>`;
-      if (mIcon) mIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>`;
-      if (window.lucide) window.lucide.createIcons();
+      const tLabel = document.getElementById("settings-theme-label");
+      if (tLabel) tLabel.textContent = isDark ? "Escuro" : "Claro";
+      if (window.lucide) lucide.createIcons();
     }
 
     function toggleTheme() {
@@ -2442,6 +2617,7 @@
       renderSidebarAndSelectors();
       renderHoje();
       renderTimeline();
+      renderCardapio();
       renderMente();
       renderHabitos();
       renderDados();
@@ -2895,63 +3071,67 @@
     function renderTimelineZen() {
       const day = getDay();
       const prog = getProgress();
-      const stats = getDayStats();
-      const res = day.resumo || {};
       const blocks = day.blocks || [];
+      const stats = countStats(day, prog);
 
-      document.getElementById("timeline-date-mono").textContent = res.data_extenso || state.activeDayIso;
-      document.getElementById("timeline-summary-line").textContent = `${blocks.length} blocos planejados · ${stats.done} de ${stats.total} tarefas concluídas`;
+      document.getElementById("timeline-date-mono").textContent = day.resumo.data_extenso;
+      document.getElementById("timeline-summary-line").textContent = `${blocks.length} blocos · ${stats.done} de ${stats.total} tarefas concluídas`;
+
       const restoreBtn = document.getElementById("timeline-restore-discarded");
-      const restoreLbl = document.getElementById("timeline-restore-label");
-      if (restoreBtn && restoreLbl) {
+      const restoreLabel = document.getElementById("timeline-restore-label");
+      if (restoreBtn) {
         if (stats.discarded > 0) {
-          restoreLbl.textContent = `Restaurar ${stats.discarded} descartada${stats.discarded === 1 ? "" : "s"}`;
           restoreBtn.classList.remove("hidden");
+          if (restoreLabel) restoreLabel.textContent = `Restaurar ${stats.discarded} descartada${stats.discarded === 1 ? "" : "s"}`;
         } else {
           restoreBtn.classList.add("hidden");
         }
       }
 
-      // Pills de período
       document.querySelectorAll(".period-pill").forEach(btn => {
         const active = btn.dataset.period === state.periodFilter;
         btn.className = active
-          ? "period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
-          : "period-pill px-3 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
+          ? "period-pill px-4 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
+          : "period-pill px-4 py-1.5 rounded-DEFAULT font-body text-label-sm transition-colors cursor-pointer bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container";
       });
 
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = blocks.filter(b => {
-        if (state.periodFilter !== "Todos" && b.periodo !== state.periodFilter) return false;
-        if (!q) return true;
-        return b.titulo.toLowerCase().includes(q) ||
-          (b.categoria || "").toLowerCase().includes(q) ||
-          (b.tasks || []).some(t => t.descricao.toLowerCase().includes(q) || String(t.horario).includes(q));
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const onlyPending = state.periodFilter === "Pendentes";
+      const nowMin = getNowMinutes();
+
+      const filtered = blocks.map(b => {
+        const allActiveTasks = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+        const visibleTasks = allActiveTasks.filter(t => {
+          if (onlyPending && prog.doneTasks[t.id]) return false;
+          if (!q) return true;
+          return t.descricao.toLowerCase().includes(q) || cleanTaskTime(t.horario).includes(q) || b.titulo.toLowerCase().includes(q);
+        });
+        const matchesBlockTitle = q && (b.titulo.toLowerCase().includes(q) || (b.categoria || "").toLowerCase().includes(q));
+        return { block: b, allActiveTasks, visibleTasks, matchesBlockTitle };
+      }).filter(item => {
+        if (onlyPending) return item.visibleTasks.length > 0;
+        if (q) return item.visibleTasks.length > 0 || item.matchesBlockTitle;
+        return true;
       });
 
       const container = document.getElementById("timeline-blocks-container");
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-8 text-center rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Nenhum bloco encontrado para o filtro atual.</div>`;
+        container.innerHTML = `<div class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-6 text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${onlyPending ? "Todas as tarefas deste dia já foram concluídas!" : "Nenhum bloco ou tarefa encontrado com esse filtro."}</div>`;
+        lucide.createIcons();
         return;
       }
 
-      const nowMin = nowMinutes();
       let lastPeriodo = "";
-
-      container.innerHTML = filtered.map(b => {
-        const periodHeading = b.periodo !== lastPeriodo
+      container.innerHTML = filtered.map(({ block: b, allActiveTasks, visibleTasks }) => {
+        const periodHeading = (!onlyPending && b.periodo !== lastPeriodo)
           ? `<h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface pt-2">${b.periodo === "Tarde" ? "Meio-dia e tarde" : escapeHtml(b.periodo)}</h2>`
           : "";
         lastPeriodo = b.periodo;
 
-        const visibleTasks = (b.tasks || []).filter(t => {
-          if (isTaskDiscarded(prog, t.id)) return false;
-          if (!q) return true;
-          return t.descricao.toLowerCase().includes(q) || cleanTaskTime(t.horario).includes(q) || b.titulo.toLowerCase().includes(q);
-        });
-        const doneCount = visibleTasks.filter(t => prog.doneTasks[t.id]).length;
-        const allDone = visibleTasks.length > 0 && doneCount === visibleTasks.length;
+        const doneCount = allActiveTasks.filter(t => prog.doneTasks[t.id]).length;
+        const allDone = allActiveTasks.length > 0 && doneCount === allActiveTasks.length;
         const isCurrent = nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim);
+        const isCollapsed = !!collapsedTimelineBlocks[b.id];
 
         const tasksHtml = visibleTasks.length === 0
           ? `<p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Nenhuma tarefa ativa neste bloco hoje.</p>`
@@ -3002,72 +3182,72 @@
                 </span>
                 ${isCurrent ? '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-mono text-[10px] font-bold uppercase tracking-wide shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>Agora</span>' : ''}
               </div>
-              <span class="font-mono text-mono-sm ${allDone ? "text-light-primary dark:text-dark-primary" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${doneCount} / ${visibleTasks.length}</span>
+              <span class="font-mono text-mono-sm ${allDone ? "text-light-primary dark:text-dark-primary" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${doneCount} / ${allActiveTasks.length}</span>
             </div>
-            <article class="w-full rounded-md p-4 sm:p-5 flex flex-col gap-4 transition-all ${
+            <article class="w-full rounded-md transition-all ${
               isCurrent
                 ? "bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary ring-4 ring-light-primary/10 dark:ring-dark-primary/15 shadow-sm"
                 : "bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant"
             }">
-              <header class="flex items-start justify-between gap-3">
-                <div class="flex flex-col gap-1 min-w-0">
+              <button type="button" data-toggle-block="${escapeHtml(b.id)}" aria-expanded="${!isCollapsed}" class="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left cursor-pointer">
+                <div class="flex flex-col gap-1 min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
                     ${allDone ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-light-primary dark:text-dark-primary shrink-0"></i>' : ''}
                     <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(b.titulo)}</h3>
                   </div>
-                  <span class="font-mono text-mono-sm ${allDone ? "text-light-primary dark:text-dark-primary" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} tabular-nums">${doneCount} / ${visibleTasks.length} concluídas</span>
                 </div>
-                <span class="shrink-0 inline-flex items-center px-2.5 py-0.5 rounded-full font-body text-label-sm ${badgeClassForCategory(b.categoria)}">${escapeHtml(b.categoria || "Rotina")}</span>
-              </header>
-
-              <div class="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
-                ${tasksHtml}
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="hidden sm:inline-flex font-body text-label-sm px-2.5 py-0.5 rounded-full ${badgeClassForCategory(b.categoria)}">${escapeHtml(b.categoria || "Rotina")}</span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 ${isCollapsed ? "" : "rotate-180"}" aria-hidden="true"></i>
+                </div>
+              </button>
+              <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-4 px-4 sm:px-5 pb-4 sm:pb-5">
+                <div class="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                  ${tasksHtml}
+                </div>
+                <footer class="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                  <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline cursor-pointer">${allDone ? "Reabrir bloco" : "Concluir bloco"}</button>
+                  <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                    <span>Adicionar tarefa</span>
+                  </button>
+                </footer>
               </div>
-
-              <footer class="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
-                <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary cursor-pointer">${allDone ? "Desmarcar bloco" : "Concluir todas"}</button>
-                <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-body text-label-sm transition-colors cursor-pointer">
-                  <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                  <span>Nova tarefa</span>
-                </button>
-              </footer>
             </article>
           </div>
         `;
       }).join("");
-      if (window.lucide) window.lucide.createIcons();
+      lucide.createIcons();
     }
 
-        function renderTimelinePhantom() {
+    function renderTimelinePhantom() {
       const day = getDay();
       const prog = getProgress();
-      const stats = getDayStats();
-      const res = day.resumo || {};
       const blocks = day.blocks || [];
+      const stats = countStats(day, prog);
 
-      const doneBlocksCount = blocks.filter(b => {
-        const activeT = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
-        return activeT.length > 0 && activeT.every(t => prog.doneTasks[t.id]);
-      }).length;
-
-      const blocksBadge = document.getElementById("timeline-blocks-badge");
-      if (blocksBadge) blocksBadge.textContent = `${doneBlocksCount}/${blocks.length} BLOCOS`;
-
-      document.getElementById("timeline-date-mono").textContent = res.data_extenso || state.activeDayIso;
+      const dateMonoEl = document.getElementById("timeline-date-mono");
+      if (dateMonoEl) dateMonoEl.textContent = (day.resumo.data_extenso || "").toUpperCase();
       document.getElementById("timeline-summary-line").textContent = `${stats.done}/${stats.total} TAREFAS CONCLUÍDAS`;
 
+      const blocksDoneCount = blocks.filter(b => {
+        const active = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+        return active.length > 0 && active.every(t => prog.doneTasks[t.id]);
+      }).length;
+      const blocksBadgeEl = document.getElementById("timeline-blocks-badge");
+      if (blocksBadgeEl) blocksBadgeEl.textContent = `${blocksDoneCount}/${blocks.length} BLOCOS`;
+
       const restoreBtn = document.getElementById("timeline-restore-discarded");
-      const restoreLbl = document.getElementById("timeline-restore-label");
-      if (restoreBtn && restoreLbl) {
+      const restoreLabel = document.getElementById("timeline-restore-label");
+      if (restoreBtn) {
         if (stats.discarded > 0) {
-          restoreLbl.textContent = `Restaurar ${stats.discarded} descartada${stats.discarded === 1 ? "" : "s"}`;
           restoreBtn.classList.remove("hidden");
+          if (restoreLabel) restoreLabel.textContent = `Restaurar ${stats.discarded} descartada${stats.discarded === 1 ? "" : "s"}`;
         } else {
           restoreBtn.classList.add("hidden");
         }
       }
 
-      // Period Filter Tabs (Phantom Skewed)
       document.querySelectorAll(".period-pill").forEach(btn => {
         const active = btn.dataset.period === state.periodFilter;
         btn.setAttribute("aria-selected", active ? "true" : "false");
@@ -3076,97 +3256,81 @@
           : "period-pill py-1.5 -skew-x-6 transition-colors cursor-pointer bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border-2 border-light-outline-variant dark:border-dark-outline-variant hover:border-phantom-yellow";
       });
 
-      const q = state.searchQuery.trim().toLowerCase();
-      const filtered = blocks.filter(b => {
-        if (state.periodFilter !== "Todos" && b.periodo !== state.periodFilter) return false;
-        if (!q) return true;
-        return b.titulo.toLowerCase().includes(q) ||
-          (b.categoria || "").toLowerCase().includes(q) ||
-          (b.tasks || []).some(t => t.descricao.toLowerCase().includes(q) || String(t.horario).includes(q));
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      const onlyPending = state.periodFilter === "Pendentes";
+      const nowMin = getNowMinutes();
+
+      const filtered = blocks.map(b => {
+        const allActiveTasks = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
+        const visibleTasks = allActiveTasks.filter(t => {
+          if (onlyPending && prog.doneTasks[t.id]) return false;
+          if (!q) return true;
+          return t.descricao.toLowerCase().includes(q) || cleanTaskTime(t.horario).includes(q) || b.titulo.toLowerCase().includes(q);
+        });
+        const matchesBlockTitle = q && (b.titulo.toLowerCase().includes(q) || (b.categoria || "").toLowerCase().includes(q));
+        return { block: b, allActiveTasks, visibleTasks, matchesBlockTitle };
+      }).filter(item => {
+        if (onlyPending) return item.visibleTasks.length > 0;
+        if (q) return item.visibleTasks.length > 0 || item.matchesBlockTitle;
+        return true;
       });
 
       const container = document.getElementById("timeline-blocks-container");
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="p-6 text-center rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant p5-shadow-ink">Nenhum bloco encontrado para o filtro atual.</div>`;
+        container.innerHTML = `<div class="rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-6 text-center font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${onlyPending ? "Todas as tarefas deste dia já foram concluídas!" : "Nenhum bloco ou tarefa encontrado com esse filtro."}</div>`;
+        lucide.createIcons();
         return;
       }
 
-      const nowMin = nowMinutes();
       let lastPeriodo = "";
-
-      const phaseMeta = {
-        "Manhã": {
-          label: "MANHÃ • DESPERTAR",
-          diamond: "bg-phantom-cyan border-phantom-ink",
-          badge: "bg-phantom-ink text-phantom-cyan border border-phantom-cyan"
-        },
-        "Tarde": {
-          label: "TARDE • FOCO MÁXIMO",
-          diamond: "bg-phantom-yellow border-phantom-ink",
-          badge: "bg-phantom-yellow text-phantom-ink border-2 border-phantom-ink"
-        },
-        "Noite": {
-          label: "NOITE • DESCOMPRESSÃO",
-          diamond: "bg-phantom-blue dark:bg-phantom-red border-white",
-          badge: "bg-phantom-ink text-white border border-white"
-        }
+      const periodMeta = {
+        "Manhã": { label: "MANHÃ", sub: "BLOCOS MATINAIS" },
+        "Tarde": { label: "TARDE", sub: "BLOCOS VESPERTINOS" },
+        "Noite": { label: "NOITE", sub: "ENCERRAMENTO" }
       };
 
-      container.innerHTML = filtered.map(b => {
+      container.innerHTML = filtered.map(({ block: b, allActiveTasks, visibleTasks }) => {
         let periodHeading = "";
-        if (b.periodo !== lastPeriodo) {
-          const pm = phaseMeta[b.periodo] || phaseMeta["Noite"];
+        if (!onlyPending && b.periodo !== lastPeriodo) {
+          const pm = periodMeta[b.periodo] || { label: (b.periodo || "BLOCOS").toUpperCase(), sub: "" };
           periodHeading = `
-            <div class="timeline-phase flex items-center gap-2 -ml-[30px] pt-1">
-              <span class="w-4 h-4 ${pm.diamond} border-2 rotate-45 shrink-0" aria-hidden="true"></span>
-              <span class="${pm.badge} px-2.5 py-0.5 -skew-x-6 font-mono text-label-sm uppercase tracking-wide">${escapeHtml(pm.label)}</span>
+            <div class="relative flex items-center gap-2 pt-2">
+              <span class="absolute -left-[29px] w-3.5 h-3.5 bg-phantom-yellow border-2 border-phantom-ink rotate-45" aria-hidden="true"></span>
+              <span class="font-headline text-headline-md uppercase tracking-wide text-light-on-surface dark:text-dark-on-surface">${escapeHtml(pm.label)}</span>
+              ${pm.sub ? `<span class="font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(pm.sub)}</span>` : ""}
             </div>
           `;
-          lastPeriodo = b.periodo;
         }
+        lastPeriodo = b.periodo;
 
-        const visibleTasks = (b.tasks || []).filter(t => {
-          if (isTaskDiscarded(prog, t.id)) return false;
-          if (!q) return true;
-          return t.descricao.toLowerCase().includes(q) || cleanTaskTime(t.horario).includes(q) || b.titulo.toLowerCase().includes(q);
-        });
-        const doneCount = visibleTasks.filter(t => prog.doneTasks[t.id]).length;
-        const allDone = visibleTasks.length > 0 && doneCount === visibleTasks.length;
-        const sMin = timeToMin(b.inicio);
-        const eMin = timeToMin(b.fim);
-        const isCurrent = nowMin >= sMin && nowMin < eMin;
+        const doneCount = allActiveTasks.filter(t => prog.doneTasks[t.id]).length;
+        const allDone = allActiveTasks.length > 0 && doneCount === allActiveTasks.length;
+        const isCurrent = nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim);
+        const isCollapsed = !!collapsedTimelineBlocks[b.id];
 
-        // Live time remaining bar for the active AGORA block
         let activeProgressHtml = "";
-        if (isCurrent && eMin > sMin) {
-          const totalDur = eMin - sMin;
-          const elapsed = Math.max(0, Math.min(totalDur, nowMin - sMin));
-          const remaining = Math.max(0, eMin - nowMin);
-          const pctTime = Math.round((elapsed / totalDur) * 100);
+        if (isCurrent) {
+          const startM = timeToMin(b.inicio);
+          const endM = Math.max(startM + 1, timeToMin(b.fim));
+          const elapsedPct = Math.min(100, Math.max(4, Math.round(((nowMin - startM) / (endM - startM)) * 100)));
+          const remMin = Math.max(0, endM - nowMin);
           activeProgressHtml = `
             <div class="flex flex-col gap-1 pt-1">
-              <div class="flex items-center justify-between">
-                <span class="font-mono text-label-sm text-phantom-cyan tabular-nums uppercase">${remaining} MIN RESTANTES</span>
-                <span class="font-mono text-label-sm text-white/80 tabular-nums">${pctTime}%</span>
+              <div class="flex items-center justify-between font-mono text-[10px] uppercase text-phantom-cyan">
+                <span>AGORA • ${formatNowHHMM()}</span>
+                <span class="tabular-nums">RESTAM ${remMin} MIN</span>
               </div>
-              <div class="w-full h-2 bg-dark-surface-container-highest overflow-hidden">
-                <div class="h-full bg-phantom-yellow transition-all duration-300" style="width: ${pctTime}%;"></div>
+              <div class="h-2.5 bg-white/15 border border-white/40 overflow-hidden">
+                <div class="h-full bg-phantom-yellow" style="width:${elapsedPct}%"></div>
               </div>
             </div>
           `;
         }
 
-        // Card classes & spine marker per state (Active AGORA / Done / Upcoming)
-        let cardClasses = "";
-        let spineNodeHtml = "";
-        let timePillHtml = "";
-        let titleClasses = "";
-        let statusLineHtml = "";
-        let dividerClass = "";
-
+        let spineNodeHtml, cardClasses, timePillHtml, titleClasses, statusLineHtml, dividerClass, chevronClass;
         if (isCurrent) {
-          spineNodeHtml = `<span class="absolute -left-[30px] top-4 w-4 h-4 bg-phantom-yellow border-2 border-phantom-ink rotate-45" aria-hidden="true"></span>`;
-          cardClasses = "bg-phantom-ink text-white border-2 border-phantom-blue dark:border-phantom-red p-4 rounded-sm p5-shadow-accent p5-diagonal-stripes";
+          spineNodeHtml = `<span class="absolute -left-[30px] top-4 w-4 h-4 bg-phantom-yellow border-2 border-phantom-ink -skew-x-6 animate-pulse" aria-hidden="true"></span>`;
+          cardClasses = "bg-phantom-ink text-white border-2 border-phantom-yellow rounded-sm p5-shadow-accent p5-diagonal-stripes";
           timePillHtml = `
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-mono text-mono-md bg-phantom-blue dark:bg-phantom-red text-white px-2 py-0.5 -skew-x-6 tabular-nums">${escapeHtml(b.inicio)} – ${escapeHtml(b.fim)}</span>
@@ -3174,22 +3338,25 @@
             </div>
           `;
           titleClasses = "font-title text-title-md text-white";
-          statusLineHtml = `<span class="font-mono text-label-sm text-phantom-yellow tabular-nums uppercase">${doneCount}/${visibleTasks.length} CONCLUÍDAS</span>`;
+          statusLineHtml = `<span class="font-mono text-label-sm text-phantom-yellow tabular-nums uppercase">${doneCount}/${allActiveTasks.length} CONCLUÍDAS</span>`;
           dividerClass = "border-white/20";
+          chevronClass = "text-phantom-yellow";
         } else if (allDone) {
           spineNodeHtml = `<span class="absolute -left-[28px] top-3.5 w-3 h-3 bg-phantom-cyan border-2 border-phantom-ink -skew-x-6" aria-hidden="true"></span>`;
-          cardClasses = "bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-outline-variant dark:border-dark-outline-variant p-3.5 rounded-sm opacity-90";
+          cardClasses = "bg-light-surface-container-high dark:bg-dark-surface-container-high border-2 border-light-outline-variant dark:border-dark-outline-variant rounded-sm opacity-90";
           timePillHtml = `<span class="font-mono text-mono-md bg-phantom-ink text-phantom-cyan px-2 py-0.5 -skew-x-6 tabular-nums">${escapeHtml(b.inicio)} – ${escapeHtml(b.fim)}</span>`;
           titleClasses = "font-title text-title-md text-light-on-surface dark:text-dark-on-surface-variant line-through";
-          statusLineHtml = `<span class="inline-flex items-center gap-1 font-mono text-label-sm text-light-tertiary dark:text-phantom-cyan tabular-nums uppercase"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i> CONCLUÍDO • ${doneCount}/${visibleTasks.length}</span>`;
+          statusLineHtml = `<span class="inline-flex items-center gap-1 font-mono text-label-sm text-light-tertiary dark:text-phantom-cyan tabular-nums uppercase"><i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i> CONCLUÍDO • ${doneCount}/${allActiveTasks.length}</span>`;
           dividerClass = "border-light-outline-variant dark:border-dark-outline-variant";
+          chevronClass = "text-light-on-surface-variant dark:text-phantom-cyan";
         } else {
           spineNodeHtml = `<span class="absolute -left-[28px] top-3.5 w-3 h-3 bg-phantom-blue dark:bg-phantom-red border-2 border-white -skew-x-6" aria-hidden="true"></span>`;
-          cardClasses = "bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface hover:border-phantom-yellow p-3.5 rounded-sm p5-shadow-ink transition-colors duration-snap";
+          cardClasses = "bg-light-surface-container-low dark:bg-dark-surface-container-low border-2 border-light-on-surface dark:border-dark-on-surface hover:border-phantom-yellow rounded-sm p5-shadow-ink transition-colors duration-snap";
           timePillHtml = `<span class="font-mono text-mono-md bg-phantom-ink text-phantom-yellow border border-phantom-yellow px-2 py-0.5 -skew-x-6 tabular-nums">${escapeHtml(b.inicio)} – ${escapeHtml(b.fim)}</span>`;
           titleClasses = "font-title text-title-md text-light-on-surface dark:text-dark-on-surface";
-          statusLineHtml = `<span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums uppercase">${doneCount}/${visibleTasks.length} TAREFAS</span>`;
+          statusLineHtml = `<span class="font-mono text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums uppercase">${doneCount}/${allActiveTasks.length} TAREFAS</span>`;
           dividerClass = "border-light-outline-variant dark:border-dark-outline-variant";
+          chevronClass = "text-light-on-surface dark:text-phantom-yellow";
         }
 
         const tasksHtml = visibleTasks.length === 0
@@ -3198,18 +3365,18 @@
               const checked = !!prog.doneTasks[t.id];
               const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
               const timeBadge = formatTimeBadgeHtml(t.horario);
-              const textColor = isCurrent
-                ? (checked ? "line-through text-white/55" : "text-white")
-                : (checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface");
-              const discardBtnColor = isCurrent
-                ? "text-white/60 hover:text-phantom-yellow hover:bg-white/10"
-                : "text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-phantom-red dark:hover:text-phantom-yellow hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
               const prioBadge = (isHigh && !checked)
                 ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 bg-phantom-red text-white border border-phantom-ink -skew-x-6 font-mono text-[10px] font-bold uppercase"><span class="skew-x-6">Prioridade</span></span>'
                 : '';
               const tagsRow = (timeBadge || prioBadge)
                 ? `<div class="flex flex-wrap items-center gap-1.5">${timeBadge}${prioBadge}</div>`
                 : '';
+              const textColor = isCurrent
+                ? (checked ? "line-through text-white/55" : "text-white")
+                : (checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface");
+              const discardBtnColor = isCurrent
+                ? "text-white/60 hover:text-phantom-yellow hover:bg-white/10"
+                : "text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-phantom-red dark:hover:text-phantom-yellow hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
               return `
                 <div class="group flex items-start justify-between gap-2">
                   <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
@@ -3227,45 +3394,48 @@
             }).join("");
 
         return periodHeading + `
-          <article id="timeline-block-${escapeHtml(b.id)}" class="timeline-item relative flex flex-col gap-3 ${cardClasses} ${isCurrent ? "timeline-current-anchor" : ""}">
+          <article id="timeline-block-${escapeHtml(b.id)}" class="timeline-item relative flex flex-col ${cardClasses} ${isCurrent ? "timeline-current-anchor" : ""}">
             ${spineNodeHtml}
-            <header class="flex flex-col gap-1.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-toggle-block="${escapeHtml(b.id)}" aria-expanded="${!isCollapsed}" class="w-full p-3.5 flex flex-col gap-1.5 text-left cursor-pointer">
+              <div class="flex flex-wrap items-center justify-between gap-2 w-full">
                 ${timePillHtml}
-                <span class="font-mono text-[10px] uppercase px-2 py-0.5 -skew-x-6 ${
-                  isCurrent
-                    ? "bg-white/15 text-phantom-cyan border border-phantom-cyan/40"
-                    : "bg-light-surface-variant dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
-                }"><span class="inline-block skew-x-6">${escapeHtml(b.categoria || "Rotina")}</span></span>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="font-mono text-[10px] uppercase px-2 py-0.5 -skew-x-6 ${
+                    isCurrent
+                      ? "bg-white/15 text-phantom-cyan border border-phantom-cyan/40"
+                      : "bg-light-surface-variant dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"
+                  }"><span class="inline-block skew-x-6">${escapeHtml(b.categoria || "Rotina")}</span></span>
+                  <i data-lucide="chevron-down" class="w-5 h-5 ${chevronClass} transition-transform duration-200 ${isCollapsed ? "" : "rotate-180"}" aria-hidden="true"></i>
+                </div>
               </div>
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-2 w-full">
                 <h2 class="${titleClasses}">${escapeHtml(b.titulo)}</h2>
               </div>
               ${statusLineHtml}
               ${activeProgressHtml}
-            </header>
+            </button>
 
-            <div class="flex flex-col gap-2.5 pt-2.5 border-t ${dividerClass}">
-              ${tasksHtml}
+            <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-3 px-3.5 pb-3.5">
+              <div class="flex flex-col gap-2.5 pt-2.5 border-t ${dividerClass}">
+                ${tasksHtml}
+              </div>
+
+              <footer class="flex items-center justify-between gap-3 pt-2.5 border-t ${dividerClass}">
+                <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-mono text-label-sm uppercase ${
+                  isCurrent ? "text-phantom-yellow hover:underline" : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-phantom-blue dark:hover:text-phantom-yellow"
+                } cursor-pointer">${allDone ? "Reabrir bloco" : "Concluir bloco"}</button>
+                <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 font-mono text-label-sm uppercase ${
+                  isCurrent ? "text-phantom-cyan hover:underline" : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-phantom-blue dark:hover:text-phantom-cyan"
+                } cursor-pointer">
+                  <i data-lucide="plus" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+                  <span>Tarefa</span>
+                </button>
+              </footer>
             </div>
-
-            <footer class="flex items-center justify-between gap-3 pt-2.5 border-t ${dividerClass}">
-              <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-mono text-label-sm uppercase ${
-                isCurrent ? "text-phantom-yellow hover:underline" : "text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-phantom-blue dark:hover:text-phantom-yellow"
-              } cursor-pointer">${allDone ? "Reabrir bloco" : "Concluir todas"}</button>
-              <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 -skew-x-6 ${
-                isCurrent
-                  ? "bg-phantom-yellow text-phantom-ink border border-phantom-ink"
-                  : "bg-phantom-ink text-white border border-light-outline-variant dark:border-white/40 hover:border-phantom-yellow hover:text-phantom-yellow"
-              } font-mono text-[11px] uppercase transition-colors cursor-pointer">
-                <i data-lucide="plus" class="w-3 h-3 skew-x-6 shrink-0" aria-hidden="true"></i>
-                <span class="skew-x-6">Nova tarefa</span>
-              </button>
-            </footer>
           </article>
         `;
       }).join("");
-      if (window.lucide) window.lucide.createIcons();
+      lucide.createIcons();
     }
 
     function renderTimeline() {
@@ -3476,156 +3646,22 @@
       return isZen() ? renderMenteZen() : renderMentePhantom();
     }
 
-    function renderHabitosZen() {
-      const day = getDay();
-      const prog = getProgress();
-      const stats = getDayStats();
-
-      document.getElementById("habitos-ring-headline").textContent = `${stats.pct}% concluído hoje`;
-      document.getElementById("habitos-ring-sub").textContent = `${stats.done} de ${stats.total} tarefas concluídas na Timeline.`;
-      document.getElementById("habitos-ring-pct").textContent = stats.pct + "%";
-      const offset = 188.4 - (188.4 * stats.pct) / 100;
-      document.getElementById("habitos-ring-circle").setAttribute("stroke-dashoffset", offset.toFixed(1));
-
-      // Hidratação
-      const cups = prog.waterCups || 0;
-      document.getElementById("water-label").textContent = `${cups} de 12 copos (${(cups * 250).toLocaleString("pt-BR")} ml / 3.000 ml)`;
-      let cupsHtml = "";
-      for (let i = 1; i <= 12; i++) {
-        const filled = i <= cups;
-        cupsHtml += `
-          <button type="button" data-cup="${i}" class="h-12 rounded-DEFAULT border flex flex-col items-center justify-center transition-colors cursor-pointer ${
-            filled
-              ? "bg-light-primary/15 dark:bg-dark-primary/20 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary"
-              : "bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant"
-          }">
-            <i data-lucide="droplet" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-            <span class="font-mono text-[10px] tabular-nums">${i * 250}</span>
-          </button>
-        `;
-      }
-      document.getElementById("water-cups-grid").innerHTML = cupsHtml;
-
-      // Rituais Manhã (primeiro bloco) e Noite (último bloco)
-      const blocks = day.blocks || [];
-      const firstBlock = blocks[0];
-      const lastBlock = blocks[blocks.length - 1];
-
-      if (firstBlock) {
-        const activeFirst = (firstBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
-        const d1 = activeFirst.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-morning-count").textContent = `${d1}/${activeFirst.length}`;
-        document.getElementById("ritual-morning-list").innerHTML = activeFirst.map(t => {
-          const checked = !!prog.doneTasks[t.id];
-          const tBadge = formatTimeBadgeHtml(t.horario);
-          return `
-            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <div class="flex flex-col gap-1 min-w-0 flex-1">
-                ${tBadge ? `<div class="flex flex-wrap items-center gap-1.5">${tBadge}</div>` : ''}
-                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-              </div>
-            </label>
-          `;
-        }).join("");
-      }
-
-      if (lastBlock && lastBlock !== firstBlock) {
-        const activeLast = (lastBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
-        const d2 = activeLast.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-night-count").textContent = `${d2}/${activeLast.length}`;
-        document.getElementById("ritual-night-list").innerHTML = activeLast.map(t => {
-          const checked = !!prog.doneTasks[t.id];
-          const tBadge = formatTimeBadgeHtml(t.horario);
-          return `
-            <label class="flex items-start gap-2.5 p-2 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <div class="flex flex-col gap-1 min-w-0 flex-1">
-                ${tBadge ? `<div class="flex flex-wrap items-center gap-1.5">${tBadge}</div>` : ''}
-                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-              </div>
-            </label>
-          `;
-        }).join("");
-      }
-    }
-
-        function renderHabitosPhantom() {
-      const day = getDay();
-      const prog = getProgress();
-      const stats = getDayStats();
-
-      document.getElementById("habitos-ring-headline").textContent = `${stats.pct}% concluído hoje`;
-      document.getElementById("habitos-ring-sub").textContent = `${stats.done} de ${stats.total} tarefas concluídas na Timeline.`;
-      document.getElementById("habitos-ring-pct").textContent = stats.pct + "%";
-      const offset = 188.4 - (188.4 * stats.pct) / 100;
-      document.getElementById("habitos-ring-circle").setAttribute("stroke-dashoffset", offset.toFixed(1));
-
-      // Hidratação
-      const cups = prog.waterCups || 0;
-      document.getElementById("water-label").textContent = `${cups} de 12 copos (${(cups * 250).toLocaleString("pt-BR")} ml / 3.000 ml)`;
-      let cupsHtml = "";
-      for (let i = 1; i <= 12; i++) {
-        const filled = i <= cups;
-        cupsHtml += `
-          <button type="button" data-cup="${i}" class="h-12 rounded-sm border-2 flex flex-col items-center justify-center transition-colors duration-snap cursor-pointer ${
-            filled
-              ? "bg-phantom-cyan text-phantom-ink border-phantom-ink p5-shadow-ink"
-              : "bg-light-surface-container-high dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:border-phantom-cyan"
-          }">
-            <i data-lucide="droplet" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-            <span class="font-mono text-[10px] tabular-nums">${i * 250}</span>
-          </button>
-        `;
-      }
-      document.getElementById("water-cups-grid").innerHTML = cupsHtml;
-
-      // Rituais Manhã (primeiro bloco) e Noite (último bloco)
-      const blocks = day.blocks || [];
-      const firstBlock = blocks[0];
-      const lastBlock = blocks[blocks.length - 1];
-
-      if (firstBlock) {
-        const activeFirst = (firstBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
-        const d1 = activeFirst.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-morning-count").textContent = `${d1}/${activeFirst.length}`;
-        document.getElementById("ritual-morning-list").innerHTML = activeFirst.map(t => {
-          const checked = !!prog.doneTasks[t.id];
-          const tBadge = formatTimeBadgeHtml(t.horario);
-          return `
-            <label class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <div class="flex flex-col gap-1.5 min-w-0 flex-1">
-                ${tBadge ? `<div class="flex flex-wrap items-center gap-1.5">${tBadge}</div>` : ''}
-                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-              </div>
-            </label>
-          `;
-        }).join("");
-      }
-
-      if (lastBlock && lastBlock !== firstBlock) {
-        const activeLast = (lastBlock.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
-        const d2 = activeLast.filter(t => prog.doneTasks[t.id]).length;
-        document.getElementById("ritual-night-count").textContent = `${d2}/${activeLast.length}`;
-        document.getElementById("ritual-night-list").innerHTML = activeLast.map(t => {
-          const checked = !!prog.doneTasks[t.id];
-          const tBadge = formatTimeBadgeHtml(t.horario);
-          return `
-            <label class="flex items-start gap-2.5 p-2 rounded-sm hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high cursor-pointer">
-              <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-              <div class="flex flex-col gap-1.5 min-w-0 flex-1">
-                ${tBadge ? `<div class="flex flex-wrap items-center gap-1.5">${tBadge}</div>` : ''}
-                <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-              </div>
-            </label>
-          `;
-        }).join("");
-      }
-    }
-
     function renderHabitos() {
-      return isZen() ? renderHabitosZen() : renderHabitosPhantom();
+      const day = getDay();
+      const prog = getProgress();
+      const stats = countStats(day, prog);
+
+      const hl = document.getElementById("habitos-ring-headline");
+      const sub = document.getElementById("habitos-ring-sub");
+      const pctEl = document.getElementById("habitos-ring-pct");
+      const circle = document.getElementById("habitos-ring-circle");
+      if (hl) hl.textContent = `${stats.pct}% concluído hoje`;
+      if (sub) sub.textContent = `${stats.done} de ${stats.total} tarefas da timeline concluídas.`;
+      if (pctEl) pctEl.textContent = `${stats.pct}%`;
+      if (circle) {
+        const offset = 188.4 - (188.4 * stats.pct) / 100;
+        circle.setAttribute("stroke-dashoffset", offset.toFixed(1));
+      }
     }
 
     function renderDadosZen() {
@@ -3738,7 +3774,7 @@
       });
     }
 
-    function buildDayFromTables(resumoRows, blocosRows, conteudoRows) {
+    function buildDayFromTables(resumoRows, blocosRows, conteudoRows, cardapioRows) {
       const resumo = {
         data_iso: new Date().toISOString().slice(0, 10),
         data_extenso: "Rotina Importada",
@@ -3828,8 +3864,20 @@
         throw new Error("A aba Blocos_Tarefas não contém blocos ou tarefas válidas.");
       }
 
+      const cardapio = (cardapioRows || [])
+        .filter(r => r.secao || r.titulo || r.descricao)
+        .map((r, idx) => ({
+          ordem: Number(r.ordem) || (idx + 1),
+          secao: r.secao || "",
+          titulo: r.titulo || "",
+          horario_janela: r.horario_janela || "",
+          descricao: r.descricao || "",
+          preparo_dica: r.preparo_dica || ""
+        }))
+        .sort((a, b) => a.ordem - b.ordem);
+
       return {
-        dayObj: { resumo, blocks, mindfulness, pnl, estoico },
+        dayObj: { resumo, blocks, mindfulness, pnl, estoico, cardapio },
         initialDoneTasks: doneTasks
       };
     }
@@ -3874,13 +3922,14 @@
           return parseCsvText(txt);
         };
 
-        const [resumoRows, blocosRows, conteudoRows] = await Promise.all([
+        const [resumoRows, blocosRows, conteudoRows, cardapioRows] = await Promise.all([
           fetchTab("Resumo"),
           fetchTab("Blocos_Tarefas"),
-          fetchTab("Conteudo_Dia")
+          fetchTab("Conteudo_Dia"),
+          fetchTab("Cardapio_Dia").catch(() => [])
         ]);
 
-        const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows);
+        const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows, cardapioRows);
         const iso = dayObj.resumo.data_iso;
         state.days[iso] = dayObj;
         state.activeDayIso = iso;
@@ -3945,7 +3994,8 @@
           const resumoRows = toNormalizedRows("Resumo");
           const blocosRows = toNormalizedRows("Blocos_Tarefas");
           const conteudoRows = toNormalizedRows("Conteudo_Dia");
-          const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows);
+          const cardapioRows = toNormalizedRows("Cardapio_Dia");
+          const { dayObj, initialDoneTasks } = buildDayFromTables(resumoRows, blocosRows, conteudoRows, cardapioRows);
           const iso = dayObj.resumo.data_iso;
           state.days[iso] = dayObj;
           state.activeDayIso = iso;
@@ -4016,6 +4066,11 @@
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumoSheetData), "Resumo");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(blocosSheetData), "Blocos_Tarefas");
       XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(conteudoSheetData), "Conteudo_Dia");
+      if (day.cardapio && day.cardapio.length > 0) {
+        const cardapioSheetData = [["ordem", "secao", "titulo", "horario_janela", "descricao", "preparo_dica"]];
+        day.cardapio.forEach(c => cardapioSheetData.push([c.ordem, c.secao, c.titulo, c.horario_janela, c.descricao, c.preparo_dica]));
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(cardapioSheetData), "Cardapio_Dia");
+      }
       XLSX.writeFile(wb, `Rotina - ${res.data_iso || state.activeDayIso}.xlsx`);
       showToast("Planilha .xlsx exportada!");
     }
@@ -4160,13 +4215,17 @@
         return;
       }
 
-      const addTaskBlk = e.target.closest("[data-add-task-block]");
-      if (addTaskBlk) {
-        const bid = addTaskBlk.dataset.addTaskBlock;
-        document.getElementById("modal-block-id").value = bid;
-        document.getElementById("modal-task-time").value = "";
-        document.getElementById("inline-task-modal").classList.remove("hidden");
-        document.getElementById("modal-task-desc").focus();
+      const toggleBlockBtn = e.target.closest("[data-toggle-block]");
+      if (toggleBlockBtn) {
+        const bid = toggleBlockBtn.dataset.toggleBlock;
+        collapsedTimelineBlocks[bid] = !collapsedTimelineBlocks[bid];
+        renderTimeline();
+        return;
+      }
+
+      const addTaskBtn = e.target.closest("[data-add-task-block]");
+      if (addTaskBtn) {
+        openAddTaskModal(addTaskBtn.dataset.addTaskBlock);
         return;
       }
 
@@ -4291,10 +4350,38 @@
     }
 
     function bindDomListeners() {
-      const dDesk = document.getElementById("design-toggle-desktop");
-      if (dDesk) dDesk.addEventListener("click", toggleDesign);
-      const dMob = document.getElementById("design-toggle-mobile");
-      if (dMob) dMob.addEventListener("click", toggleDesign);
+
+      const sBtnDesk = document.getElementById("settings-menu-btn-desktop");
+      if (sBtnDesk) sBtnDesk.addEventListener("click", () => toggleSettingsMenu());
+      const sBtnMob = document.getElementById("settings-menu-btn-mobile");
+      if (sBtnMob) sBtnMob.addEventListener("click", () => toggleSettingsMenu());
+      const sClose = document.getElementById("close-settings-menu");
+      if (sClose) sClose.addEventListener("click", () => toggleSettingsMenu(false));
+      const sOverlay = document.getElementById("settings-menu-overlay");
+      if (sOverlay) sOverlay.addEventListener("click", (e) => {
+        if (e.target === sOverlay) toggleSettingsMenu(false);
+      });
+      const sDesign = document.getElementById("settings-design-btn");
+      if (sDesign) sDesign.addEventListener("click", () => {
+        toggleSettingsMenu(false);
+        toggleDesign();
+      });
+      const sTheme = document.getElementById("settings-theme-btn");
+      if (sTheme) sTheme.addEventListener("click", () => {
+        toggleTheme();
+        toggleSettingsMenu(false);
+      });
+      const sDados = document.getElementById("settings-dados-btn");
+      if (sDados) sDados.addEventListener("click", () => {
+        toggleSettingsMenu(false);
+        switchView("dados");
+      });
+      const sLogout = document.getElementById("settings-logout-btn");
+      if (sLogout) sLogout.addEventListener("click", () => {
+        toggleSettingsMenu(false);
+        signOutAndLockHub();
+      });
+
     document.getElementById("sidebar-day-select").addEventListener("change", (e) => {
       state.activeDayIso = e.target.value;
       resetPnlTimer();
@@ -4302,8 +4389,8 @@
       showToast("Planilha alterada");
     });
 
-    document.getElementById("theme-toggle-desktop").addEventListener("click", toggleTheme);
-    document.getElementById("theme-toggle-mobile").addEventListener("click", toggleTheme);
+    
+    
     document.getElementById("hoje-focus-shortcut").addEventListener("click", toggleFocus);
     document.getElementById("focus-start-btn").addEventListener("click", toggleFocus);
     document.getElementById("focus-reset-btn").addEventListener("click", () => {
@@ -4313,41 +4400,13 @@
       updateFocusUI();
     });
 
-    document.getElementById("hoje-new-block-btn").addEventListener("click", () => {
-      switchView("timeline");
-      document.getElementById("new-block-panel").classList.remove("hidden");
-      document.getElementById("nb-title").focus();
-    });
+    const hojeAddBtn = document.getElementById("hoje-new-block-btn");
+      if (hojeAddBtn) hojeAddBtn.addEventListener("click", () => openAddTaskModal());
 
-    document.getElementById("toggle-new-block-btn").addEventListener("click", () => {
-      document.getElementById("new-block-panel").classList.toggle("hidden");
-    });
+    const openAddTaskBtn = document.getElementById("open-add-task-btn");
+      if (openAddTaskBtn) openAddTaskBtn.addEventListener("click", () => openAddTaskModal());
 
-    document.getElementById("new-block-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const inicio = document.getElementById("nb-start").value;
-      const fim = document.getElementById("nb-end").value;
-      const titulo = document.getElementById("nb-title").value.trim();
-      const categoria = document.getElementById("nb-cat").value;
-      if (!titulo) return;
-      const startH = parseInt(inicio.split(":")[0], 10) || 0;
-      const periodo = startH < 12 ? "Manhã" : startH < 18 ? "Tarde" : "Noite";
-      const day = getDay();
-      day.blocks.push({
-        id: "b_custom_" + Date.now(),
-        periodo,
-        inicio,
-        fim,
-        titulo,
-        categoria,
-        tasks: []
-      });
-      day.blocks.sort((a, b) => timeToMin(a.inicio) - timeToMin(b.inicio));
-      e.target.reset();
-      document.getElementById("new-block-panel").classList.add("hidden");
-      renderAll();
-      showToast("Novo bloco criado!");
-    });
+    
 
     document.getElementById("quick-task-form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -4397,7 +4456,7 @@
 
     document.getElementById("inline-task-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const bid = document.getElementById("modal-block-id").value;
+      const bid = document.getElementById("modal-block-select").value;
       const horario = document.getElementById("modal-task-time").value;
       const prioridade = document.getElementById("modal-task-priority").value;
       const descricao = document.getElementById("modal-task-desc").value.trim();
@@ -4502,20 +4561,8 @@
     }
 
     // Hydration & Breathing
-    document.getElementById("water-add-btn").addEventListener("click", () => {
-      const prog = getProgress();
-      if ((prog.waterCups || 0) < 12) {
-        prog.waterCups = (prog.waterCups || 0) + 1;
-        renderAll();
-        showToast(`+250 ml registrado (${prog.waterCups * 250} ml)`);
-      } else {
-        showToast("Meta de 3.000 ml atingida!");
-      }
-    });
-    document.getElementById("water-reset-btn").addEventListener("click", () => {
-      getProgress().waterCups = 0;
-      renderAll();
-    });
+    
+    
 
     document.getElementById("breath-orb").addEventListener("click", () => {
       if (breathRunning) { stopBreath(); return; }
@@ -4610,10 +4657,10 @@
     }
 
     document.getElementById("fb-disconnect-btn").addEventListener("click", signOutAndLockHub);
-    const lockDesktopBtn = document.getElementById("lock-hub-btn");
-    if (lockDesktopBtn) lockDesktopBtn.addEventListener("click", signOutAndLockHub);
-    const lockMobileBtn = document.getElementById("lock-hub-mobile-btn");
-    if (lockMobileBtn) lockMobileBtn.addEventListener("click", signOutAndLockHub);
+    
+    
+    
+    
 
     // Formulário da Tela de Bloqueio (#auth-gate-form)
     const gateFormEl = document.getElementById("auth-gate-form");
@@ -4889,8 +4936,6 @@
         resetPnlTimer();
         stopBreath();
       } else {
-        updateFocusUI();
-        // Restore breathing display without stopping active state
         const phaseEl = document.getElementById("breath-phase");
         if (phaseEl && !breathTimer) phaseEl.textContent = "Iniciar";
       }
@@ -4913,7 +4958,6 @@
     fbState.authChecking = Boolean(state.fbConfigRaw);
     mountDesign(state.design, true);
 
-    // Auto-reconectar se já houver firebaseConfig salvo
     if (state.fbConfigRaw) {
       try {
         initFirebaseApp(parseFirebaseConfigInput(state.fbConfigRaw));
@@ -4923,13 +4967,13 @@
       }
     }
 
-  
     // Registro do Service Worker (PWA instalável no Android/GitHub Pages)
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-</script>
+
+  </script>
 </body>
 </html>
