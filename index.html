@@ -2435,7 +2435,7 @@
       const blocks = day.blocks || [];
       const selectEl = document.getElementById("modal-block-select");
       if (selectEl) {
-        const nowMin = getNowMinutes();
+        const nowMin = nowMinutes();
         const activeBlock = blocks.find(b => nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim));
         const defaultId = preferredBlockId || (activeBlock && activeBlock.id) || (blocks[0] && blocks[0].id) || "";
         selectEl.innerHTML = blocks.map(b =>
@@ -2760,7 +2760,7 @@
         alertCard.classList.remove("hidden");
         alertCard.classList.add("flex");
         document.getElementById("hoje-alert-title").textContent = res.alerta_titulo || "Protocolo ativo";
-        document.getElementById("hoje-alert-text").textContent = res.alerta_texto || "";
+        document.getElementById("hoje-alert-text").innerHTML = formatAlertTextHtml(res.alerta_texto || "", true);
       } else {
         alertCard.classList.add("hidden");
         alertCard.classList.remove("flex");
@@ -2906,7 +2906,7 @@
         alertCard.classList.remove("hidden");
         alertCard.classList.add("flex");
         document.getElementById("hoje-alert-title").textContent = res.alerta_titulo || "Protocolo ativo";
-        document.getElementById("hoje-alert-text").textContent = res.alerta_texto || "";
+        document.getElementById("hoje-alert-text").innerHTML = formatAlertTextHtml(res.alerta_texto || "", false);
       } else {
         alertCard.classList.add("hidden");
         alertCard.classList.remove("flex");
@@ -3072,7 +3072,7 @@
       const day = getDay();
       const prog = getProgress();
       const blocks = day.blocks || [];
-      const stats = countStats(day, prog);
+      const stats = getDayStats();
 
       document.getElementById("timeline-date-mono").textContent = day.resumo.data_extenso;
       document.getElementById("timeline-summary-line").textContent = `${blocks.length} blocos · ${stats.done} de ${stats.total} tarefas concluídas`;
@@ -3097,7 +3097,7 @@
 
       const q = (state.searchQuery || "").trim().toLowerCase();
       const onlyPending = state.periodFilter === "Pendentes";
-      const nowMin = getNowMinutes();
+      const nowMin = nowMinutes();
 
       const filtered = blocks.map(b => {
         const allActiveTasks = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
@@ -3224,7 +3224,7 @@
       const day = getDay();
       const prog = getProgress();
       const blocks = day.blocks || [];
-      const stats = countStats(day, prog);
+      const stats = getDayStats();
 
       const dateMonoEl = document.getElementById("timeline-date-mono");
       if (dateMonoEl) dateMonoEl.textContent = (day.resumo.data_extenso || "").toUpperCase();
@@ -3258,7 +3258,7 @@
 
       const q = (state.searchQuery || "").trim().toLowerCase();
       const onlyPending = state.periodFilter === "Pendentes";
-      const nowMin = getNowMinutes();
+      const nowMin = nowMinutes();
 
       const filtered = blocks.map(b => {
         const allActiveTasks = (b.tasks || []).filter(t => !isTaskDiscarded(prog, t.id));
@@ -3649,7 +3649,7 @@
     function renderHabitos() {
       const day = getDay();
       const prog = getProgress();
-      const stats = countStats(day, prog);
+      const stats = getDayStats();
 
       const hl = document.getElementById("habitos-ring-headline");
       const sub = document.getElementById("habitos-ring-sub");
