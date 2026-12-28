@@ -2713,26 +2713,13 @@
       raw.split(/\r?\n/).forEach(line => {
         const cleanLine = line.trim();
         if (!cleanLine) return;
-        const segments = cleanLine.split(/\s+\+\s+/);
-        let acc = segments[0].trim();
-        for (let i = 1; i < segments.length; i++) {
-          const next = segments[i].trim();
-          if (!next) continue;
-          const startsWithEmoji = /^\p{Extended_Pictographic}/u.test(next);
-          if (!startsWithEmoji && COMPOUND_MED_RE.test(next)) {
-            acc += " + " + next;
-          } else {
-            result.push(acc);
-            acc = next;
-          }
-        }
-        if (acc) result.push(acc);
+        const safeLine = cleanLine.replace(/(https?):\/\//gi, "$1:__SLASH__");
+        safeLine.split(/\s*\/\/\s*/).forEach(seg => {
+          const restored = seg.replace(/(https?):__SLASH__/gi, "$1://").trim();
+          if (restored) result.push(restored);
+        });
       });
-      return result.map(part => {
-        const trimmed = part.trim();
-        if (/^\p{Extended_Pictographic}/u.test(trimmed)) return trimmed;
-        return `${inferTaskEmoji(trimmed)} ${trimmed}`;
-      });
+      return result;
     }
 
     function formatTaskLinesHtml(rawText) {
@@ -2794,7 +2781,7 @@
           `;
         }
 
-        const firstTaskPreview = bTasks.length > 0 ? bTasks[0].descricao : "";
+        const firstTaskPreview = bTasks.length > 0 ? splitCompositeTask(bTasks[0].descricao).join(" · ") : "";
         const cardBorder = isCurrent
           ? "border-light-primary dark:border-dark-primary"
           : "border-light-outline-variant dark:border-dark-outline-variant";
@@ -2939,7 +2926,7 @@
           `;
         }
 
-        const firstTaskPreview = bTasks.length > 0 ? bTasks[0].descricao : "";
+        const firstTaskPreview = bTasks.length > 0 ? splitCompositeTask(bTasks[0].descricao).join(" · ") : "";
 
         if (isCurrent) {
           return markerHtml + `
