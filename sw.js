@@ -1,4 +1,4 @@
-const CACHE_NAME = "hub-pwa-v4";
+const CACHE_NAME = "hub-pwa-v6";
 const PRECACHE_URLS = [
   "./",
   "./index.html",

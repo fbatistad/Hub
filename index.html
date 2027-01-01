@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-design="phantom" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Hub — Rotina, Timeline e Hábitos</title>
   <meta name="theme-color" id="meta-theme-color" content="#134235" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -550,9 +550,13 @@
             <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Timeline</span>
           </button>
-          <button type="button" data-view="cardapio" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
-            <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-            <span class="font-body text-label-lg">Cardápio</span>
+          <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Mente &amp; Práticas</span>
+          </button>
+          <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
           </button>
           <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
@@ -561,6 +565,10 @@
           <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
             <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
+          </button>
+          <button type="button" data-view="cardapio" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
+            <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+            <span class="font-body text-label-lg flex-1">Cardápio</span>
           </button>
         </nav>
       </div>
@@ -836,23 +844,13 @@
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
-                <div id="pnl-timer-display" class="px-2.5 py-1 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm font-bold tabular-nums">01:00</div>
                 <i data-lucide="chevron-down" class="mente-acc-chevron w-5 h-5 shrink-0 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200" aria-hidden="true"></i>
               </div>
             </button>
             <div id="acc-panel-pnl" data-acc-panel="pnl" class="mente-acc-panel hidden px-5 pb-5 pt-4 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
-              <p id="pnl-objective" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"></p>
+              <div id="pnl-objective" class="flex flex-col gap-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></div>
 
-              <div class="flex flex-wrap items-center gap-2">
-                <button type="button" id="pnl-play-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg cursor-pointer">
-                  <span id="pnl-play-icon" class="inline-flex items-center"><i data-lucide="play" class="w-4 h-4 shrink-0"></i></span>
-                  <span id="pnl-play-label">Iniciar passo</span>
-                </button>
-                <button type="button" id="pnl-next-btn" class="px-3.5 py-2 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-lg text-light-on-surface dark:text-dark-on-surface cursor-pointer">Próximo passo</button>
-                <button type="button" id="pnl-reset-btn" class="px-3 py-2 rounded-DEFAULT text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-sm cursor-pointer">Reiniciar</button>
-              </div>
-
-              <div id="pnl-steps-list" class="flex flex-col gap-2.5 pt-2"></div>
+              <div id="pnl-steps-list" class="flex flex-col gap-2.5"></div>
 
               <div class="pt-3 border-t border-light-outline-variant dark:border-dark-outline-variant">
                 <a id="pnl-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline">
@@ -1117,7 +1115,7 @@
   </div>
 
   <!-- Navegação Inferior Mobile -->
-  <nav aria-label="Navegação móvel" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur border-t border-light-outline-variant dark:border-dark-outline-variant">
+  <nav aria-label="Navegação móvel" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 backdrop-blur border-t border-light-outline-variant dark:border-dark-outline-variant pb-[env(safe-area-inset-bottom)]">
     <div class="h-16 grid grid-cols-5 items-center max-w-lg mx-auto">
       <button type="button" data-view="hoje" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="calendar-days" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
@@ -1127,10 +1125,6 @@
         <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Timeline</span>
       </button>
-      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-        <span class="font-body text-[11px] font-medium">Cardápio</span>
-      </button>
       <button type="button" data-view="mente" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Mente</span>
@@ -1138,6 +1132,10 @@
       <button type="button" data-view="habitos" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Hábitos</span>
+      </button>
+      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Cardápio</span>
       </button>
     </div>
   </nav>
@@ -1326,14 +1324,7 @@
             <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
             <span class="font-label text-label-lg uppercase">Cardápio</span>
           </button>
-          <button type="button" data-view="mente" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
-            <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-            <span class="font-body text-label-lg flex-1">Mente &amp; Práticas</span>
-          </button>
-          <button type="button" data-view="habitos" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-left transition-colors duration-state-change cursor-pointer">
-            <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-            <span class="font-body text-label-lg flex-1">Hábitos &amp; Foco</span>
-          </button>
+          
         </nav>
       </div>
 
@@ -1646,25 +1637,13 @@
                 </div>
               </div>
               <div class="flex items-center gap-2.5 shrink-0">
-                <div id="pnl-timer-display" class="px-2.5 py-1 rounded-sm bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-6 font-mono text-mono-md font-bold tabular-nums">01:00</div>
                 <i data-lucide="chevron-down" class="mente-acc-chevron w-5 h-5 shrink-0 text-light-on-surface dark:text-phantom-yellow transition-transform duration-200" aria-hidden="true"></i>
               </div>
             </button>
             <div id="acc-panel-pnl" data-acc-panel="pnl" class="mente-acc-panel hidden px-5 pb-5 pt-4 border-t-2 border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-4">
-              <p id="pnl-objective" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed"></p>
+              <div id="pnl-objective" class="flex flex-col gap-2.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed"></div>
 
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button type="button" id="pnl-play-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-phantom-blue dark:bg-phantom-red text-white border-2 border-phantom-ink dark:border-white -skew-x-6 p5-shadow-ink font-label text-label-lg uppercase cursor-pointer">
-                  <span id="pnl-play-icon" class="inline-flex items-center skew-x-6"><i data-lucide="play" class="w-4 h-4 shrink-0"></i></span>
-                  <span id="pnl-play-label" class="skew-x-6">Iniciar Passo</span>
-                </button>
-                <button type="button" id="pnl-next-btn" class="px-4 py-2 rounded-sm border-2 border-light-on-surface dark:border-dark-on-surface bg-light-surface-container-high dark:bg-dark-surface-container-high -skew-x-6 font-label text-label-lg uppercase text-light-on-surface dark:text-dark-on-surface hover:border-phantom-yellow cursor-pointer">
-                  <span class="inline-block skew-x-6">Próximo Passo</span>
-                </button>
-                <button type="button" id="pnl-reset-btn" class="px-3 py-2 rounded-sm font-mono text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-phantom-yellow cursor-pointer">Reiniciar</button>
-              </div>
-
-              <div id="pnl-steps-list" class="flex flex-col gap-2.5 pt-2"></div>
+              <div id="pnl-steps-list" class="flex flex-col gap-2.5"></div>
 
               <div class="pt-3 border-t-2 border-light-outline-variant dark:border-dark-outline-variant">
                 <a id="pnl-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-label-sm uppercase text-light-primary dark:text-phantom-yellow hover:underline">
@@ -1941,7 +1920,7 @@
   </div>
 
   <!-- Navegação Inferior Mobile -->
-  <nav aria-label="Navegação móvel" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-phantom-ink border-t-2 border-phantom-blue dark:border-phantom-red px-1.5 py-1">
+  <nav aria-label="Navegação móvel" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-phantom-ink border-t-2 border-phantom-blue dark:border-phantom-red px-1.5 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))]">
     <div class="h-16 grid grid-cols-5 items-center max-w-lg mx-auto">
       <button type="button" data-view="hoje" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="calendar-days" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
@@ -1951,10 +1930,6 @@
         <i data-lucide="clock" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Timeline</span>
       </button>
-      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
-        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
-        <span class="font-body text-[11px] font-medium">Cardápio</span>
-      </button>
       <button type="button" data-view="mente" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="book-open" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Mente</span>
@@ -1962,6 +1937,10 @@
       <button type="button" data-view="habitos" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
         <i data-lucide="sparkles" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
         <span class="font-body text-[11px] font-medium">Hábitos</span>
+      </button>
+      <button type="button" data-view="cardapio" class="mob-nav-item h-full flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <i data-lucide="utensils" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"></i>
+        <span class="font-body text-[11px] font-medium">Cardápio</span>
       </button>
     </div>
   </nav>
@@ -2465,14 +2444,15 @@
     function applyTheme() {
       const isDark = state.theme === "dark";
       document.documentElement.classList.toggle("dark", isDark);
-      const metaTheme = document.getElementById("meta-theme-color");
-      if (metaTheme) {
-        if (isZen()) {
-          metaTheme.setAttribute("content", isDark ? "#111413" : "#F3F4F1");
-        } else {
-          metaTheme.setAttribute("content", isDark ? "#D90416" : "#0046D5");
-        }
-      }
+      const themeColor = isZen() ? "#134235" : (isDark ? "#D90416" : "#0046D5");
+      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+      const oldMeta = document.getElementById("meta-theme-color");
+      if (oldMeta && oldMeta.parentNode) oldMeta.parentNode.removeChild(oldMeta);
+      const freshMeta = document.createElement("meta");
+      freshMeta.id = "meta-theme-color";
+      freshMeta.name = "theme-color";
+      freshMeta.setAttribute("content", themeColor);
+      document.head.appendChild(freshMeta);
       const iconName = isDark ? "sun" : "moon";
       const dIcon = document.getElementById("theme-icon-desktop");
       if (dIcon) dIcon.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>`;
@@ -3429,12 +3409,40 @@
       return isZen() ? renderTimelineZen() : renderTimelinePhantom();
     }
 
-    // PNL Timer State
-    let pnlTimer = { stepIdx: 0, remaining: 60, running: false, interval: null };
-    function resetPnlTimer() {
-      clearInterval(pnlTimer.interval);
-      const passos = (getDay().pnl && getDay().pnl.passos) || [];
-      pnlTimer = { stepIdx: 0, remaining: passos[0] ? (passos[0].duracao || 60) : 60, running: false, interval: null };
+    // PNL helper (cronômetro removido a pedido do usuário)
+    function resetPnlTimer() {}
+
+    function formatPnlObjectiveHtml(rawText, zenMode) {
+      const text = String(rawText || "").trim();
+      if (!text) return "";
+      const stepMatch = text.match(/(?:^|\s)1\.\s+/);
+      if (!stepMatch) {
+        return `<p class="leading-relaxed">${escapeHtml(text)}</p>`;
+      }
+      const splitIdx = stepMatch.index;
+      const intro = text.slice(0, splitIdx).trim();
+      const rest = text.slice(splitIdx).trim();
+      const items = rest.split(/(?=\b\d+\.\s+)/).map(s => s.trim()).filter(Boolean);
+      const introHtml = intro ? `<p class="leading-relaxed">${escapeHtml(intro)}</p>` : "";
+      const listHtml = items.map(item => {
+        const m = item.match(/^(\d+)\.\s+([\s\S]+)$/);
+        if (!m) return `<p class="leading-relaxed">${escapeHtml(item)}</p>`;
+        const num = m[1];
+        const body = m[2].trim();
+        if (zenMode) {
+          return `
+            <div class="p-3.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-mono text-mono-sm font-bold flex items-center justify-center shrink-0 mt-0.5">${escapeHtml(num)}</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface leading-relaxed">${escapeHtml(body)}</p>
+            </div>`;
+        }
+        return `
+          <div class="p-3.5 rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-start gap-3">
+            <span class="px-2 py-0.5 rounded-sm bg-phantom-ink text-phantom-yellow border border-phantom-yellow -skew-x-6 font-mono text-label-sm font-bold shrink-0 mt-0.5"><span class="inline-block skew-x-6">${escapeHtml(num)}</span></span>
+            <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface leading-relaxed">${escapeHtml(body)}</p>
+          </div>`;
+      }).join("");
+      return `${introHtml}<div class="flex flex-col gap-2">${listHtml}</div>`;
     }
 
     function renderMenteZen() {
@@ -3470,11 +3478,7 @@
       // PNL
       document.getElementById("pnl-title").textContent = pnl.titulo || "Exercício de PNL";
       document.getElementById("pnl-source").textContent = pnl.subtitulo || "";
-      document.getElementById("pnl-objective").textContent = pnl.objetivo || "";
-      document.getElementById("pnl-timer-display").textContent = formatClock(pnlTimer.remaining);
-      document.getElementById("pnl-play-icon").innerHTML = `<i data-lucide="${pnlTimer.running ? "pause" : "play"}" class="w-4 h-4 shrink-0"></i>`;
-      if (window.lucide) window.lucide.createIcons();
-      document.getElementById("pnl-play-label").textContent = pnlTimer.running ? "Pausar" : "Iniciar passo";
+      document.getElementById("pnl-objective").innerHTML = formatPnlObjectiveHtml(pnl.objetivo || pnl.conteudo || "", true);
 
       const pLink = document.getElementById("pnl-link");
       if (pnl.url) {
@@ -3485,25 +3489,16 @@
       }
 
       const passos = pnl.passos || [];
-      document.getElementById("pnl-steps-list").innerHTML = passos.map((p, idx) => {
-        const active = idx === pnlTimer.stepIdx;
-        const done = idx < pnlTimer.stepIdx;
-        return `
-          <div data-pnl-step="${idx}" class="p-3.5 rounded-DEFAULT border cursor-pointer transition-colors ${
-            active
-              ? "border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container"
-              : done
-                ? "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low/50 dark:bg-dark-surface-container/50 opacity-75"
-                : "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low"
-          }">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${idx + 1}. ${escapeHtml(p.titulo)}</span>
-              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">${p.duracao || 60}s</span>
-            </div>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 leading-relaxed">${escapeHtml(p.texto)}</p>
+      const stepsEl = document.getElementById("pnl-steps-list");
+      stepsEl.classList.toggle("hidden", passos.length === 0);
+      stepsEl.innerHTML = passos.map((p, idx) => `
+        <div class="p-3.5 rounded-DEFAULT border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <div class="flex items-center gap-2">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">${idx + 1}. ${escapeHtml(p.titulo)}</span>
           </div>
-        `;
-      }).join("");
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 leading-relaxed">${escapeHtml(p.texto)}</p>
+        </div>
+      `).join("");
 
       // Diário Estoico
       document.getElementById("stoic-theme").textContent = est.tema || "Diário Estoico";
@@ -3566,11 +3561,7 @@
       // PNL
       document.getElementById("pnl-title").textContent = pnl.titulo || "Exercício de PNL";
       document.getElementById("pnl-source").textContent = pnl.subtitulo || "";
-      document.getElementById("pnl-objective").textContent = pnl.objetivo || "";
-      document.getElementById("pnl-timer-display").textContent = formatClock(pnlTimer.remaining);
-      document.getElementById("pnl-play-icon").innerHTML = `<i data-lucide="${pnlTimer.running ? "pause" : "play"}" class="w-4 h-4 shrink-0"></i>`;
-      if (window.lucide) window.lucide.createIcons();
-      document.getElementById("pnl-play-label").textContent = pnlTimer.running ? "Pausar" : "Iniciar passo";
+      document.getElementById("pnl-objective").innerHTML = formatPnlObjectiveHtml(pnl.objetivo || pnl.conteudo || "", false);
 
       const pLink = document.getElementById("pnl-link");
       if (pnl.url) {
@@ -3581,25 +3572,16 @@
       }
 
       const passos = pnl.passos || [];
-      document.getElementById("pnl-steps-list").innerHTML = passos.map((p, idx) => {
-        const active = idx === pnlTimer.stepIdx;
-        const done = idx < pnlTimer.stepIdx;
-        return `
-          <div data-pnl-step="${idx}" class="p-3.5 rounded-sm border-2 cursor-pointer transition-colors ${
-            active
-              ? "border-phantom-blue dark:border-phantom-red bg-phantom-ink text-white p5-shadow-accent"
-              : done
-                ? "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high opacity-80"
-                : "border-light-on-surface dark:border-dark-on-surface bg-light-surface-container-lowest dark:bg-dark-surface-container p5-shadow-ink"
-          }">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-title text-title-md ${active ? "text-phantom-yellow" : "text-light-on-surface dark:text-dark-on-surface"}">${idx + 1}. ${escapeHtml(p.titulo)}</span>
-              <span class="font-mono text-label-sm px-2 py-0.5 -skew-x-6 tabular-nums ${active ? "bg-phantom-blue dark:bg-phantom-red text-white" : "bg-phantom-ink text-phantom-cyan"}">${p.duracao || 60}s</span>
-            </div>
-            <p class="font-body text-body-sm mt-1 leading-relaxed ${active ? "text-white/90" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"}">${escapeHtml(p.texto)}</p>
+      const stepsEl = document.getElementById("pnl-steps-list");
+      stepsEl.classList.toggle("hidden", passos.length === 0);
+      stepsEl.innerHTML = passos.map((p, idx) => `
+        <div class="p-3.5 rounded-sm border-2 border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+          <div class="flex items-center gap-2">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">${idx + 1}. ${escapeHtml(p.titulo)}</span>
           </div>
-        `;
-      }).join("");
+          <p class="font-body text-body-sm mt-1 leading-relaxed text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(p.texto)}</p>
+        </div>
+      `).join("");
 
       // Diário Estoico
       document.getElementById("stoic-theme").textContent = est.tema || "Diário Estoico";
@@ -3816,29 +3798,30 @@
       const pnl = { titulo: "", subtitulo: "", objetivo: "", url: "", passos: [] };
       const estoico = { tema: "", titulo: "", conteudo: "", prompts: [] };
 
+      const normTipo = (v) => String(v || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "_");
       (conteudoRows || []).forEach((r, idx) => {
-        const tipo = String(r.tipo || "").trim();
-        if (tipo === "Mindfulness") {
+        const tipo = normTipo(r.tipo);
+        if (tipo === "mindfulness") {
           mindfulness.titulo = r.titulo || "";
           mindfulness.subtitulo = r.subtitulo_fonte || "";
           mindfulness.conteudo = r.conteudo || "";
           mindfulness.url = r.url || "";
-        } else if (tipo === "PNL_Meta") {
+        } else if (tipo === "pnl" || tipo === "pnl_meta") {
           pnl.titulo = r.titulo || "";
           pnl.subtitulo = r.subtitulo_fonte || "";
           pnl.objetivo = r.conteudo || "";
           pnl.url = r.url || "";
-        } else if (tipo === "PNL_Passo") {
+        } else if (tipo === "pnl_passo") {
           pnl.passos.push({
             titulo: r.titulo || ("Passo " + (pnl.passos.length + 1)),
             duracao: parseInt(r.subtitulo_fonte, 10) || 60,
             texto: r.conteudo || ""
           });
-        } else if (tipo === "Estoico") {
+        } else if (tipo === "estoico" || tipo === "diario_estoico") {
           estoico.titulo = r.titulo || "";
           estoico.tema = r.subtitulo_fonte || "";
           estoico.conteudo = r.conteudo || "";
-        } else if (tipo === "Estoico_Prompt") {
+        } else if (tipo === "estoico_prompt" || tipo === "diario_estoico_prompt") {
           estoico.prompts.push({
             id: "p" + (estoico.prompts.length + 1),
             label: r.subtitulo_fonte || ("Reflexão " + (idx + 1)),
@@ -4467,49 +4450,7 @@
       saveState();
     });
 
-    document.getElementById("pnl-play-btn").addEventListener("click", () => {
-      const passos = (getDay().pnl && getDay().pnl.passos) || [];
-      if (passos.length === 0) return;
-      if (pnlTimer.running) {
-        clearInterval(pnlTimer.interval);
-        pnlTimer.running = false;
-        renderMente();
-      } else {
-        pnlTimer.running = true;
-        pnlTimer.interval = setInterval(() => {
-          pnlTimer.remaining--;
-          if (pnlTimer.remaining <= 0) {
-            if (pnlTimer.stepIdx < passos.length - 1) {
-              pnlTimer.stepIdx++;
-              pnlTimer.remaining = passos[pnlTimer.stepIdx].duracao || 60;
-              showToast(`Passo ${pnlTimer.stepIdx + 1}: ${passos[pnlTimer.stepIdx].titulo}`);
-            } else {
-              clearInterval(pnlTimer.interval);
-              pnlTimer.running = false;
-              pnlTimer.remaining = 0;
-              showToast("Exercício de PNL concluído!");
-            }
-          }
-          renderMente();
-        }, 1000);
-        renderMente();
-      }
-    });
 
-    document.getElementById("pnl-next-btn").addEventListener("click", () => {
-      const passos = (getDay().pnl && getDay().pnl.passos) || [];
-      if (passos.length === 0) return;
-      clearInterval(pnlTimer.interval);
-      pnlTimer.running = false;
-      pnlTimer.stepIdx = (pnlTimer.stepIdx + 1) % passos.length;
-      pnlTimer.remaining = passos[pnlTimer.stepIdx].duracao || 60;
-      renderMente();
-    });
-
-    document.getElementById("pnl-reset-btn").addEventListener("click", () => {
-      resetPnlTimer();
-      renderMente();
-    });
 
     document.getElementById("save-stoic-btn").addEventListener("click", () => {
       const prog = getProgress();
