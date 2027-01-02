@@ -3113,33 +3113,59 @@
         const isCurrent = nowMin >= timeToMin(b.inicio) && nowMin < timeToMin(b.fim);
         const isCollapsed = !!collapsedTimelineBlocks[b.id];
 
-        const tasksHtml = visibleTasks.length === 0
-          ? `<p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Nenhuma tarefa ativa neste bloco hoje.</p>`
-          : visibleTasks.map(t => {
-              const checked = !!prog.doneTasks[t.id];
-              const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
-              const timeBadge = formatTimeBadgeHtml(t.horario);
-              const prioBadge = (isHigh && !checked)
-                ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Prioridade</span>'
-                : '';
-              const tagsRow = (timeBadge || prioBadge)
-                ? `<div class="flex flex-wrap items-center gap-1.5">${timeBadge}${prioBadge}</div>`
-                : '';
-              return `
-                <div class="group flex items-start justify-between gap-2">
-                  <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-                    <div class="flex flex-col gap-1 min-w-0 flex-1">
-                      ${tagsRow}
-                      <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface"}">${formatTaskLinesHtml(t.descricao)}</span>
-                    </div>
-                  </label>
-                  <button type="button" data-discard-task="${escapeHtml(t.id)}" title="Descartar tarefa hoje" aria-label="Descartar tarefa hoje" class="shrink-0 p-1 rounded-DEFAULT text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-light-secondary dark:hover:text-dark-secondary hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                  </button>
+        const pendingTasks = visibleTasks.filter(t => !prog.doneTasks[t.id]);
+        const doneTasks = visibleTasks.filter(t => !!prog.doneTasks[t.id]);
+
+        const renderZenTaskRow = (t, checked) => {
+          const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
+          const timeBadge = formatTimeBadgeHtml(t.horario);
+          const prioBadge = (isHigh && !checked)
+            ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm">Prioridade</span>'
+            : '';
+          const tagsRow = (timeBadge || prioBadge)
+            ? `<div class="flex flex-wrap items-center gap-1.5">${timeBadge}${prioBadge}</div>`
+            : '';
+          const rowClasses = checked
+            ? "task-mini-card group flex items-start justify-between gap-2 py-2 px-1.5 -mx-1.5 rounded-DEFAULT opacity-80 hover:opacity-100 transition-opacity"
+            : "task-mini-card group flex items-start justify-between gap-2 py-2.5 px-1.5 -mx-1.5 rounded-DEFAULT hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high/60 transition-colors";
+          const textClasses = checked
+            ? "task-text font-body text-body-sm leading-snug flex flex-col gap-1 min-w-0 line-through text-light-on-surface-variant dark:text-dark-on-surface-variant"
+            : "task-text font-body text-body-md leading-snug flex flex-col gap-1 min-w-0 text-light-on-surface dark:text-dark-on-surface";
+          return `
+            <div class="${rowClasses}">
+              <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm accent-light-primary dark:accent-dark-primary cursor-pointer shrink-0" />
+                <div class="flex flex-col gap-1 min-w-0 flex-1">
+                  ${tagsRow}
+                  <span class="${textClasses}">${formatTaskLinesHtml(t.descricao)}</span>
                 </div>
-              `;
-            }).join("");
+              </label>
+              <button type="button" data-discard-task="${escapeHtml(t.id)}" title="Descartar tarefa hoje" aria-label="Descartar tarefa hoje" class="shrink-0 p-1 rounded-DEFAULT text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-light-secondary dark:hover:text-dark-secondary hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              </button>
+            </div>
+          `;
+        };
+
+        let tasksHtml = "";
+        if (visibleTasks.length === 0) {
+          tasksHtml = `<div class="pt-3 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60"><p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant italic">Nenhuma tarefa ativa neste bloco hoje.</p></div>`;
+        } else {
+          const pendingHtml = pendingTasks.length > 0
+            ? `<div class="task-pending-list flex flex-col divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 pt-1">${pendingTasks.map(t => renderZenTaskRow(t, false)).join("")}</div>`
+            : "";
+          const doneHtml = doneTasks.length > 0
+            ? `<div class="task-done-section flex flex-col gap-1 ${pendingTasks.length > 0 ? "pt-1.5" : "pt-1"}">
+                <div class="flex items-center gap-2">
+                  <span class="h-px flex-1 bg-light-outline-variant/70 dark:bg-dark-outline-variant/70"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider text-light-primary dark:text-dark-primary tabular-nums">Concluídas (<span class="done-count">${doneTasks.length}</span>)</span>
+                  <span class="h-px flex-1 bg-light-outline-variant/70 dark:bg-dark-outline-variant/70"></span>
+                </div>
+                <div class="task-done-list flex flex-col divide-y divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">${doneTasks.map(t => renderZenTaskRow(t, true)).join("")}</div>
+              </div>`
+            : "";
+          tasksHtml = pendingHtml + doneHtml;
+        }
 
         const nowBanner = isCurrent ? `
           <div class="flex items-center gap-2.5 px-1" aria-label="Horário atual ${formatNowHHMM()}">
@@ -3181,10 +3207,8 @@
                   <i data-lucide="chevron-down" class="w-5 h-5 text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-200 ${isCollapsed ? "" : "rotate-180"}" aria-hidden="true"></i>
                 </div>
               </button>
-              <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-4 px-4 sm:px-5 pb-4 sm:pb-5">
-                <div class="flex flex-col gap-2.5 pt-3 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
-                  ${tasksHtml}
-                </div>
+              <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-3 px-4 sm:px-5 pb-4 sm:pb-5">
+                ${tasksHtml}
                 <footer class="flex items-center justify-between gap-3 pt-3 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
                   <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-body text-label-sm text-light-primary dark:text-dark-primary hover:underline cursor-pointer">${allDone ? "Reabrir bloco" : "Concluir bloco"}</button>
                   <button type="button" data-add-task-block="${escapeHtml(b.id)}" class="inline-flex items-center gap-1 font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary cursor-pointer">
@@ -3339,39 +3363,71 @@
           chevronClass = "text-light-on-surface dark:text-phantom-yellow";
         }
 
-        const tasksHtml = visibleTasks.length === 0
-          ? `<p class="font-body text-label-sm ${isCurrent ? "text-white/70" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} italic">Nenhuma tarefa ativa neste bloco hoje.</p>`
-          : visibleTasks.map(t => {
-              const checked = !!prog.doneTasks[t.id];
-              const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
-              const timeBadge = formatTimeBadgeHtml(t.horario);
-              const prioBadge = (isHigh && !checked)
-                ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 bg-phantom-red text-white border border-phantom-ink -skew-x-6 font-mono text-[10px] font-bold uppercase"><span class="skew-x-6">Prioridade</span></span>'
-                : '';
-              const tagsRow = (timeBadge || prioBadge)
-                ? `<div class="flex flex-wrap items-center gap-1.5">${timeBadge}${prioBadge}</div>`
-                : '';
-              const textColor = isCurrent
-                ? (checked ? "line-through text-white/55" : "text-white")
-                : (checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface");
-              const discardBtnColor = isCurrent
-                ? "text-white/60 hover:text-phantom-yellow hover:bg-white/10"
-                : "text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-phantom-red dark:hover:text-phantom-yellow hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
-              return `
-                <div class="group flex items-start justify-between gap-2">
-                  <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
-                    <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm cursor-pointer shrink-0" />
-                    <div class="flex flex-col gap-1.5 min-w-0 flex-1">
-                      ${tagsRow}
-                      <span class="font-body text-body-md flex flex-col gap-1 min-w-0 ${textColor}">${formatTaskLinesHtml(t.descricao)}</span>
-                    </div>
-                  </label>
-                  <button type="button" data-discard-task="${escapeHtml(t.id)}" title="Descartar tarefa hoje" aria-label="Descartar tarefa hoje" class="shrink-0 p-1 rounded-sm ${discardBtnColor} transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
-                  </button>
+        const pendingTasks = visibleTasks.filter(t => !prog.doneTasks[t.id]);
+        const doneTasks = visibleTasks.filter(t => !!prog.doneTasks[t.id]);
+
+        const renderPhantomTaskRow = (t, checked) => {
+          const isHigh = String(t.prioridade || "").toLowerCase() === "alta";
+          const timeBadge = formatTimeBadgeHtml(t.horario);
+          const prioBadge = (isHigh && !checked)
+            ? '<span class="shrink-0 inline-flex items-center px-2 py-0.5 bg-phantom-red text-white border border-phantom-ink -skew-x-6 font-mono text-[10px] font-bold uppercase"><span class="skew-x-6">Prioridade</span></span>'
+            : '';
+          const tagsRow = (timeBadge || prioBadge)
+            ? `<div class="flex flex-wrap items-center gap-1.5">${timeBadge}${prioBadge}</div>`
+            : '';
+          const textColor = isCurrent
+            ? (checked ? "line-through text-white/75" : "text-white")
+            : (checked ? "line-through text-light-on-surface-variant dark:text-dark-on-surface-variant" : "text-light-on-surface dark:text-dark-on-surface");
+          const discardBtnColor = isCurrent
+            ? "text-white/60 hover:text-phantom-yellow hover:bg-white/10"
+            : "text-light-on-surface-variant/60 dark:text-dark-on-surface-variant/60 hover:text-phantom-red dark:hover:text-phantom-yellow hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high";
+          const checkboxAccent = isCurrent
+            ? (checked ? "accent-phantom-cyan" : "accent-phantom-yellow")
+            : (checked ? "accent-light-tertiary dark:accent-phantom-cyan" : "accent-phantom-blue dark:accent-phantom-red");
+          const rowClasses = checked
+            ? "task-mini-card group flex items-start justify-between gap-2 py-2 px-1 -mx-1 rounded-sm opacity-80 hover:opacity-100 transition-opacity duration-snap"
+            : `task-mini-card group flex items-start justify-between gap-2 py-2.5 px-1 -mx-1 rounded-sm ${isCurrent ? "hover:bg-white/5" : "hover:bg-light-surface-container/70 dark:hover:bg-dark-surface-container-high/70"} transition-colors duration-snap`;
+          return `
+            <div class="${rowClasses}">
+              <label class="inline-flex items-start gap-2.5 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" data-task-id="${escapeHtml(t.id)}" ${checked ? "checked" : ""} class="mt-0.5 w-4 h-4 rounded-sm ${checkboxAccent} cursor-pointer shrink-0" />
+                <div class="flex flex-col gap-1 min-w-0 flex-1">
+                  ${tagsRow}
+                  <span class="task-text font-body ${checked ? "text-body-sm" : "text-body-md"} leading-snug flex flex-col gap-1 min-w-0 ${textColor}">${formatTaskLinesHtml(t.descricao)}</span>
                 </div>
-              `;
-            }).join("");
+              </label>
+              <button type="button" data-discard-task="${escapeHtml(t.id)}" title="Descartar tarefa hoje" aria-label="Descartar tarefa hoje" class="shrink-0 p-1 rounded-sm ${discardBtnColor} transition-colors cursor-pointer">
+                <i data-lucide="x" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"></i>
+              </button>
+            </div>
+          `;
+        };
+
+        let tasksHtml = "";
+        if (visibleTasks.length === 0) {
+          tasksHtml = `<div class="pt-2.5 border-t ${dividerClass}"><p class="font-body text-label-sm ${isCurrent ? "text-white/70" : "text-light-on-surface-variant dark:text-dark-on-surface-variant"} italic">Nenhuma tarefa ativa neste bloco hoje.</p></div>`;
+        } else {
+          const pendingBorder = isCurrent
+            ? "divide-white/15 border-t border-white/20"
+            : "divide-light-outline-variant/60 dark:divide-dark-outline-variant/60 border-t border-light-outline-variant dark:border-dark-outline-variant";
+          const pendingHtml = pendingTasks.length > 0
+            ? `<div class="task-pending-list flex flex-col divide-y ${pendingBorder} pt-1">${pendingTasks.map(t => renderPhantomTaskRow(t, false)).join("")}</div>`
+            : "";
+          const doneDividerLine = isCurrent ? "bg-white/20" : "bg-light-outline-variant dark:bg-dark-outline-variant";
+          const doneLabelColor = isCurrent ? "text-phantom-cyan" : "text-light-tertiary dark:text-phantom-cyan";
+          const doneListDivide = isCurrent ? "divide-white/10" : "divide-light-outline-variant/40 dark:divide-dark-outline-variant/40";
+          const doneHtml = doneTasks.length > 0
+            ? `<div class="task-done-section flex flex-col gap-1 ${pendingTasks.length > 0 ? "pt-1.5" : "pt-1"}">
+                <div class="flex items-center gap-2">
+                  <span class="h-px flex-1 ${doneDividerLine}"></span>
+                  <span class="font-mono text-[10px] uppercase tracking-wider ${doneLabelColor} tabular-nums">Concluídas (<span class="done-count">${doneTasks.length}</span>)</span>
+                  <span class="h-px flex-1 ${doneDividerLine}"></span>
+                </div>
+                <div class="task-done-list flex flex-col divide-y ${doneListDivide}">${doneTasks.map(t => renderPhantomTaskRow(t, true)).join("")}</div>
+              </div>`
+            : "";
+          tasksHtml = pendingHtml + doneHtml;
+        }
 
         return periodHeading + `
           <article id="timeline-block-${escapeHtml(b.id)}" class="timeline-item relative flex flex-col ${cardClasses} ${isCurrent ? "timeline-current-anchor" : ""}">
@@ -3395,10 +3451,8 @@
               ${activeProgressHtml}
             </button>
 
-            <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-3 px-3.5 pb-3.5">
-              <div class="flex flex-col gap-2.5 pt-2.5 border-t ${dividerClass}">
-                ${tasksHtml}
-              </div>
+            <div class="${isCollapsed ? "hidden" : "flex"} flex-col gap-2.5 px-3.5 pb-3.5">
+              ${tasksHtml}
 
               <footer class="flex items-center justify-between gap-3 pt-2.5 border-t ${dividerClass}">
                 <button type="button" data-complete-block="${escapeHtml(b.id)}" class="font-mono text-label-sm uppercase ${
